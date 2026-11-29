@@ -273,6 +273,24 @@ function viewBlock(pl,bi,only){
     return `<section class="wgrp w${gi%2}"><div class="wk">${chips}${g.week?`<span class="wlab">${esc(blockLabel(g.week))}</span>`:''}<span class="wcnt">${STUDENT?`Подтверждено: ${gs.done} из ${gs.n}`:`${gs.done} of ${gs.n} confirmed`}</span>${canEdit?`<button class="lnk gedbtn" data-gedit="${gk}">Даты всех ${g.items.length} заданий</button>`:''}</div>${ge}${g.items.map((t,i)=>taskCard(pl,bi,t,i+1)).join('')}${gadd}</section>`}).join('');
   return `<div class="card blk"><div class="unit-head"><div><h2>${esc(blockLabel(b.name))}</h2><div class="sub">${STUDENT?`Подтверждено: ${sc.done} из ${sc.n}`:`${sc.done} of ${sc.n} confirmed`}${sc.wait?` · <b class="waitc">${sc.wait} ${STUDENT?'ожидает проверки':'waiting for review'}</b>`:''} · ${STUDENT?`${sc.e} из ${sc.p} баллов`:`${sc.e} of ${sc.p} points`}</div></div><span class="${pcClass(sc.r)} bigpc">${fmt(sc.r)}</span></div>${blockTools}${blockEdit}${body}</div>`;
 }
+function batchTasks(value){
+  return value.split('\n').map(line=>{
+    const [task,link='']=line.split('|');
+    return {task:task.trim(),link:link.trim()};
+  }).filter(row=>row.task);
+}
+function renderBatchKinds(input){
+  const list=$('#ntTaskKinds'), previous=new Map();
+  for(const select of list.querySelectorAll('select')){
+    const name=select.dataset.taskName;
+    if(!previous.has(name))previous.set(name,[]);
+    previous.get(name).push(select.value);
+  }
+  list.innerHTML=batchTasks(input.value).map(({task},index)=>{
+    const kind=previous.get(task)?.shift()||'';
+    return `<div style="margin-top:8px;overflow-wrap:anywhere"><label for="ntKind${index}">${index+1}. ${esc(task)}</label><select id="ntKind${index}" data-task-name="${esc(task)}"><option value="">Use default kind</option>${kindOpts(kind)}</select></div>`;
+  }).join('');
+}
 function addBar(pl,bi){
   if(STUDENT)return '';
   const b=pl.blocks[bi],open=ui.addOpen||!pl.blocks.length;
@@ -280,7 +298,8 @@ function addBar(pl,bi){
   const opts=groups.map((g,i)=>`<option value="${esc(g.key)}"${i===0?' selected':''}>${esc([g.week,trackerDatesLabel(g.date)].filter(Boolean).join(' · ')||'(no date)')}</option>`).join('')+`<option value="__new"${groups.length?'':' selected'}>New date…</option>`;
   const form=open?`<div class="card addbox"><div class="xgrid">
     <div style="grid-column:1/-1"><label>Tasks (one per line; numbered automatically)</label><textarea id="ntTask" rows="3" placeholder="First task&#10;Second task"></textarea></div>
-    <div><label>Add to</label><select id="ntGroup">${opts}</select></div><div><label>Kind</label><select id="ntKind">${kindOpts('homework')}</select></div>
+    <div><label>Add to</label><select id="ntGroup">${opts}</select></div><div><label for="ntKind">Default kind</label><select id="ntKind">${kindOpts('homework')}</select></div>
+    <div id="ntTaskKinds" style="grid-column:1/-1"></div>
     <div id="ntNewBox" style="grid-column:1/-1;${groups.length?'display:none':''}"><div class="xgrid"><div><label>Неделя · от начала Block 1</label><input type="text" id="ntWeek" readonly placeholder="Week 5"></div></div><label style="margin-top:8px">Даты новых заданий</label><div class="dgrid">${dateInputs([], 'nd')}</div></div>
     <div style="grid-column:1/-1"><label>Link (optional; used for every task above that has no link of its own. Or write a link after a | on a line)</label><input type="text" id="ntLink" placeholder="https://"></div>
     <div><label>Points each</label><input type="number" id="ntPts" value="5" min="0"></div>
@@ -495,13 +514,17 @@ document.addEventListener('click',e=>{
     const txt=inp.value.trim();if(!txt){toast('Write the task first');return}
     mkTask(b,{task:txt,kind:box.querySelector('[data-gaddk]').value,points:5,week:src?src.week:'',date:src?src.date:'',link:box.querySelector('[data-gaddl]').value.trim()});render();return}
   const ad=e.target.closest('[data-addtask]');
-  if(ad){const lines=$('#ntTask').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length){toast('Write the task first');return}
+  if(ad){const lines=batchTasks($('#ntTask').value);if(!lines.length){toast('Write the task first');return}
     const bnew=$('#ntBlockNew').value.trim();let b=bnew?P().blocks.find(x=>x.name===bnew):(ui.tab&&ui.tab[0]==='b'?P().blocks[parseInt(ui.tab.slice(1))]:null);
     if(!b){b={name:bnew||'Block 1',tasks:[]};P().blocks.push(b)}
     const gv=$('#ntGroup').value;let week='',date='';
     if(gv==='__new'||bnew){date=readDates(document,'nd');week=autoWeek(date)}else{const [w,d]=gv.split('|');week=w;date=d}
     const link0=$('#ntLink').value.trim();
-    lines.forEach(line=>{const m=line.split('|'),task=m[0].trim(),lk=(m[1]||'').trim()||link0;if(task)mkTask(b,{task,kind:$('#ntKind').value,points:+$('#ntPts').value||0,week,date,link:lk})});
+    renderBatchKinds($('#ntTask'));
+    lines.forEach(({task,link},index)=>{
+      const kind=$('#ntKind'+index).value||$('#ntKind').value;
+      mkTask(b,{task,kind,points:+$('#ntPts').value||0,week,date,link:link||link0});
+    });
     ui.tab='b'+P().blocks.indexOf(b);ui.review=false;ui.addOpen=false;toast(lines.length+' task'+(lines.length>1?'s':'')+' added');render();return}
   }
   if(e.target.closest('[data-plink]')){const pl=P();
@@ -514,6 +537,9 @@ document.addEventListener('click',e=>{
   if(e.target.id==='gear'){addSetupUI();$('#cfgUrl').value=cfg.url||'';$('#cfgTok').value=cfg.token||'';$('#setDlg').showModal();return}
   if(e.target.id==='cfgSave'){LS.set('angleTracker.cfg',{url:$('#cfgUrl').value.trim(),token:$('#cfgTok').value.trim()});location.reload();return}
   if(e.target.id==='cfgDemo'){LS.del('angleTracker.idemo2');LS.del('angleTracker.ireports');LS.del('angleTracker.iui2');location.reload();return}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='ntTask')renderBatchKinds(e.target);
 });
 document.addEventListener('change',e=>{
   if(e.target.matches('[data-date-picker]')){
