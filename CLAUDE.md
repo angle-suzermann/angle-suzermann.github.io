@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Flyers 29.11: [воркшит «09. Questions with used to · practice» для Антона Л. — сборка вопросов, подбор вопроса к ответу, подготовка голосового диалога; без баллов и отправки, сдача только голосовым в Telegram; опубликован, не назначен](handoffs/2026-11-29-flyers-used-to-question-practice.md).
+
 Карточки ДЗ 1–10.12 (28.11): [Starters 3.12 (черновик опубликован: SB p.38, WB pp.34–35, GG2 pp.22–23, Phonics st), Movers 1.12 и 3.12 (WB p.97, pp.98–99, GG3 pp.64–65, Phonics a / e, i), Flyers 1.12 и 3.12 (PB p.27–29, WB pp.22–25, GG5 pp.14–17 с Review 1); опубликованы и назначены](handoffs/2026-11-28-yle-homework-cards-1-10-dec.md).
 
 ЕГЭ «Россия» 28.11: [правки по СтатГраду 25.11 — страница «House museums» (урок 13) и «Concert halls» (урок 15) с заданиями 10 и 37; страница «StatGrad traps» в 19–24, 25–29, 30–36 (classwork + homework)](handoffs/2026-11-28-ege-russia-statgrad-2511.md). Тексты СтатГрада не публиковались.
