@@ -39,6 +39,9 @@ const STICKER_DATA = {
 
 // Eggdog progress-ring collection, 2026-11-04. Resolve from this script for nested pages.
 Object.assign(STICKER_DATA, {
+  "eggdog-strobbery": new URL("brand/rewards/eggdog-strobbery.png", document.currentScript.src).href,
+  "eggdog-strobbery-angle": new URL("brand/rewards/eggdog-strobbery-angle.png", document.currentScript.src).href,
+  "eggdog-calling-police": new URL("brand/rewards/eggdog-calling-police.png", document.currentScript.src).href,
   "ring-it-on": new URL("brand/eggdog-rings/66_eggdog_ring_it_on.png", document.currentScript.src).href,
   "eggcellent-rings": new URL("brand/eggdog-rings/67_eggdog_eggcellent_rings.png", document.currentScript.src).href,
   "one-more-task": new URL("brand/eggdog-rings/68_eggdog_one_more_task.png", document.currentScript.src).href,
