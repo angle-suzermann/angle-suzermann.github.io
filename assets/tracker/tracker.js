@@ -38,7 +38,10 @@ const st=await (await fetch(STRUCTURE_URL)).json();
 };
 const Sheets={
   async load(){
-    const r=await fetchT(cfg.url+'?token='+encodeURIComponent(cfg.token));
+    const url=new URL(cfg.url);
+    url.searchParams.set('token',cfg.token);
+    if(LOCK)url.searchParams.set('course',LOCK);
+    const r=await fetchT(url.href);
     const j=await r.json(); if(!j.ok) throw new Error(j.error||'load failed'); return j.data;
   },
   async write(op){
