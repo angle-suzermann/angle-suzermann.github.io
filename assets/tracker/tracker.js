@@ -71,6 +71,7 @@ const ParentStore={
 // Keep backend IDs (and therefore existing ticks); the former 10-point
 // Revision Test remains Unit test. Revision is a new independent item.
 const baseStore=PARENT?ParentStore:(live?Sheets:Demo);
+let lastGroupReadAt=null,initialGroupReadPending=true;
 const Store={
   async load(){
     if(baseStore===Demo)return b1DevelopingStructure(await baseStore.load());
@@ -99,6 +100,7 @@ const Store={
         }else cc.sections.push(s);
       }
     }
+    lastGroupReadAt=Date.now();
     return b1DevelopingStructure(data);
   },
   write(op){return baseStore.write(op)}
@@ -614,7 +616,7 @@ document.addEventListener('change',e=>{
         const {loadWithPreview}=await import('/assets/tracker/loading.js?v=2');
         D=await loadWithPreview({identity:['group',PARENT?'parent':'teacher',PARENT?QP.get('a'):cfg.url,PARENT?QP.get('p'):cfg.token,LOCK],load:()=>initialRequest,preview:d=>{D=d;if(PARENT)renderParent();else render();}});
       }
-    }finally{clearTimeout(slow)}
+    }finally{initialGroupReadPending=false;clearTimeout(slow)}
     setSync(live?'ok':'','' );$('#syncTxt').textContent=live?'Synced':'Demo';
     if(live&&!PARENT&&pending.length)flush();
   }catch(e){
@@ -633,7 +635,8 @@ function canRefreshSubmissions(){
     &&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,textarea,select,[contenteditable="true"]');
 }
 async function refreshSubmissions(){
-  if(submissionRefreshBusy||!canRefreshSubmissions())return;
+  if(initialGroupReadPending||submissionRefreshBusy||homeworkReviewSaving||!canRefreshSubmissions())return;
+  if(lastGroupReadAt!==null&&Date.now()-lastGroupReadAt<30000)return;
   submissionRefreshBusy=true;
   try{
     const fresh=await Store.load();
