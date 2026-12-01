@@ -12,7 +12,7 @@ const WANT=window.TRACKER_PLANS||[];
 const QP=new URLSearchParams(location.search);
 const STUDENT=!!(QP.get('a')&&QP.get('p'));
 const PARENT=STUDENT&&QP.get('parent')==='1'&&!WANT.every(id=>/^emp-/.test(id));
-const INDIVIDUAL_CORE_PILOT=STUDENT&&WANT.includes('ege-ulyana')&&QP.get('view')!=='report'&&!QP.has('report');
+const INDIVIDUAL_CORE_PILOT=PARENT&&WANT.includes('ege-ulyana')&&QP.get('view')!=='report'&&!QP.has('report');
 const individualReportCache=new Map();          // opened with a student link
 /* connect another device: open a link with ?s=<code>, or paste the link/code in the settings (gear) */
 const setupCode=c=>btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,t:c.token})))).replace(/\+/g,'-').replace(/\//g,'_');
