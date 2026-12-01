@@ -79,7 +79,7 @@
  function panel(o){
   entries.set(o.id,o);
   setTimeout(()=>openRequested(o),0);
-  if(o.webEdition)setTimeout(()=>hydrate(o),0);
+  if(o.webEdition)setTimeout(()=>hydrate(o,0),0);
   const all=reports(o),title=(o.audience==='student'?'Личный фидбек — ':'Карточка для родителей — ')+o.name;
   const share=o.shareUrl?`<a class="report-title" href="${esc(o.shareUrl)}">${esc(title)}</a><button type="button" class="btn ghost" data-share-url="${esc(o.shareUrl)}" data-share-title="${esc(title)}">Поделиться</button>`:'';
   const content=all.length?all.map((r,i)=>i?`<details class="report-history"><summary>${r.date?'Отчёт от '+esc(String(r.date).slice(0,10)):'Без даты'} · ${esc(String(r.source).replace(/\.pdf$/i,''))}</summary>${webReport(o,r,i)}</details>`:webReport(o,r,i)).join(''):`${share}<button type="button" class="btn" data-report-pdf="${esc(o.id)}">Скачать отчёт PDF</button>`;
@@ -115,14 +115,34 @@
   }catch(err){feedback.textContent=err.message.startsWith('Исходный PDF')?err.message:'Не удалось скачать исходный PDF. Попробуйте ещё раз.'}
   finally{button.disabled=false}
  });
- async function hydrate(o){
-  for(const [index,report] of reports(o).entries()){
-   try{
-    const blob=await originalPdf(report,true),edition=JSON.parse(await blob.text());
-    if(edition.version!==1||typeof edition.text!=='string'||edition.text.length>100000)throw new Error('Invalid web edition');
-    for(const root of document.querySelectorAll('[data-report]'))if(root.dataset.report===o.id){const target=root.querySelector(`[data-report-web="${index}"]`);if(target){target.innerHTML=reportBody(edition.text,o.audience);target.dataset.webLoaded='true'}}
-   }catch{for(const root of document.querySelectorAll('[data-report]'))if(root.dataset.report===o.id){const target=root.querySelector(`[data-report-web="${index}"]`);if(target)target.textContent='Не удалось открыть текст отчёта. Попробуйте обновить страницу или скачайте PDF.'}}
+ async function hydrate(o,index){
+  if(entries.get(o.id)!==o)return;
+  const report=reports(o)[index];
+  if(!report)return;
+  const targets=Array.from(document.querySelectorAll('[data-report]'))
+   .filter(root=>root.dataset.report===o.id)
+   .map(root=>root.querySelector(`[data-report-web="${index}"]`))
+   .filter(target=>target&&!target.dataset.webState);
+  if(!targets.length)return;
+  targets.forEach(target=>{target.dataset.webState='loading'});
+  try{
+   const blob=await originalPdf(report,true),edition=JSON.parse(await blob.text());
+   if(edition.version!==1||typeof edition.text!=='string'||edition.text.length>100000)throw new Error('Invalid web edition');
+   const body=reportBody(edition.text,o.audience);
+   targets.forEach(target=>{target.innerHTML=body;target.dataset.webState='loaded';target.dataset.webLoaded='true'});
+  }catch{
+   targets.forEach(target=>{
+    target.textContent='Не удалось открыть текст отчёта. Попробуйте обновить страницу или скачайте PDF.';
+    target.dataset.webState='failed';
+   });
   }
  }
+ document.addEventListener('toggle',event=>{
+  const history=event.target;
+  if(!history.matches?.('.report-history')||!history.open)return;
+  const root=history.closest('[data-report]'),target=history.querySelector('[data-report-web]');
+  const o=entries.get(root?.dataset.report);
+  if(o?.webEdition&&target)hydrate(o,Number(target.dataset.reportWeb));
+ },true);
  window.AngleParentReports={panel,shareButton:toolbarShare};
 })();
