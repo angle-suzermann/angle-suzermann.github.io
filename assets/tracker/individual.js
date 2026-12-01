@@ -11,7 +11,9 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 const WANT=window.TRACKER_PLANS||[];
 const QP=new URLSearchParams(location.search);
 const STUDENT=!!(QP.get('a')&&QP.get('p'));
-const PARENT=STUDENT&&QP.get('parent')==='1'&&!WANT.every(id=>/^emp-/.test(id));          // opened with a student link
+const PARENT=STUDENT&&QP.get('parent')==='1'&&!WANT.every(id=>/^emp-/.test(id));
+const INDIVIDUAL_CORE_PILOT=STUDENT&&WANT.includes('ege-ulyana')&&QP.get('view')!=='report'&&!QP.has('report');
+const individualReportCache=new Map();          // opened with a student link
 /* connect another device: open a link with ?s=<code>, or paste the link/code in the settings (gear) */
 const setupCode=c=>btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,t:c.token})))).replace(/\+/g,'-').replace(/\//g,'_');
 function readSetup(x){try{x=String(x||'').trim();const m=x.match(/[?&]s=([^&#\s]+)/);if(m)x=m[1];x=x.replace(/-/g,'+').replace(/_/g,'/');const o=JSON.parse(decodeURIComponent(escape(atob(x))));return o.u&&o.t?{url:o.u,token:o.t}:null}catch{return null}}
@@ -98,7 +100,7 @@ const Sheets={
   async write(op){await post({...op,token:cfg.token})}
 };
 const StudentStore={
-  async load(){const r=await fetchT(QP.get('a')+'?view=plans&p='+encodeURIComponent(QP.get('p'))+'&audience='+(PARENT?'parent':'student'));const j=await r.json();if(!j.ok)throw new Error('This link is not valid. Ask your teacher for a new one.');return j.data},
+  async load(){const r=await fetchT(individualRecipientUrl(PARENT?'parent':'student',INDIVIDUAL_CORE_PILOT?'core':''));const j=await r.json();if(!j.ok)throw new Error('This link is not valid. Ask your teacher for a new one.');return j.data},
   async write(op){await post({...op,key:QP.get('p')})}
 };
 const Store=STUDENT?StudentStore:(live?Sheets:Demo);
@@ -307,16 +309,60 @@ function addBar(pl,bi){
     <p class="erow"><button class="btn" data-addtask="1">Add</button>${pl.blocks.length?'<button class="btn ghost" data-addclose="1">Close</button>':''}</p></div>`:'';
   return `<div class="addbar"><button class="btn" data-addopen="1">+ Add task</button></div>${form}`;
 }
+function individualRecipientUrl(audience,part){
+  const url=new URL(QP.get('a'));
+  url.searchParams.set('view','plans');
+  url.searchParams.set('p',QP.get('p'));
+  url.searchParams.set('audience',audience);
+  if(part)url.searchParams.set('part',part);
+  return url.href;
+}
+async function loadIndividualReportDetails(details){
+  if(!details.open||details.dataset.reportState==='loading'||details.dataset.reportState==='loaded')return;
+  const pl=P(),audience=details.dataset.individualReport,key=pl.id+'|'+audience;
+  const body=details.querySelector('[data-individual-report-body]');
+  details.dataset.reportState='loading';
+  body.textContent='Загружаем отчёты…';
+  try{
+    if(!individualReportCache.has(key)){
+      const response=await fetchT(individualRecipientUrl(audience,'reports'),{},25000);
+      const result=await response.json();
+      if(!result.ok||!Array.isArray(result.data?.reports)||result.data.reports.some(r=>r.plan!==pl.id))throw Error('Не удалось загрузить отчёты.');
+      individualReportCache.set(key,result.data.reports);
+    }
+    body.innerHTML=AngleParentReports.panel(individualReportOptions(pl,audience));
+    details.dataset.reportState='loaded';
+  }catch(_){
+    details.dataset.reportState='error';
+    body.innerHTML='<p>Не удалось загрузить отчёты. <button class="btn ghost" type="button" data-individual-report-retry>Повторить</button></p>';
+  }
+}
+document.addEventListener('toggle',event=>{
+  const details=event.target;
+  if(details.matches?.('details[data-individual-report]')&&details.open)loadIndividualReportDetails(details);
+},true);
+document.addEventListener('click',event=>{
+  const button=event.target.closest?.('[data-individual-report-retry]');
+  if(button)loadIndividualReportDetails(button.closest('details[data-individual-report]'));
+});
 function individualReportOptions(pl,audience=PARENT?'parent':'student'){
   const url=new URL(location.pathname,location.origin),api=STUDENT?QP.get('a'):cfg.url,key=STUDENT?QP.get('p'):pl.key;
   if(api&&key){url.searchParams.set('a',api);url.searchParams.set('p',key);if(audience==='parent')url.searchParams.set('parent','1');else url.searchParams.set('view','report')}
   return {id:'plan|'+pl.id+'|'+audience,name:pl.student,course:pl.title,audience,
     webEdition:(/^emp-/.test(pl.id)||pl.id==='ege-maria')&&audience==='student',
     shareUrl:api&&key?url.href:'',
-    reports:(D.reports||[]).filter(r=>r.plan===pl.id&&((audience==='student')===String(r.id||'').startsWith('feedback|')))
+    reports:(individualReportCache.get(pl.id+'|'+audience)||D.reports||[]).filter(r=>r.plan===pl.id&&((audience==='student')===String(r.id||'').startsWith('feedback|')))
   };
 }
-function individualReport(pl,audience=PARENT?'parent':'student'){return window.AngleParentReports?AngleParentReports.panel(individualReportOptions(pl,audience)):''}
+function individualReport(pl,audience=PARENT?'parent':'student'){
+  if(!window.AngleParentReports)return '';
+  if(!D.reportsDeferred||individualReportCache.has(pl.id+'|'+audience))return AngleParentReports.panel(individualReportOptions(pl,audience));
+  if(audience==='student')queueMicrotask(()=>{
+    const details=document.querySelector('details[data-individual-report="student"][open]');
+    if(details)loadIndividualReportDetails(details);
+  });
+  return `<details data-individual-report="${esc(audience)}"${audience==='student'?' open':''}><summary class="btn ghost">${audience==='parent'?'Отчёты для родителей':'Личный фидбек'}</summary><div data-individual-report-body></div></details>`;
+}
 function individualShare(pl){return window.AngleParentReports?.shareButton?AngleParentReports.shareButton(individualReportOptions(pl,'student')):''}
 // date is the lesson date; when is a task deadline and must not exclude assigned homework.
 function lessonHasStarted(task,asOf=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Moscow'})){
@@ -566,12 +612,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[d
       if(!live&&!STUDENT)d=await initialRequest;
       else{
         const {loadWithPreview}=await import('/assets/tracker/loading.js?v=2');
-        d=await loadWithPreview({identity:['individual',STUDENT?'student':'teacher',STUDENT?QP.get('a'):cfg.url,STUDENT?QP.get('p'):cfg.token,WANT],load:()=>initialRequest,preview:data=>{D={reports:data.reports||[],plans:newestFirst((data.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};render();}});
+        d=await loadWithPreview({identity:['individual',STUDENT?'student':'teacher',STUDENT?QP.get('a'):cfg.url,STUDENT?QP.get('p'):cfg.token,WANT,INDIVIDUAL_CORE_PILOT?'core':'full',PARENT?'parent':'student'],load:()=>initialRequest,preview:data=>{D={reportsDeferred:data.reportsDeferred===true,reports:data.reports||[],plans:newestFirst((data.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};render();}});
       }
     }finally{clearTimeout(slow)}
     d.plans=d.plans||[];
     if(live&&!STUDENT)for(const np of (window.TRACKER_NEW_PLANS||[]))if(!d.plans.some(p=>p.id===np.id)){d.plans.push({id:np.id,student:np.student,title:np.title,key:'',blocks:[]});send({a:'addPlan',id:np.id,student:np.student,title:np.title,folder:np.folder||''})}
-    D={reports:d.reports||[],plans:newestFirst((d.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};
+    D={reportsDeferred:d.reportsDeferred===true,reports:d.reports||[],plans:newestFirst((d.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};
     setSync(live||STUDENT?'ok':'','');$('#syncTxt').textContent=live||STUDENT?'Synced':'Demo';
     if(!PARENT&&(live||STUDENT)&&pending.length)flush();
   }catch(e){if(e.previewShown){setSync('err','Offline · saved copy');return}$('#view').innerHTML=`<div class="card empty"><b>Could not load data.</b><br>${esc(e.message)}${STUDENT?'':'<br><br>Check the URL and token in ⚙.'}${retryBtn}</div>`;setSync('err','Offline');return}
