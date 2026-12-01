@@ -676,12 +676,93 @@ function homeworkQueue(){
  return '<details class="hw-review-item" data-homework="'+esc(r.id)+'" data-hw-version="'+(Number(r.version)||1)+'"><summary><span><b>'+esc(r.student)+'</b> · '+esc(r.title)+'</span><span class="hw-review-meta">Отправлено '+esc(homeworkSubmitted(r.submitted))+(r.due?' · Сдать до '+esc(homeworkDay(r.due)):'')+'</span></summary><div class="hw-review-body"><p><a href="'+esc(r.url)+'" target="_blank" rel="noopener">Карточка ↗</a>'+(Array.isArray(r.photoMailIds)&&r.photoMailIds.length?' · <a target="_blank" rel="noopener" href="https://mail.google.com/mail/u/?authuser=angle.assign%40gmail.com#search/'+encodeURIComponent(r.photoMailIds.slice(-1)[0])+'">Фото в почте ('+(Number(r.photoCount)||0)+') ↗</a>':'')+(link?' · <a href="'+esc(link)+'" target="_blank" rel="noopener">Фото / работа ↗</a>':'')+'</p>'+(r.comment?'<p class="hw-review-comment">'+esc(r.comment)+'</p>':'')+rows+(parts.length?'<label class="hw-save-binding"><input type="checkbox" data-hw-save-bindings checked> Запомнить выбранные связи карточки</label><div class="hw-review-actions">'+(pendingParts.length?'<button type="button" class="btn ghost" data-hw-accept-all>Принять все ожидающие части</button>':'')+'<button type="button" class="btn" data-hw-save>Сохранить проверку</button></div>':'')+'<p data-hw-review-status role="status"></p></div></details>';
  }).join(''):'<p class="sub">Заявок по этому фильтру нет.</p>')+'</section>';
 }
+function applyHomeworkReview(review, record) {
+ const row=review?.homework;
+ if(!row||row.id!==record.id||row.course!==record.course||String(row.studentId)!==String(record.studentId))throw Error('Получена другая карточка.');
+ const prefix=row.course+'|'+row.studentId+'|';
+ const progress={...D.progress};
+ Object.keys(progress).filter(k=>k.startsWith(prefix)).forEach(k=>delete progress[k]);
+ D.progress=Object.assign(progress,review.progress);
+ D.homework=D.homework.map(r=>r.id===row.id?row:r);
+ D.homeworkBindings=(D.homeworkBindings||[]).filter(b=>b.cardId!==row.cardId).concat(review.bindings);
+ D.rewards=(D.rewards||[]).filter(r=>r.course!==row.course||String(r.studentId)!==String(row.studentId)).concat(review.rewards);
+ D.rewardVersion=review.rewardVersion;
+}
+function updateHomeworkReviewItem(box, id) {
+ const queue=box.closest('.hw-review-queue');
+ if(!queue||!queue.isConnected)return;
+ const template=document.createElement('template');
+ template.innerHTML=homeworkQueue();
+ const fresh=template.content.querySelector('.hw-review-queue');
+ if(!fresh)return;
+ const replacement=[...fresh.querySelectorAll('[data-homework]')].find(item=>item.dataset.homework===String(id));
+ if(replacement){
+   replacement.open=box.open;
+   box.replaceWith(replacement);
+ }else{
+   box.remove();
+   if(!queue.querySelector('[data-homework]')){
+     queue.replaceWith(fresh);
+     return;
+   }
+ }
+ queue.querySelector('h2').textContent=fresh.querySelector('h2').textContent;
+}
+async function readHomeworkReview(id) {
+ const url=new URL(cfg.url);
+ url.searchParams.set('token',cfg.token);
+ url.searchParams.set('view','homeworkReview');
+ url.searchParams.set('id',id);
+ const response=await fetch(url,{signal:AbortSignal.timeout(25000),cache:'no-store'});
+ const result=await response.json();
+ if(!response.ok||!result.ok||!result.review)throw Error('Не удалось перечитать проверку.');
+ return result.review;
+}
+function matchesHomeworkReview(row,version,decisions) {
+ const targets=values=>JSON.stringify((values||[]).map(t=>[String(t.scope),String(t.item)]).sort());
+ return Number(row.version)>version&&decisions.every(d=>{
+   const part=homeworkPartsOf(row).find(p=>p.partId===d.partId);
+   return part&&part.status===d.status&&String(part.note||'').trim()===d.note.trim()
+     &&(d.status!=='confirmed'||targets(part.targets)===targets(d.targets));
+ });
+}
+let homeworkReviewSaving=false;
 async function reviewHomeworkClick(button){
- if(PARENT||!live)return;const box=button.closest('[data-homework]'),message=box.querySelector('[data-hw-review-status]');if(pending.length||flushing){message.textContent='Дождитесь сохранения предыдущих изменений.';return;}
- const decisions=[...box.querySelectorAll('[data-hw-part]')].flatMap(p=>{const select=p.querySelector('[data-hw-part-decision]'),note=p.querySelector('[data-hw-part-note]');const status=select.value||((note.value!==note.dataset.originalNote&&['confirmed','returned'].includes(p.dataset.hwOriginalStatus))?p.dataset.hwOriginalStatus:'');return status?[{partId:p.dataset.hwPart,status,note:note.value,targets:[...p.querySelector('[data-hw-targets]').selectedOptions].flatMap(o=>b1DevelopingTargets(ui.course,JSON.parse(o.value)).filter(t=>st(ui.course,String((D.homework||[]).find(r=>String(r.id)===box.dataset.homework)?.studentId||''),t.scope,t.item)!=='N/A'))}]:[];});
+ if(PARENT||!live)return;
+ const box=button.closest('[data-homework]'),message=box.querySelector('[data-hw-review-status]');
+ if(homeworkReviewSaving||pending.length||flushing){message.textContent='Дождитесь сохранения предыдущих изменений.';return;}
+ const record=(D.homework||[]).find(r=>String(r.id)===box.dataset.homework);
+ if(!record)return;
+ const version=Number(box.dataset.hwVersion);
+ const decisions=[...box.querySelectorAll('[data-hw-part]')].flatMap(p=>{const select=p.querySelector('[data-hw-part-decision]'),note=p.querySelector('[data-hw-part-note]');const status=select.value||((note.value!==note.dataset.originalNote&&['confirmed','returned'].includes(p.dataset.hwOriginalStatus))?p.dataset.hwOriginalStatus:'');return status?[{partId:p.dataset.hwPart,status,note:note.value,targets:[...p.querySelector('[data-hw-targets]').selectedOptions].flatMap(o=>b1DevelopingTargets(record.course,JSON.parse(o.value)).filter(t=>st(record.course,String(record.studentId),t.scope,t.item)!=='N/A'))}]:[];});
  if(!decisions.length){message.textContent='Выберите решение хотя бы для одной части.';return;}if(decisions.some(d=>d.status==='confirmed'&&!d.targets.length)){message.textContent='Для принимаемых частей выберите пункты трекера.';return;}
- box.querySelectorAll('button').forEach(b=>b.disabled=true);message.textContent='Сохраняем…';
- try{const response=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'reviewHomework',token:cfg.token,id:box.dataset.homework,expectedVersion:Number(box.dataset.hwVersion),saveBindings:box.querySelector('[data-hw-save-bindings]').checked,decisions}),signal:AbortSignal.timeout(45000)});const result=await response.json();if(!response.ok||!result.ok)throw Error(result.error||'Не удалось сохранить');D=await Store.load();render();toast('Проверка сохранена. Принятые части подтверждены в трекере.');}catch(e){message.textContent=e.message;box.querySelectorAll('button').forEach(b=>b.disabled=false);}
+ const buttons=box.querySelectorAll('button');
+ buttons.forEach(b=>b.disabled=true);
+ homeworkReviewSaving=true;
+ message.textContent='Сохраняем…';
+ try{
+   let result;
+   try{
+     const response=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'reviewHomework',token:cfg.token,id:record.id,expectedVersion:version,saveBindings:box.querySelector('[data-hw-save-bindings]').checked,includeReviewState:true,decisions}),signal:AbortSignal.timeout(45000)});
+     result=await response.json();
+   }catch(_){
+     message.textContent='Ответ задержался. Проверяем, сохранилось ли решение…';
+     try{
+       const review=await readHomeworkReview(record.id);
+       if(matchesHomeworkReview(review.homework,version,decisions))result={ok:true,review};
+       else if(Number(review.homework.version)>version){
+         applyHomeworkReview(review,record);updateHomeworkReviewItem(box,record.id);toast('Карточка изменилась. Проверьте сохранённые решения.');return;
+       }
+     }catch(_){}
+     if(!result){message.textContent='Сохранение не подтверждено. Нажмите «Обновить» и проверьте статус перед повтором.';return;}
+   }
+   if(!result.ok){message.textContent=result.error||'Не удалось сохранить проверку.';return;}
+   if(!result.review){message.textContent='Проверка сохранена. Нажмите «Обновить», чтобы увидеть новые статусы.';return;}
+   applyHomeworkReview(result.review,record);
+   updateHomeworkReviewItem(box,record.id);
+   toast(result.rewardError?'Проверка сохранена. '+result.rewardError:'Проверка сохранена.');
+ }catch(_){message.textContent='Обновите список, чтобы проверить статус заявки.';}
+ finally{homeworkReviewSaving=false;buttons.forEach(b=>b.disabled=false);}
 }
 function homeworkAssignmentsFor(s){return (D.homeworkAssignments||[]).filter(a=>a.course===ui.course&&String(a.studentId)===String(s.id));}
 function homeworkLinkFor(x,s){return homeworkAssignmentsFor(s).find(a=>homeworkCanonical(a.url)===homeworkCanonical(x.link))?.accessUrl||x.link;}
