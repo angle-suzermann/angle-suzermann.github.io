@@ -745,6 +745,7 @@ async function reviewHomeworkClick(button){
  const buttons=box.querySelectorAll('button');
  buttons.forEach(b=>b.disabled=true);
  homeworkReviewSaving=true;
+ const measure=record.course==='Flyers'||record.course==='B1',started=performance.now();
  message.textContent='Сохраняем…';
  try{
    let result;
@@ -766,7 +767,9 @@ async function reviewHomeworkClick(button){
    if(!result.review){message.textContent='Проверка сохранена. Нажмите «Обновить», чтобы увидеть новые статусы.';return;}
    applyHomeworkReview(result.review,record);
    updateHomeworkReviewItem(box,record.id);
-   toast(result.rewardError?'Проверка сохранена. '+result.rewardError:'Проверка сохранена.');
+   const seconds=measure?((performance.now()-started)/1000).toFixed(1).replace('.',','):'';
+   const saved=seconds?'Проверка сохранена за '+seconds+' с.':'Проверка сохранена.';
+   toast(result.rewardError?saved+' '+result.rewardError:saved);
  }catch(_){message.textContent='Обновите список, чтобы проверить статус заявки.';}
  finally{homeworkReviewSaving=false;buttons.forEach(b=>b.disabled=false);}
 }
