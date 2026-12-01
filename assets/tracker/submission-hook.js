@@ -55,32 +55,52 @@
   }
   window.angleRetryRejectedSubmissions = requeueRejected;
 
+  /* v9 (01.12.2026): a delivery made while an earlier flush was still waiting for the tracker (e.g. a queued record
+     replayed when the page opened) used to wait for the 30-second timer; if the page was closed first, the record stayed
+     on the device. Now every new delivery is sent at once (keepalive, so it survives closing the page), and a flush
+     requested during another flush runs again afterwards. Records being sent are never sent twice in parallel. */
+  const inflight = {};
+  let again = false;
+  async function sendOne(item, keepalive) {
+    if (inflight[item.id]) return 'busy';
+    inflight[item.id] = true;
+    try {
+      let r, result;
+      try {
+        const init = { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(item.payload), signal: timeoutSignal(45000) };
+        if (keepalive) init.keepalive = true;
+        r = await original(endpoint, init);
+        result = await r.json();
+      } catch (_) { message('Работа отправлена учителю. Трекер временно недоступен; повторим запись автоматически.'); return 'network'; }   // keep everything, try later
+      if (!r.ok || !result || !result.ok) {
+        const count = (item.rejected || 0) + 1;
+        if (count >= MAX_REJECTIONS) { park(item, (result && result.error) || 'HTTP ' + r.status); message('Работа отправлена учителю, но трекер не принял запись. Она сохранена на этом устройстве.', true); }
+        else { update(item.id, { rejected: count, reason: (result && result.error) || 'HTTP ' + r.status }); message('Работа отправлена учителю. Трекер пока не принял запись; повторим автоматически.'); }
+        return 'rejected';   // one problem record never blocks the others
+      }
+      if (result.matched) {
+        write(read().filter(x => x.id !== item.id));
+        message(result.suggested ? 'Работа записана в трекер и ждёт проверки учителя.' : (result.credited ? 'Сдача подтверждена в трекере. ' : 'Результат сохранён в трекере. ') + 'Открытые ответы проверит учитель.');
+      } else if (result.reason === 'no_assignment' || result.reason === 'no_plan_task') {
+        write(read().filter(x => x.id !== item.id));   // the page is simply not assigned to anybody: nothing to record
+      } else {
+        park(item, result.reason || 'not_matched');
+        message('Работа отправлена учителю. Трекер не нашёл ваше имя в списке: сообщите учителю.', true);
+      }
+      return 'done';
+    } finally { delete inflight[item.id]; }
+  }
   async function flush() {
-    if (flushing) return;
+    if (flushing) { again = true; return; }
     flushing = true;
     try {
-      for (const item of read()) {
-        let r, result;
-        try {
-          r = await original(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(item.payload), signal: timeoutSignal(45000) });
-          result = await r.json();
-        } catch (_) { message('Работа отправлена учителю. Трекер временно недоступен; повторим запись автоматически.'); break; }   // network problem: keep everything, try later
-        if (!r.ok || !result || !result.ok) {
-          const count = (item.rejected || 0) + 1;
-          if (count >= MAX_REJECTIONS) { park(item, (result && result.error) || 'HTTP ' + r.status); message('Работа отправлена учителю, но трекер не принял запись. Она сохранена на этом устройстве.', true); }
-          else { update(item.id, { rejected: count, reason: (result && result.error) || 'HTTP ' + r.status }); message('Работа отправлена учителю. Трекер пока не принял запись; повторим автоматически.'); }
-          continue;   // one problem record never blocks the others
+      do {
+        again = false;
+        for (const item of read()) {
+          if (inflight[item.id]) continue;
+          if (await sendOne(item, false) === 'network') { again = false; break; }
         }
-        if (result.matched) {
-          write(read().filter(x => x.id !== item.id));
-          message((result.credited ? 'Сдача подтверждена в трекере. ' : 'Результат сохранён в трекере. ') + 'Открытые ответы проверит учитель.');
-        } else if (result.reason === 'no_assignment' || result.reason === 'no_plan_task') {
-          write(read().filter(x => x.id !== item.id));   // the page is simply not assigned to anybody: nothing to record
-        } else {
-          park(item, result.reason || 'not_matched');
-          message('Работа отправлена учителю. Трекер не нашёл ваше имя в списке: сообщите учителю.', true);
-        }
-      }
+      } while (again);
     } finally { flushing = false; }
   }
 
@@ -158,8 +178,9 @@
       const pop = () => { if (window.AngleConfetti && !window.AngleConfetti.recent(60000)) window.AngleConfetti.burst(); };
       if (window.AngleConfetti) pop(); else { const cs = document.createElement('script'); cs.src = '/assets/confetti.js?v=4'; cs.onload = pop; document.head.appendChild(cs); }
     } catch (_) {}
-    write(read().concat([{ id: String(Date.now()) + '-' + Math.random().toString(36).slice(2), payload: item }]).slice(-60));
-    flush();
+    const queued = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2), payload: item };
+    write(read().concat([queued]).slice(-60));
+    sendOne(queued, true).then(() => flush());   // v9: never waits behind an earlier flush
   }
   function accepted(url, response) {
     return response.clone().json().then(result => {
