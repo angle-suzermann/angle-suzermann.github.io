@@ -554,3 +554,7 @@ Perplexity (сбор MEE только чтением, VPN/VPS; доступа к
 - `handoffs/2026-11-04-weekly-inventory.md` — исторический снимок инвентаризации; статусы сервера и публикации могли измениться после его составления. Перед действиями проверять текущее состояние.
 
 MEE rewards v33 (11.11.2026): see docs/homework-rewards.md. MEE done is not acceptance: require mapped Unit ✓; due or final tick date. Teacher sync returns course-scoped read-only meeUnmatched diagnostics. Never use a live awarding sync for QA; preview:true is read-only. Private server remains outside this repository.
+
+## ЕГЭ, устная часть, задание 4 — правило от 02.12.2026
+
+Не подписывать фотографии и не давать им названия или номера. В формулировках задания, подсказках и образцах ответа использовать естественные отсылки: «the first photo / the second photo», «one photo / the other photo», «in one photo … in the other …». Описывать содержание можно в тексте ответа и в доступном alt. Проверять подписи под фото, заголовки, варианты ответа и образцы при создании и обновлении материалов.
