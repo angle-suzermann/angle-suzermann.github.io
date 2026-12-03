@@ -1,7 +1,7 @@
 /* ANGLE stars: the server ledger awards; this file only presents and animates. */
 (()=>{'use strict';
 const script=document.currentScript,base=new URL('./',script.src),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pool=['eggcellent-a','eggcellent-b','i_love_it','too_cool-a','too_cool-b','awesome','great_work','good_job','eggdog-angle-star','eggdog-angle-reader','eggdog-angle-homework','eggdog-angle-rocket','eggdog-angle-trophy','eggdog-angle-magic','eggdog-angle-artist','eggdog-angle-celebration','eggdog-strobbery','eggdog-strobbery-angle','eggdog-calling-police'];
+const pool=['eggcellent-a','eggcellent-b','i_love_it','too_cool-a','too_cool-b','awesome','great_work','good_job','eggdog-angle-star','eggdog-angle-reader','eggdog-angle-homework','eggdog-angle-rocket','eggdog-angle-trophy','eggdog-angle-magic','eggdog-angle-artist','eggdog-angle-celebration','eggdog-strobbery','eggdog-strobbery-angle','eggdog-calling-police','purple-khinkali'];
 const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('rewards.css?v=11',base);document.head.append(css);
 const starSrc=new URL('brand/rewards/star.png?v=1',base).href,shineSrc=new URL('brand/rewards/star-shine.png?v=1',base).href;
 const star=(cls='')=>`<span class="angle-reward-star ${cls}" aria-hidden="true"><img src="${cls.includes('reward-star-empty')?starSrc:shineSrc}" alt="" draggable="false"><i class="glint g1"></i><i class="glint g2"></i></span>`;
