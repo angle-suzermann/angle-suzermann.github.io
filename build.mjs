@@ -281,7 +281,7 @@ function injectHead(dir) {
     const hasHead = /<head(?:\s[^>]*)?>/i.test(src);
     if (!hasHead && !/name=["']ws:course-id["']/i.test(src)) continue;
     let cleaned = src
-      .replace(/(\/assets\/rewards\.js)(?:\?v=[^"']*)?/g, '$1?v=9')
+      .replace(/(\/assets\/rewards\.js)(?:\?v=[^"']*)?/g, '$1?v=11')
       .replace(/(\/assets\/(?:confetti|homework-submit|test-engine|sticker-logic|tracker\/submission-hook)\.js)(?:\?v=[^"']*)?/g, '$1?v=celebrate8')
       .replace(/(\/assets\/student-picker\.js)(?:\?v=[^"']*)?/g, '$1?v=3')
       .replace(/(\/assets\/ws-tools\.js)(?:\?v=[^"']*)?/g, `$1?v=${WT_VERSION}`)
@@ -325,7 +325,7 @@ function injectHead(dir) {
     const trackerBadgeTag=/assets\/tracker\/(?:tracker|individual)\.js/.test(src)&&!src.includes('/assets/tracker/badge.js')?`<script src="${BASE}/assets/tracker/badge.js?v=1" defer></script>\n`:'';
     const celebrationTag=isMaterial&&!isTracker?`<script src="${BASE}/assets/confetti.js?v=4" defer></script>\n`:'';
     cleaned=cleaned.replace(/homework-photos\.js\?v=1/g,'homework-photos.js?v=2').replace(/homework-submit\.js\?v=[^"'\s<]+/g,'homework-submit.js?v=review14');
-    cleaned=cleaned.replace(/(\/assets\/(?:rewards|sticker-data|sticker-logic)\.js)(?:\?[^\x22\x27\s<>]*)?(?=[\x22\x27])/g, '$1?v=10');
+    cleaned=cleaned.replace(/(\/assets\/(?:sticker-data|sticker-logic)\.js)(?:\?[^\x22\x27\s<>]*)?(?=[\x22\x27])/g, '$1?v=10');
     const fixedBadgeTag=`<script src="${BASE}/assets/fixed-badge.js?v=10" defer></script>\n`;
     const tags = `${celebrationTag}${fixedBadgeTag}${trackerBadgeTag}${rewardTag}${pickerTag}${photoTag}${submissionTag}${scopeTag}${iconTags}${ogTags(cleaned, p)}${swTag}${wxTag}${ttTag}${wtTag}${worksheetUi}`;
     const out = !hasHead
