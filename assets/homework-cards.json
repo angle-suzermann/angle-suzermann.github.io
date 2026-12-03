@@ -700,5 +700,33 @@
         ]
       }
     ]
+  },
+  {
+    "id": "38d8010a-df17-4f03-8f80-6f0461073f70",
+    "path": "/as2/Unit 3/homework-2026-12-10/",
+    "courseId": "as2",
+    "course": "Starters",
+    "lesson": "2026-12-10",
+    "due": "2026-12-17",
+    "title": "05. Homework 10 Dec — Academy Stars WB pp.34–35",
+    "parts": [
+      {
+        "id": "wb-functional",
+        "label": "Workbook · page 34",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3"
+        ]
+      },
+      {
+        "id": "wb-check",
+        "label": "Workbook · page 35 · How am I doing?",
+        "taskIds": [
+          "wb4",
+          "wb5"
+        ]
+      }
+    ]
   }
 ]
