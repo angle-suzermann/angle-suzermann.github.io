@@ -511,29 +511,13 @@
     "course": "Starters",
     "lesson": "2026-12-03",
     "due": "2026-12-10",
-    "title": "04. Homework 3 Dec — What a cool phone! (WB pp.34–35 + Grammar Goals p.23 + Phonics st)",
+    "title": "04. Homework 3 Dec — Grammar Goals pp.22–23 + Phonics st",
     "parts": [
-      {
-        "id": "wb-functional",
-        "label": "Workbook · page 34",
-        "taskIds": [
-          "wb1",
-          "wb2",
-          "wb3"
-        ]
-      },
-      {
-        "id": "wb-check",
-        "label": "Workbook · page 35 · How am I doing?",
-        "taskIds": [
-          "wb4",
-          "wb5"
-        ]
-      },
       {
         "id": "grammar-goals",
         "label": "Grammar Goals · page 23",
         "taskIds": [
+          "gg22",
           "gg1"
         ]
       },
@@ -592,16 +576,21 @@
     "course": "Movers",
     "lesson": "2026-12-03",
     "due": "2026-12-08",
-    "title": "08. Homework 3 Dec — An email: and, also, too (WB pp.98–99 + Phonics e, i)",
+    "title": "08. Homework 3 Dec — Grammar Goals pp.64–65 + SB p.97 + Phonics",
     "parts": [
       {
-        "id": "workbook",
-        "label": "Workbook · pages 98–99",
+        "id": "grammar-goals",
+        "title": "Grammar Goals pp.64–65",
         "taskIds": [
-          "wb1",
-          "wb2",
-          "wb3",
-          "wb4"
+          "gg64",
+          "gg65"
+        ]
+      },
+      {
+        "id": "corrections",
+        "title": "AS3 SB p.97 · Работа над ошибками в классе",
+        "taskIds": [
+          "sb97"
         ]
       },
       {
@@ -687,6 +676,27 @@
           "rv2",
           "rv3",
           "rv4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "09949557-f51d-4a7a-b69c-ba5e1299c0ca",
+    "path": "/as3/Unit 9/homework-2026-12-08/",
+    "courseId": "as3",
+    "course": "Movers",
+    "lesson": "2026-12-08",
+    "due": "2026-12-10",
+    "title": "09. Homework 8 Dec — Writing an email (WB pp.98–99)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · pages 98–99",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3",
+          "wb4"
         ]
       }
     ]
