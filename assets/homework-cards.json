@@ -576,7 +576,7 @@
     "course": "Movers",
     "lesson": "2026-12-03",
     "due": "2026-12-08",
-    "title": "08. Homework 3 Dec — Grammar Goals pp.64–65 + SB p.97 + Phonics",
+    "title": "08. Homework 3 Dec — Grammar Goals pp.64–65 + WB p.97 + Phonics",
     "parts": [
       {
         "id": "grammar-goals",
@@ -588,7 +588,7 @@
       },
       {
         "id": "corrections",
-        "title": "AS3 SB p.97 · Работа над ошибками в классе",
+        "title": "AS3 WB p.97 · Работа над ошибками в классе",
         "taskIds": [
           "sb97"
         ]
