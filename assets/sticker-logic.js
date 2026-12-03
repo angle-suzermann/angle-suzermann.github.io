@@ -39,7 +39,7 @@ function ensureStickerWrap(){
   var w = document.getElementById('completionStickers'); if(w) return w;
   if(!document.getElementById('awardStickerCss')){
     var st = document.createElement('style'); st.id = 'awardStickerCss';
-    st.textContent = '.completion-stickers{text-align:center}.completion-sticker{display:block;max-width:260px;margin:12px auto 0;animation:stickerPop .45s cubic-bezier(.2,1.4,.4,1)}.completion-sticker[hidden]{display:none}.completion-sticker--medium{max-width:170px}.completion-sticker--icon{max-width:110px}@keyframes stickerPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}.result-caption{text-align:center;font-size:.92rem;color:#2b2b2b;margin:8px auto 0;max-width:420px}.result-caption:empty{display:none}';
+    st.textContent = '.completion-sticker,.completion-sticker--medium,.completion-sticker--icon{width:min(260px,80vw)!important;max-width:260px!important;height:auto!important;max-height:none!important;object-fit:contain!important}.completion-stickers{text-align:center}.completion-sticker{display:block;max-width:260px;margin:12px auto 0;animation:stickerPop .45s cubic-bezier(.2,1.4,.4,1)}.completion-sticker[hidden]{display:none}.completion-sticker--medium{max-width:170px}.completion-sticker--icon{max-width:110px}@keyframes stickerPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}.result-caption{text-align:center;font-size:.92rem;color:#2b2b2b;margin:8px auto 0;max-width:420px}.result-caption:empty{display:none}';
     document.head.appendChild(st);
   }
   var a = null, ids = ['scoreSummary','resultsFraction','resultsPanel','resultsBreakdown','finishBig','scorePill','score','results','result'];
