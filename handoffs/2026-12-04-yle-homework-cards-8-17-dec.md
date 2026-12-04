@@ -22,3 +22,11 @@ Starters 10.12 (`as2/Unit 3/homework-2026-12-10/`, карточка другог
 ## Проверка
 `node build.mjs` PASS; Chrome 390/1440 — без ошибок и горизонтальной прокрутки, части/taskIds = manifest, все медиа отдаются, галочки ставятся; Pages success. Реальную отправку не проверяла.
 Локальные копии: `Courses/Academy Stars/AS5/unit 2/homework-2026-12-08|10` (прежняя 8.12 — `_previous/before-rebuild-2026-12-04`), `AS3/unit 9/homework-2026-12-10|15`, `AS2/unit 3/homework-2026-12-17`. Локальной папки Starters 10.12 на компьютере нет — не создавалась.
+
+## Дополнение 04.12 (позже): голосовое чтение и сдвиг Phonics у Movers
+- Правило Виктории (постоянное): раздел Phonics со Story — всегда голосовое чтение; из Academy Stars диалоги и отрывки из текстов — всегда голосовое чтение, без напоминания. Часть `story-voice` / `reading-voice`, `photo:false`, голосовое в Telegram со скриншотом.
+- Movers 8.12 (`as3/Unit 9/homework-2026-12-08/`, id 09949557…, карточка с 3.12 без своих медиа) пересобрана с собственными img/audio/video: WB pp.98–99 (→ u9 sec10) + Phonics o, u WB p.24 (→ ph21); игры Wordwall Unit 9 voc, have to, Baamboozle 4020323. Назначена mo1, mo2 (впервые).
+- Movers 10.12: Phonics review WB p.25 (→ ph22) + story-voice «The Lady and the Dog» (трек 15, → ph22); игра Why do you need… Movers 15.12: Phonics Unit 6 a (panda) WB p.26, SB pp.52–53, CD2 16–19, видео U_06_a (→ ph23) + reading-voice интервью Dr Hearn PB p.119 (3.9, → тот же Extra, что WB p.101). story-voice убран из partIds 15.12 вручную (G78:G79).
+- Flyers 10.12: + reading-voice текст о Mr Brockbank (PB p.31, → u2 sec11). Starters 17.12: story-voice «Seasons» (трек 48, → ph13).
+- Не тронуто: Starters 10.12 (без Phonics и не назначена) и дубли WB pp.34–35 / pp.98–99 в карточках 3.12 — ждут решения Виктории.
+- Генераторы: `/home/claude/build_cards2.py`, `/home/claude/build_cards3.py`.
