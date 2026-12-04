@@ -696,7 +696,7 @@
     "course": "Starters",
     "lesson": "2026-12-10",
     "due": "2026-12-17",
-    "title": "05. Homework 10 Dec — Academy Stars WB pp.34–35",
+    "title": "05. Homework 10 Dec — Academy Stars WB pp.34–35 + Phonics review",
     "parts": [
       {
         "id": "wb-functional",
@@ -714,6 +714,30 @@
           "wb4",
           "wb5"
         ]
+      },
+      {
+        "id": "dialogue-voice",
+        "label": "Pupil’s Book p.38 · dialogue · voice message",
+        "taskIds": [
+          "read1"
+        ],
+        "photo": false
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Workbook page 15",
+        "taskIds": [
+          "ph1",
+          "ph2"
+        ]
+      },
+      {
+        "id": "story-voice",
+        "label": "Phonics · Story · voice message",
+        "taskIds": [
+          "read2"
+        ],
+        "photo": false
       }
     ]
   },
@@ -825,7 +849,7 @@
     "course": "Starters",
     "lesson": "2026-12-17",
     "due": "2026-12-24",
-    "title": "06. Homework 17 Dec — My gadget (WB pp.36–37 + Phonics sm sn sp sw st)",
+    "title": "06. Homework 17 Dec — My gadget (WB pp.36–37 + Phonics ch, tch)",
     "parts": [
       {
         "id": "workbook",
@@ -841,19 +865,12 @@
       },
       {
         "id": "phonics",
-        "label": "Phonics · Workbook page 15",
+        "label": "Phonics · Workbook page 17",
         "taskIds": [
           "ph1",
-          "ph2"
+          "ph2",
+          "ph3"
         ]
-      },
-      {
-        "id": "story-voice",
-        "label": "Phonics · Story · voice message",
-        "taskIds": [
-          "read1"
-        ],
-        "photo": false
       }
     ]
   },
