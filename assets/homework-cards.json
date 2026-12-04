@@ -666,7 +666,7 @@
     "course": "Movers",
     "lesson": "2026-12-08",
     "due": "2026-12-10",
-    "title": "09. Homework 8 Dec — Writing an email (WB pp.98–99)",
+    "title": "09. Homework 8 Dec — Writing an email (WB pp.98–99 + Phonics o, u)",
     "parts": [
       {
         "id": "workbook",
@@ -676,6 +676,15 @@
           "wb2",
           "wb3",
           "wb4"
+        ]
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Workbook page 24",
+        "taskIds": [
+          "ph1",
+          "ph2",
+          "ph3"
         ]
       }
     ]
@@ -737,41 +746,13 @@
     ]
   },
   {
-    "id": "d68aebd1-1c80-5d04-9270-66946a93b23b",
-    "path": "/as5/Unit 2/homework-2026-12-10/",
-    "courseId": "as5",
-    "course": "Flyers",
-    "lesson": "2026-12-10",
-    "due": "2026-12-15",
-    "title": "09. Homework 10 Dec — In the wrong time (WB p.27 + Grammar Goals p.17)",
-    "parts": [
-      {
-        "id": "workbook",
-        "label": "Workbook · page 27",
-        "taskIds": [
-          "wb1",
-          "wb2",
-          "wb3"
-        ]
-      },
-      {
-        "id": "grammar-goals",
-        "label": "Grammar Goals · page 17 · Review 1",
-        "taskIds": [
-          "rv3",
-          "rv4"
-        ]
-      }
-    ]
-  },
-  {
     "id": "1420fb11-8ae2-5ede-bbcc-af6bbedcfa02",
     "path": "/as3/Unit 9/homework-2026-12-10/",
     "courseId": "as3",
     "course": "Movers",
     "lesson": "2026-12-10",
     "due": "2026-12-15",
-    "title": "10. Homework 10 Dec — Crack the secret code! (WB p.100 + Phonics o, u)",
+    "title": "10. Homework 10 Dec — Crack the secret code! (WB p.100 + Phonics a e i o u)",
     "parts": [
       {
         "id": "workbook",
@@ -780,34 +761,6 @@
           "wb1",
           "wb2",
           "wb3"
-        ]
-      },
-      {
-        "id": "phonics",
-        "label": "Phonics · Workbook page 24",
-        "taskIds": [
-          "ph1",
-          "ph2",
-          "ph3"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "b16d96bf-37c4-58c3-a0eb-1988e182dcd9",
-    "path": "/as3/Unit 9/homework-2026-12-15/",
-    "courseId": "as3",
-    "course": "Movers",
-    "lesson": "2026-12-15",
-    "due": "2026-12-17",
-    "title": "11. Homework 15 Dec — Kings of the Sea (WB p.101 + Phonics a e i o u)",
-    "parts": [
-      {
-        "id": "workbook",
-        "label": "Workbook · page 101",
-        "taskIds": [
-          "wb1",
-          "wb2"
         ]
       },
       {
@@ -822,6 +775,42 @@
       {
         "id": "story-voice",
         "label": "Phonics · Story · voice message",
+        "taskIds": [
+          "read1"
+        ],
+        "photo": false
+      }
+    ]
+  },
+  {
+    "id": "b16d96bf-37c4-58c3-a0eb-1988e182dcd9",
+    "path": "/as3/Unit 9/homework-2026-12-15/",
+    "courseId": "as3",
+    "course": "Movers",
+    "lesson": "2026-12-15",
+    "due": "2026-12-17",
+    "title": "11. Homework 15 Dec — Kings of the Sea (WB p.101 + Phonics a: panda)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 101",
+        "taskIds": [
+          "wb1",
+          "wb2"
+        ]
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Workbook page 26",
+        "taskIds": [
+          "ph1",
+          "ph2",
+          "ph3"
+        ]
+      },
+      {
+        "id": "reading-voice",
+        "label": "Reading time 4 · voice message",
         "taskIds": [
           "read1"
         ],
@@ -861,6 +850,42 @@
       {
         "id": "story-voice",
         "label": "Phonics · Story · voice message",
+        "taskIds": [
+          "read1"
+        ],
+        "photo": false
+      }
+    ]
+  },
+  {
+    "id": "d68aebd1-1c80-5d04-9270-66946a93b23b",
+    "path": "/as5/Unit 2/homework-2026-12-10/",
+    "courseId": "as5",
+    "course": "Flyers",
+    "lesson": "2026-12-10",
+    "due": "2026-12-15",
+    "title": "09. Homework 10 Dec — In the wrong time (WB p.27 + Grammar Goals p.17)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 27",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3"
+        ]
+      },
+      {
+        "id": "grammar-goals",
+        "label": "Grammar Goals · page 17 · Review 1",
+        "taskIds": [
+          "rv3",
+          "rv4"
+        ]
+      },
+      {
+        "id": "reading-voice",
+        "label": "Pupil’s Book p.31 · voice message",
         "taskIds": [
           "read1"
         ],
