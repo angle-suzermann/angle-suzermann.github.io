@@ -25,7 +25,8 @@ function addSetupUI(){if($('#cfgLink'))return;const sh=document.querySelector('#
 const cfg=LS.get('angleTracker.cfg',{url:'',token:''});
 const live=!STUDENT&&!!(cfg.url&&cfg.token);
 let D={plans:[]};
-let ui=LS.get('angleTracker.iui2',{plan:null,tab:null,review:false});
+const defaultUI={plan:null,tab:null,review:false};
+let ui=STUDENT?defaultUI:LS.get('angleTracker.iui2',defaultUI);
 if(STUDENT)ui={plan:null,tab:'sum',review:false};
 const today=()=>new Date().toISOString().slice(0,10);
 const setSync=(s,t)=>{const el=$('#sync');el.className='sync '+s;$('#syncTxt').textContent=t};
@@ -348,7 +349,7 @@ document.addEventListener('click',event=>{
 });
 function individualReportOptions(pl,audience=PARENT?'parent':'student'){
   const url=new URL(location.pathname,location.origin),api=STUDENT?QP.get('a'):cfg.url,key=STUDENT?QP.get('p'):pl.key;
-  if(api&&key){url.searchParams.set('a',api);url.searchParams.set('p',key);if(audience==='parent')url.searchParams.set('parent','1');else url.searchParams.set('view','report')}
+  if(api&&key){url.searchParams.set('a',api);url.searchParams.set('p',key);if(audience==='parent')url.searchParams.set('parent','1');else url.searchParams.set('view','feedback')}
   return {id:'plan|'+pl.id+'|'+audience,name:pl.student,course:pl.title,audience,english:STUDENT&&!PARENT,
     webEdition:(/^emp-/.test(pl.id)||pl.id==='ege-maria')&&audience==='student',
     shareUrl:api&&key?url.href:'',
@@ -430,13 +431,20 @@ function viewSummary(pl){
   return `<div class="card">${individualRings(pl)}${rows}${individualReport(pl)}${individualRatings(pl)}${link}</div>`;
 }
 const legend=()=>`<div class="legend2"><span><i class="st"></i>not done</span><span><i class="st sug">?</i>${STUDENT?'waiting for review':'student suggests'}</span><span><i class="st ok">✓</i>confirmed by teacher</span><span><i class="st partial">◐</i>${STUDENT?'started — continue':'начато — продолжить'}</span><span class="sep"></span><span><i class="kd k-before"></i>before the lesson</span><span><i class="kd k-classwork"></i>classwork</span><span><i class="kd k-homework"></i>homework</span></div>`;
+function opensFeedback(params,planId){
+  // Ulyana already received links with the old feedback parameters as tracker links.
+  return params.get('view')==='feedback'||
+    (planId!=='ege-ulyana'&&(params.get('view')==='report'||params.has('report')));
+}
 function render(){
   if(!D.plans.length){$('#view').innerHTML='<div class="card empty">No plans found for this page. Add them in the Google Sheet (Plans tab).</div>';return}
   if(!P())ui.plan=D.plans[0].id;
   const pl=P();
-  if(STUDENT&&!PARENT&&(QP.get('view')==='report'||QP.has('report'))){
+  if(STUDENT&&!PARENT&&opensFeedback(QP,pl.id)){
     $('#courses').innerHTML='';$('#tabs').innerHTML='';$('#sub').textContent='Personal feedback';
-    $('#view').innerHTML=`<div class="card">${studentProgressCard(pl)}</div>`;return;
+    const trackerUrl=new URL(location.href);
+    ['view','report'].forEach(key=>trackerUrl.searchParams.delete(key));
+    $('#view').innerHTML=`<p><a class="btn ghost" href="${esc(trackerUrl.href)}">Back to homework</a></p><div class="card">${studentProgressCard(pl)}</div>`;return;
   }
   if(PARENT){
     $('#courses').innerHTML='';$('#tabs').innerHTML='';$('#sub').textContent='Homework progress';
@@ -457,7 +465,7 @@ function render(){
     html=order.map(i=>viewBlock(pl,i,true)).join('')||'<div class="card empty">Nothing waiting for review.</div>';
   }else if(ui.tab==='sum'){html=(STUDENT?'':addBar(pl,-1))+viewSummary(pl)}
   else{const bi=parseInt(ui.tab.slice(1));html=(STUDENT?`<div class="card hint">Tap the circle when you finish a task. Your teacher will check it and confirm it.</div>`:addBar(pl,bi))+legend()+viewBlock(pl,bi,false)}
-  if(!STUDENT)html=`<div class="report-teacher-actions"><button class="btn" data-student-reports>Личный фидбек</button><button class="btn ghost" data-plan-assessment>Оценки</button><details class="tracker-menu"><summary class="btn ghost">Ссылки и отчёты</summary><div class="erow" style="padding:12px;display:flex;gap:8px;flex-wrap:wrap"> ${individualShare(pl)} <button class="btn ghost" data-plink="1">Копировать ссылку ученице</button>${personalOnly(pl)?'':` <button class="btn ghost" data-parent-card>Отчёт для родителей</button> <button class="btn ghost" data-parent-link="${esc(pl.id)}">Копировать ссылку родителям</button>`}</div></details></div>`+html;
+  if(!STUDENT)html=`<div class="report-teacher-actions"><button class="btn" data-student-reports>Личный фидбек</button><button class="btn ghost" data-plan-assessment>Оценки</button><details class="tracker-menu"><summary class="btn ghost">Ссылки и отчёты</summary><div class="erow" style="padding:12px;display:flex;gap:8px;flex-wrap:wrap"> ${individualShare(pl)} <button class="btn ghost" data-plink="1">Копировать ссылку на задания</button>${personalOnly(pl)?'':` <button class="btn ghost" data-parent-card>Отчёт для родителей</button> <button class="btn ghost" data-parent-link="${esc(pl.id)}">Копировать ссылку родителям</button>`}</div></details></div>`+html;
   $('#view').innerHTML=(window.AngleRewards?.panel(pl.rewards)||'')+(!STUDENT&&pl.rewards?'<button class="btn ghost" data-reward-sync>Обновить награды</button><button class="btn ghost" data-reward-manual>Выдать звезду</button>':'')+html;
 }
 
