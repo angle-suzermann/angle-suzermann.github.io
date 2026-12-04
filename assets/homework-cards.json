@@ -818,6 +818,14 @@
           "ph2",
           "ph3"
         ]
+      },
+      {
+        "id": "story-voice",
+        "label": "Phonics · Story · voice message",
+        "taskIds": [
+          "read1"
+        ],
+        "photo": false
       }
     ]
   },
@@ -849,6 +857,14 @@
           "ph1",
           "ph2"
         ]
+      },
+      {
+        "id": "story-voice",
+        "label": "Phonics · Story · voice message",
+        "taskIds": [
+          "read1"
+        ],
+        "photo": false
       }
     ]
   }
