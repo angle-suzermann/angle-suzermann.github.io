@@ -27,6 +27,7 @@ const live=!STUDENT&&!!(cfg.url&&cfg.token);
 let D={plans:[]};
 const defaultUI={plan:null,tab:null,review:false};
 let ui=STUDENT?defaultUI:LS.get('angleTracker.iui2',defaultUI);
+let studentTabChosen=false;
 if(STUDENT)ui={plan:null,tab:'sum',review:false};
 const today=()=>new Date().toISOString().slice(0,10);
 const setSync=(s,t)=>{const el=$('#sync');el.className='sync '+s;$('#syncTxt').textContent=t};
@@ -431,16 +432,16 @@ function viewSummary(pl){
   return `<div class="card">${individualRings(pl)}${rows}${individualReport(pl)}${individualRatings(pl)}${link}</div>`;
 }
 const legend=()=>`<div class="legend2"><span><i class="st"></i>not done</span><span><i class="st sug">?</i>${STUDENT?'waiting for review':'student suggests'}</span><span><i class="st ok">✓</i>confirmed by teacher</span><span><i class="st partial">◐</i>${STUDENT?'started — continue':'начато — продолжить'}</span><span class="sep"></span><span><i class="kd k-before"></i>before the lesson</span><span><i class="kd k-classwork"></i>classwork</span><span><i class="kd k-homework"></i>homework</span></div>`;
-function opensFeedback(params,planId){
-  // Ulyana already received links with the old feedback parameters as tracker links.
-  return params.get('view')==='feedback'||
-    (planId!=='ege-ulyana'&&(params.get('view')==='report'||params.has('report')));
+function currentHomeworkTab(plan, newestFirst, asOf){
+  const current=newestFirst.find(i=>plan.blocks[i].tasks.some(task=>task.status!=='N/A'&&lessonHasStarted(task,asOf)));
+  const index=current??newestFirst[0];
+  return index===undefined?'sum':'b'+index;
 }
 function render(){
   if(!D.plans.length){$('#view').innerHTML='<div class="card empty">No plans found for this page. Add them in the Google Sheet (Plans tab).</div>';return}
   if(!P())ui.plan=D.plans[0].id;
   const pl=P();
-  if(STUDENT&&!PARENT&&opensFeedback(QP,pl.id)){
+  if(STUDENT&&!PARENT&&QP.get('view')==='feedback'){
     $('#courses').innerHTML='';$('#tabs').innerHTML='';$('#sub').textContent='Personal feedback';
     const trackerUrl=new URL(location.href);
     ['view','report'].forEach(key=>trackerUrl.searchParams.delete(key));
@@ -453,7 +454,8 @@ function render(){
   $('#courses').innerHTML=STUDENT||D.plans.length<2?'':D.plans.map(p=>`<button class="pill ${p.id===ui.plan?'on':''}" data-plan="${esc(p.id)}">${esc(p.student)} · ${esc(p.title)}</button>`).join('');
   const order=pl.blocks.map((_,i)=>i).reverse();            // newest block first
   const tabs=[...order.map(i=>({k:'b'+i,l:blockLabel(pl.blocks[i].name)})),{k:'sum',l:STUDENT?'Report':'Summary',w:1}];
-  if(!tabs.find(t=>t.k===ui.tab))ui.tab=tabs[0].k;
+  if(STUDENT&&!studentTabChosen)ui.tab=currentHomeworkTab(pl,order);
+  else if(!tabs.some(t=>t.k===ui.tab))ui.tab=tabs[0].k;
   if(!pl.blocks.length)ui.tab='sum';
   const wait=planScore(pl).wait;
   const rv=STUDENT?'':`<button class="tab wide rv ${ui.review?'on':''} ${wait?'has':''}" data-review="1">To review${wait?` (${wait})`:''}</button>`;
@@ -511,7 +513,7 @@ document.addEventListener('click',e=>{
   }
   const pn=e.target.closest('[data-plan]');if(pn){ui.plan=pn.dataset.plan;ui.tab=null;ui.review=false;render();return}
   if(e.target.closest('[data-review]')){ui.review=!ui.review;render();return}
-  const tb=e.target.closest('[data-tab]');if(tb){ui.tab=tb.dataset.tab;ui.review=false;render();return}
+  const tb=e.target.closest('[data-tab]');if(tb){if(STUDENT)studentTabChosen=true;ui.tab=tb.dataset.tab;ui.review=false;render();return}
   const tk=e.target.closest('[data-tk]');
   if(tk){const {b,t}=find(tk.dataset.tk);
     if(STUDENT){
