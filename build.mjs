@@ -524,6 +524,12 @@ materials.sort((a, b) =>
   courses.findIndex((c) => c.id === a['course-id']) -
   courses.findIndex((c) => c.id === b['course-id']) || byUnit(a, b));
 
+// Place these folders under Gateway B2 in navigation while keeping their published URLs and course metadata.
+const catalogMaterials = materials.map((m) =>
+  m['course-id'] === 'gateway/gw-b2' && /^GW B2 Unit [89]$/.test(m.group || '')
+    ? { ...m, 'course-id': 'gateway/gateway-to-the-world-b2' }
+    : m);
+
 /* ---------- 3. страницы ---------- */
 
 /* Фирменный бейдж ANGLE — трассированный вордмарк, fill наследует цвет
@@ -1239,7 +1245,7 @@ const familyIconFor = (famName, emoji) => FAMILY_ICON_MAP[famName]
 const tileFor = (course, label, overrideCount) => {
   const count = overrideCount != null
     ? overrideCount
-    : materials.filter((m) => m['course-id'] === course.id && m.status === 'published' && m.audience !== 'teacher').length;
+    : catalogMaterials.filter((m) => m['course-id'] === course.id && m.status === 'published' && m.audience !== 'teacher').length;
   return `      <a class="tile" href="${esc(`${BASE}/${course.id}/`)}">
         ${tileIconFor(course)}
         <span class="tile-name">${esc(label)}</span>
@@ -1258,7 +1264,7 @@ const familyPrefix = (fam) => {
 const landingFamilyBlocks = familyOrder.map(([fid, famName]) => {
   const fam = familyCourses.get(fid);
   const emoji = fam.find((c) => c.emoji)?.emoji || '';
-  const countPublished = (c) => materials.filter((m) => m['course-id'] === c.id && m.status === 'published' && m.audience !== 'teacher').length;
+  const countPublished = (c) => catalogMaterials.filter((m) => m['course-id'] === c.id && m.status === 'published' && m.audience !== 'teacher').length;
   let tiles;
   if (COLLAPSED_FAMILIES.includes(famName)) {
     const prefix = familyPrefix(fam);
@@ -1362,7 +1368,7 @@ const COURSE_TITLE_LOGO = {};
 
 /* --- страница курса: только опубликованное --- */
 for (const course of courses) {
-  const list = materials.filter((m) => m['course-id'] === course.id && m.status === 'published' && m.audience !== 'teacher');
+  const list = catalogMaterials.filter((m) => m['course-id'] === course.id && m.status === 'published' && m.audience !== 'teacher');
   const dir = path.join(OUT, course.id);
   fs.mkdirSync(dir, { recursive: true });
   const personalFolders = personalLeaves(findPersonalFoldersForStudent(path.join(ROOT, course.id)));
@@ -1465,7 +1471,7 @@ const personalFoldersByCourse = new Map(); // courseId -> [{name, tree}, ...]
 const courseGroupsMap = new Map(); // courseId -> [group, ...]
 for (const c of visibleCourses) {
   const groups = [...new Set(
-    materials.filter((m) => m['course-id'] === c.id && m.group).map((m) => m.group)
+    catalogMaterials.filter((m) => m['course-id'] === c.id && m.group).map((m) => m.group)
   )].sort((a, b) => a.localeCompare(b, 'ru', { numeric: true }));
   const personalFolders = personalLeaves(findPersonalFolders(path.join(ROOT, c.id)));
   if (personalFolders.length) personalFoldersByCourse.set(c.id, personalFolders);
@@ -1473,7 +1479,7 @@ for (const c of visibleCourses) {
 }
 
 const courseGroupRows = [...courseGroupsMap.keys()].map((courseId) => {
-  const list = materials.filter((m) => m['course-id'] === courseId);
+  const list = catalogMaterials.filter((m) => m['course-id'] === courseId);
   const personalFolders = personalFoldersByCourse.get(courseId) || [];
   const leafSet = new Set(personalFolders.map((l) => l.name));
   const fileWords = ['файл', 'файла', 'файлов'];
@@ -1975,7 +1981,7 @@ const staffScript = `<script>
    выше). Показывают счётчик по ВСЕМ материалам курса, включая черновики —
    в отличие от плиток на лендинге, где считаются только published. */
 const staffTileFor = (course, label, overrideCount) => {
-  const count = overrideCount != null ? overrideCount : materials.filter((m) => m['course-id'] === course.id).length;
+  const count = overrideCount != null ? overrideCount : catalogMaterials.filter((m) => m['course-id'] === course.id).length;
   return `      <a class="tile" href="javascript:void(0)" data-tile-course="${esc(course.id)}">
         ${tileIconFor(course)}
         <span class="tile-name">${esc(label)}</span>
@@ -2012,7 +2018,7 @@ const staffFamilyTileFor = (fid, famName, repCourse, total) => `      <a class="
 const staffTileFamilyBlocks = familyOrder.map(([fid, famName]) => {
   const fam = familyCourses.get(fid);
   const emoji = fam.find((c) => c.emoji)?.emoji || '';
-  const countAll = (c) => materials.filter((m) => m['course-id'] === c.id).length;
+  const countAll = (c) => catalogMaterials.filter((m) => m['course-id'] === c.id).length;
   const tiles = COLLAPSED_FAMILIES.includes(famName)
     ? staffFamilyTileFor(fid, famName, fam.reduce((a, b) => (countAll(b) > countAll(a) ? b : a)),
         fam.reduce((sum, c) => sum + countAll(c), 0))
@@ -2037,7 +2043,7 @@ ${standaloneCourses.map((c) => staffTileFor(c, c.name)).join('\n')}
    по карточкам. Строится один раз при сборке, не зависит от выбранного в
    панели фильтра. (Раньше сюда же добавлялся счётчик «сдано N из M» —
    убран вместе со всей функцией статуса сдачи, см. коммит с откатом.) */
-const visibleStaffMaterials = materials.filter((m) => !m.courseCfg?.hidden);
+const visibleStaffMaterials = catalogMaterials.filter((m) => !m.courseCfg?.hidden);
 const staffDraftCount = visibleStaffMaterials.filter((m) => m.status === 'draft').length;
 const staffSummary = [
   `Всего: ${materials.length} ${pluralRu(materials.length, 'материал', 'материала', 'материалов')}`,
