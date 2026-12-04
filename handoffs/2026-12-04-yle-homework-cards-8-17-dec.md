@@ -30,3 +30,9 @@ Starters 10.12 (`as2/Unit 3/homework-2026-12-10/`, карточка другог
 - Flyers 10.12: + reading-voice текст о Mr Brockbank (PB p.31, → u2 sec11). Starters 17.12: story-voice «Seasons» (трек 48, → ph13).
 - Не тронуто: Starters 10.12 (без Phonics и не назначена) и дубли WB pp.34–35 / pp.98–99 в карточках 3.12 — ждут решения Виктории.
 - Генераторы: `/home/claude/build_cards2.py`, `/home/claude/build_cards3.py`.
+
+## Дополнение 04.12 (ещё позже): Starters Phonics и починка назначений 3.12
+- Карточки 3.12 Виктория правила 3.12 (WB pp.34–35 и pp.98–99 вынесены в 10.12 / 8.12), но строки назначения не обновлялись. Исправлено: Movers 3.12 (b331d95f) переназначена с частями grammar-goals (→ u9 sec5), corrections WB p.97 (→ u9 sec8+sec9), phonics (→ ph20), workbook убран (G54:G55). Starters 3.12 (221236d0): wb-functional, wb-check убраны (G50:G51).
+- Starters 10.12 (38d8010a…, пересобрана с собственными медиа, тот же id): WB p.34, p.35 (→ u3 sec8+9 / sec11), dialogue-voice PB p.38 ex 4 (1.44, → u3 sec9), Phonics review WB p.15 (→ ph13), story-voice «Seasons» (48, → ph13); 2 игры Wordwall. Назначена st1, st2 (впервые).
+- Starters 17.12: Phonics ch, tch (OPW4 Unit 4: WB p.17, SB pp.34–35, CD1 54–57, видео U_04_ch/tch, → ph15; sh пройден 20.11); story-voice убран (G80:G81).
+- Генератор: `/home/claude/build_cards4.py`.
