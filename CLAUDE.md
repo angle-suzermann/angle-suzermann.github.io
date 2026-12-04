@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Карточки ДЗ 8–17.12 (04.12): [Flyers 8.12 пересобрана (SB p.30, WB p.26, GG5 p.16) и 10.12 (SB p.31, WB p.27, GG5 p.17); Movers 10.12 (WB p.100, Phonics o u) и 15.12 (Reading time 4, WB p.101, Phonics review); Starters 17.12 (WB pp.36–37, Phonics review, срок 24.12); игры Wordwall/Baamboozle; опубликованы и назначены](handoffs/2026-12-04-yle-homework-cards-8-17-dec.md).
+
 ЕГЭ, индивидуальная ученица (03.12): [урок 03.12 — домашка принята с комментариями в карточках, «Работа над ошибками — 03.12» опубликована и назначена (срок 10.12), фидбек и отчёт для родителей за 30.10–03.12 опубликованы](handoffs/2026-12-03-ege-individual-feedback-0312.md). Продолжает заметку 26.11.
 
 ЕГЭ «Россия» 03.12: [темы «Разговоров о важном», часть 3 — страницы Bolshoi 250 (уроки 15–16), Volunteering / «Движение первых» (05), Living history (03); новые уроки 23 Peoples of Russia и 24 Natural Wonders of Russia](handoffs/2026-12-03-ege-russia-razgovory-3.md).
