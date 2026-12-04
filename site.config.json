@@ -73,7 +73,8 @@
       "family": "Gateway",
       "emoji": "🌍",
       "formspree": "xoeaqeyz",
-      "unitFolderPrefix": "GW B2"
+      "unitFolderPrefix": "GW B2",
+      "unitFolderPrefixUnits": [8, 9]
     },
     {
       "id": "placement-tests",

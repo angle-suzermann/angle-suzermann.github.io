@@ -473,8 +473,13 @@ for (const course of courses) {
     /* группа — подпапка внутри курса (unit 9, module 3, 1.Путешествие…),
        если материал лежит не прямо в папке курса, а на уровень глубже */
     const rawGroup = slug.includes('/') ? slug.slice(0, slug.lastIndexOf('/')) : null;
+    /* unitFolderPrefixUnits (необязательно): префикс только у этих юнитов.
+       gw-b2: «GW B2 Unit 8/9» — старый учебник B2, Unit 1… — новый B2+ без префикса (04.12.2026). */
+    const prefixUnits = course.unitFolderPrefixUnits;
     const group = rawGroup && course.unitFolderPrefix
-      ? rawGroup.replace(/^Unit\s+(\d+)/i, `${course.unitFolderPrefix} Unit $1`) : rawGroup;
+      ? rawGroup.replace(/^Unit\s+(\d+)/i, (m0, n) =>
+          (!prefixUnits || prefixUnits.includes(Number(n))) ? `${course.unitFolderPrefix} Unit ${n}` : m0)
+      : rawGroup;
 
     /* реальный адрес доставки определяем по коду страницы, а не по ws:formspree —
        этот тег остался только меткой курса в письме и легко расходится с правдой
