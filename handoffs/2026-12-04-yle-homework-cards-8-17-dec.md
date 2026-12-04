@@ -36,3 +36,8 @@ Starters 10.12 (`as2/Unit 3/homework-2026-12-10/`, карточка другог
 - Starters 10.12 (38d8010a…, пересобрана с собственными медиа, тот же id): WB p.34, p.35 (→ u3 sec8+9 / sec11), dialogue-voice PB p.38 ex 4 (1.44, → u3 sec9), Phonics review WB p.15 (→ ph13), story-voice «Seasons» (48, → ph13); 2 игры Wordwall. Назначена st1, st2 (впервые).
 - Starters 17.12: Phonics ch, tch (OPW4 Unit 4: WB p.17, SB pp.34–35, CD1 54–57, видео U_04_ch/tch, → ph15; sh пройден 20.11); story-voice убран (G80:G81).
 - Генератор: `/home/claude/build_cards4.py`.
+
+## Дополнение 04.12 (вечер): игры-дубли
+- Wordwall 38496263 «Are tablets good for children?» убрана из Starters 10.12 (остаётся только в 3.12), коммит aae201b; генератор build_cards4.py исправлен, локальная копия обновлена (прежняя — `AS2/unit 3/_previous/before-remove-tablets-game-2026-12-04`).
+- Wordwall 55787671 «Unit 9 vocabulary» стоит в Movers 3.12 и 8.12 — Виктория: «оставь», не трогать.
+- Полный handoff для нового чата — в проекте claude.ai «YLE AS2-5»: `claude/handoff-yle-homework-cards-2026-12-04.md`.
