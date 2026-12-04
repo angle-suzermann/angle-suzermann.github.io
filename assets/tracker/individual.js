@@ -12,6 +12,7 @@ const WANT=window.TRACKER_PLANS||[];
 const QP=new URLSearchParams(location.search);
 const STUDENT=!!(QP.get('a')&&QP.get('p'));
 const PARENT=STUDENT&&QP.get('parent')==='1'&&!WANT.every(id=>/^emp-/.test(id));
+if(STUDENT&&!PARENT)document.documentElement.lang="en";
 const INDIVIDUAL_CORE_PILOT=PARENT&&WANT.includes('ege-ulyana')&&QP.get('view')!=='report'&&!QP.has('report');
 const individualReportCache=new Map();          // opened with a student link
 /* connect another device: open a link with ?s=<code>, or paste the link/code in the settings (gear) */
@@ -29,8 +30,8 @@ if(STUDENT)ui={plan:null,tab:'sum',review:false};
 const today=()=>new Date().toISOString().slice(0,10);
 const setSync=(s,t)=>{const el=$('#sync');el.className='sync '+s;$('#syncTxt').textContent=t};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)};
-const KINDS=STUDENT?{before:'До урока',classwork:'Работа на уроке',homework:'Домашняя работа'}:{before:'Before the lesson',classwork:'Classwork',homework:'Homework'};
-const blockLabel=s=>STUDENT?String(s).replace(/^Block\s+(\d+)/i,'Блок $1').replace(/^Week\s+/i,'Неделя '):s;
+const KINDS={before:'Before the lesson',classwork:'Classwork',homework:'Homework'};
+const blockLabel=s=>STUDENT?String(s).replace(/^Блок(\s+\d+)$/i,'Block$1').replace(/^Неделя(\s+\d+)$/i,'Week$1'):s;
 /* lessons per week: how many dates a week header can carry. TRACKER_DATES is a number, or {planId: number} */
 const ndates=()=>{const t=window.TRACKER_DATES;const v=t&&typeof t==='object'?t[ui.plan]:t;return Math.max(1,+v||1)};
 function cleanTaskTitle(value){return String(value??'').replace(/^\s*\d{1,3}[.)]\s+(?=\S)/,'').trim()}
@@ -209,7 +210,7 @@ function newestFirst(plans){
 const P=()=>D.plans.find(p=>p.id===ui.plan);
 const safeLink=u=>/^https?:\/\//i.test(u||'')?u:'';
 const stateOf=t=>t.status==='✓'?'ok':t.status==='N/A'?'na':t.suggested?'sug':t.status==='In progress'?'partial':'';
-const fmtDay=d=>{try{return new Date(d+'T00:00').toLocaleDateString(STUDENT?'ru-RU':'en-GB',{day:'numeric',month:'short'})}catch{return d}};
+const fmtDay=d=>{try{return new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}catch{return d}};
 
 /* ---------- views ---------- */
 function taskResultPercent(t){
@@ -220,7 +221,7 @@ function taskResultPercent(t){
 }
 function stBtn(bi,t){
   const s=stateOf(t),icon={ok:'✓',na:'–',sug:'?',partial:'◐','':''}[s];
-  const label=(STUDENT?{ok:'Подтверждено преподавателем',na:'Не задано',sug:'Выполнено учеником, ожидает проверки',partial:'Начато — продолжить на следующем уроке',"":'Пока не сдано'}:{ok:'Confirmed by teacher',na:'Not assigned',sug:'You said you did it. Waiting for your teacher',partial:'Начато — продолжить на следующем уроке',"":'Not done yet'})[s];
+  const label=(STUDENT?{ok:'Confirmed by teacher',na:'Not assigned',sug:'Waiting for review',partial:'Started — continue next lesson',"":'Not done yet'}:{ok:'Confirmed by teacher',na:'Not assigned',sug:'You said you did it. Waiting for your teacher',partial:'Начато — продолжить на следующем уроке',"":'Not done yet'})[s];
   const dis=STUDENT&&(s==='ok'||s==='na');
   const pc=taskResultPercent(t);
   const ringAttr=pc==null||s==='partial'?'':` style="--p:${pc};--rc:${pc>=80?'#4f9d52':pc>=50?'#d9a900':'#c7586a'}"`;
@@ -233,9 +234,9 @@ function taskCard(pl,bi,t,number){
   const l=STUDENT&&t.status==='N/A'?'':safeLink(t.link);
   const name=cleanTaskTitle(t.task);
   const title=l?`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(name)}</a>`:esc(name);
-  const sub=[t.mode,t.unit,t.due?'Сдать до '+fmtDay(t.due):'',t.points+(STUDENT?' баллов':' pts')].filter(Boolean).map(esc).join(' · ');
+  const sub=[t.mode,t.unit,t.due?(STUDENT?'Due ':'Сдать до ')+fmtDay(t.due):'',t.points+(STUDENT?' points':' pts')].filter(Boolean).map(esc).join(' · ');
   const s=stateOf(t);
-  const tag=s==='partial'?'<span class="tag partial">Начато — продолжить</span>':s==='sug'?`<span class="tag sug">${STUDENT?'Ожидает проверки':'Suggested'}${t.suggested&&t.suggested.length===10?' · '+esc(fmtDay(t.suggested)):''}</span>`:s==='ok'?`<span class="tag ok">${STUDENT?'Подтверждено':'Confirmed'}</span>`:'';
+  const tag=s==='partial'?`<span class="tag partial">${STUDENT?'Started — continue':'Начато — продолжить'}</span>`:s==='sug'?`<span class="tag sug">${STUDENT?'Waiting for review':'Suggested'}${t.suggested&&t.suggested.length===10?' · '+esc(fmtDay(t.suggested)):''}</span>`:s==='ok'?`<span class="tag ok">Confirmed</span>`:'';
   let note='';
   if(STUDENT)note=t.note?`<div class="tnote">${esc(t.note)}</div>`:'';
   else if(t.note)note=`<div class="tnote">${esc(t.note)}</div>`;
@@ -272,8 +273,8 @@ function viewBlock(pl,bi,only){
     const chips=dateParts(g.date).map(d=>`<span class="dchip">${esc(trackerDateLabel(d))}</span>`).join('')||(g.date?`<span class="dchip">${esc(trackerDatesLabel(g.date))}</span>`:'');
     const ge=canEdit&&ui.gedit===gk?`<div class="gedit" data-ge="${gk}"><div class="xgrid"><div><label>Неделя · от начала Block 1</label><input type="text" class="gw" readonly value="${esc(g.week)}" placeholder="Week 5"></div></div><label style="margin-top:8px">Даты всех заданий этой группы</label><div class="dgrid">${dateInputs(dateParts(g.date),'gd')}</div><p class="erow"><button class="btn" data-gsave="1">Перенести все ${g.items.length} заданий</button><button class="btn ghost" data-gcancel="1">Cancel</button><button class="btn danger" data-gdel="1">Delete all ${g.items.length} tasks of this block</button></p></div>`:'';
     const gadd=canEdit?`<details style="padding:10px"><summary class="lnk">+ Задание на эту дату</summary><div class="gadd" data-gadd="${gk}"><input type="text" data-gaddt placeholder="+ add a task to this date"><input type="text" data-gaddl placeholder="link (optional)"><select data-gaddk>${kindOpts('homework')}</select><button class="btn ghost" data-gaddgo="1">Add</button></div></details>`:'';
-    return `<section class="wgrp w${gi%2}"><div class="wk">${chips}${g.week?`<span class="wlab">${esc(blockLabel(g.week))}</span>`:''}<span class="wcnt">${STUDENT?`Подтверждено: ${gs.done} из ${gs.n}`:`${gs.done} of ${gs.n} confirmed`}</span>${canEdit?`<button class="lnk gedbtn" data-gedit="${gk}">Даты всех ${g.items.length} заданий</button>`:''}</div>${ge}${g.items.map((t,i)=>taskCard(pl,bi,t,i+1)).join('')}${gadd}</section>`}).join('');
-  return `<div class="card blk"><div class="unit-head"><div><h2>${esc(blockLabel(b.name))}</h2><div class="sub">${STUDENT?`Подтверждено: ${sc.done} из ${sc.n}`:`${sc.done} of ${sc.n} confirmed`}${sc.wait?` · <b class="waitc">${sc.wait} ${STUDENT?'ожидает проверки':'waiting for review'}</b>`:''} · ${STUDENT?`${sc.e} из ${sc.p} баллов`:`${sc.e} of ${sc.p} points`}</div></div><span class="${pcClass(sc.r)} bigpc">${fmt(sc.r)}</span></div>${blockTools}${blockEdit}${body}</div>`;
+    return `<section class="wgrp w${gi%2}"><div class="wk">${chips}${g.week?`<span class="wlab">${esc(blockLabel(g.week))}</span>`:''}<span class="wcnt">${`${gs.done} of ${gs.n} confirmed`}</span>${canEdit?`<button class="lnk gedbtn" data-gedit="${gk}">Даты всех ${g.items.length} заданий</button>`:''}</div>${ge}${g.items.map((t,i)=>taskCard(pl,bi,t,i+1)).join('')}${gadd}</section>`}).join('');
+  return `<div class="card blk"><div class="unit-head"><div><h2>${esc(blockLabel(b.name))}</h2><div class="sub">${`${sc.done} of ${sc.n} confirmed`}${sc.wait?` · <b class="waitc">${sc.wait} waiting for review</b>`:''} · ${`${sc.e} of ${sc.p} points`}</div></div><span class="${pcClass(sc.r)} bigpc">${fmt(sc.r)}</span></div>${blockTools}${blockEdit}${body}</div>`;
 }
 function batchTasks(value){
   return value.split('\n').map(line=>{
@@ -322,7 +323,7 @@ async function loadIndividualReportDetails(details){
   const pl=P(),audience=details.dataset.individualReport,key=pl.id+'|'+audience;
   const body=details.querySelector('[data-individual-report-body]');
   details.dataset.reportState='loading';
-  body.textContent='Загружаем отчёты…';
+  body.textContent=STUDENT&&!PARENT?'Loading reports…':'Загружаем отчёты…';
   try{
     if(!individualReportCache.has(key)){
       const response=await fetchT(individualRecipientUrl(audience,'reports'),{},25000);
@@ -334,7 +335,7 @@ async function loadIndividualReportDetails(details){
     details.dataset.reportState='loaded';
   }catch(_){
     details.dataset.reportState='error';
-    body.innerHTML='<p>Не удалось загрузить отчёты. <button class="btn ghost" type="button" data-individual-report-retry>Повторить</button></p>';
+    body.innerHTML=`<p>${STUDENT&&!PARENT?'Could not load reports.':'Не удалось загрузить отчёты.'} <button class="btn ghost" type="button" data-individual-report-retry>${STUDENT&&!PARENT?'Try again':'Повторить'}</button></p>`;
   }
 }
 document.addEventListener('toggle',event=>{
@@ -348,7 +349,7 @@ document.addEventListener('click',event=>{
 function individualReportOptions(pl,audience=PARENT?'parent':'student'){
   const url=new URL(location.pathname,location.origin),api=STUDENT?QP.get('a'):cfg.url,key=STUDENT?QP.get('p'):pl.key;
   if(api&&key){url.searchParams.set('a',api);url.searchParams.set('p',key);if(audience==='parent')url.searchParams.set('parent','1');else url.searchParams.set('view','report')}
-  return {id:'plan|'+pl.id+'|'+audience,name:pl.student,course:pl.title,audience,
+  return {id:'plan|'+pl.id+'|'+audience,name:pl.student,course:pl.title,audience,english:STUDENT&&!PARENT,
     webEdition:(/^emp-/.test(pl.id)||pl.id==='ege-maria')&&audience==='student',
     shareUrl:api&&key?url.href:'',
     reports:(individualReportCache.get(pl.id+'|'+audience)||D.reports||[]).filter(r=>r.plan===pl.id&&((audience==='student')===String(r.id||'').startsWith('feedback|')))
@@ -361,7 +362,7 @@ function individualReport(pl,audience=PARENT?'parent':'student'){
     const details=document.querySelector('details[data-individual-report="student"][open]');
     if(details)loadIndividualReportDetails(details);
   });
-  return `<details data-individual-report="${esc(audience)}"${audience==='student'?' open':''}><summary class="btn ghost">${audience==='parent'?'Отчёты для родителей':'Личный фидбек'}</summary><div data-individual-report-body></div></details>`;
+  return `<details data-individual-report="${esc(audience)}"${audience==='student'?' open':''}><summary class="btn ghost">${audience==='parent'?'Отчёты для родителей':STUDENT?'Personal feedback':'Личный фидбек'}</summary><div data-individual-report-body></div></details>`;
 }
 function individualShare(pl){return window.AngleParentReports?.shareButton?AngleParentReports.shareButton(individualReportOptions(pl,'student')):''}
 // date is the lesson date; when is a task deadline and must not exclude assigned homework.
@@ -384,7 +385,10 @@ function individualMetrics(pl){
 }
 function individualRings(pl){
   const m=individualMetrics(pl),circle=(value,radius,color)=>{const length=2*Math.PI*radius,v=Math.max(0,Math.min(1,value||0));return `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="${color}" stroke-opacity=".18" stroke-width="10"/><circle cx="60" cy="60" r="${radius}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${length*v} ${length}" transform="rotate(-90 60 60)"/>`};
-  return `<div class="scard-top">${window.AngleRings3D?window.AngleRings3D.svg([m.sub,m.quality,m.activity],{label:`Сдано заданий: ${fmt(m.sub)}; качество: ${fmt(m.quality)}; работа на уроке: ${fmt(m.activity)}`}):`<svg viewBox="0 0 120 120" width="132" height="132" style="flex:none" role="img" aria-label="Сдано заданий: ${fmt(m.sub)}; качество: ${fmt(m.quality)}; работа на уроке: ${fmt(m.activity)}">${circle(m.sub,50,'#6b21a8')}${circle(m.quality,36,'#eab308')}${circle(m.activity,22,'#0f766e')}</svg>`}<div class="who"><h3>${esc(pl.student)}</h3><div>${esc(pl.title)}</div><div><b style="color:#6b21a8">●</b> Сдано заданий: <b>${fmt(m.sub)}</b> (${m.done} из ${m.total})</div><div><b style="color:#eab308">●</b> Качество работы: <b>${fmt(m.quality)}</b> (${m.quality===null?'оценка пока не добавлена':m.qualityLabel})</div><div><b style="color:#0f766e">●</b> Работа на уроке: <b>${fmt(m.activity)}</b>${m.activity===null?' (оценка пока не добавлена)':''}</div></div></div>`;
+  const en=STUDENT&&!PARENT;
+  const submitted=en?'Tasks submitted':'Сдано заданий',quality=en?'Quality of work':'Качество работы',activity=en?'Class participation':'Работа на уроке';
+  const unrated=en?'not yet rated':'оценка пока не добавлена';
+  return `<div class="scard-top">${window.AngleRings3D?window.AngleRings3D.svg([m.sub,m.quality,m.activity],{label:`${submitted}: ${fmt(m.sub)}; ${quality}: ${fmt(m.quality)}; ${activity}: ${fmt(m.activity)}`}):`<svg viewBox="0 0 120 120" width="132" height="132" style="flex:none" role="img" aria-label="${submitted}: ${fmt(m.sub)}; ${quality}: ${fmt(m.quality)}; ${activity}: ${fmt(m.activity)}">${circle(m.sub,50,'#6b21a8')}${circle(m.quality,36,'#eab308')}${circle(m.activity,22,'#0f766e')}</svg>`}<div class="who"><h3>${esc(pl.student)}</h3><div>${esc(pl.title)}</div><div><b style="color:#6b21a8">●</b> ${submitted}: <b>${fmt(m.sub)}</b> (${m.done} ${en?'of':'из'} ${m.total})</div><div><b style="color:#eab308">●</b> ${quality}: <b>${fmt(m.quality)}</b> (${m.quality===null?unrated:en?(m.qualityLabel==='оценка преподавателя'?'teacher rating':'average score on marked online work'):m.qualityLabel})</div><div><b style="color:#0f766e">●</b> ${activity}: <b>${fmt(m.activity)}</b>${m.activity===null?` (${unrated})`:''}</div></div></div>`;
 }
 function individualRatings(pl){
   if(STUDENT)return '';
@@ -410,7 +414,7 @@ const personalOnly=pl=>/^emp-/.test(pl.id)||/^(?:Лена|Елена)(?:\s|$)/i.
 function studentProgressCard(pl){
   const current=pl.blocks[pl.blocks.length-1],tasks=(current?.tasks||[]).filter(t=>lessonHasStarted(t));
   const sc=score(tasks);
-  const summary=current?`<div class="srow"><div class="t">${esc(current.name.replace(/^Block\s+/,'Блок '))}<small>Подтверждено: ${sc.done} из ${sc.n} заданий · ${sc.e} из ${sc.p} баллов${sc.wait?` · ожидает проверки: ${sc.wait}`:''}</small></div><span class="${pcClass(sc.r)} bigpc">${fmt(sc.r)}</span></div>`:'';
+  const summary=current?`<div class="srow"><div class="t">${esc(blockLabel(current.name))}<small>${sc.done} of ${sc.n} confirmed · ${sc.e} of ${sc.p} points${sc.wait?` · ${sc.wait} waiting for review`:''}</small></div><span class="${pcClass(sc.r)} bigpc">${fmt(sc.r)}</span></div>`:'';
   return `${individualRings(pl)}${summary}${individualReport(pl,'student')}`;
 }
 function openStudentReports(pl){
@@ -421,17 +425,17 @@ function openStudentReports(pl){
 function viewSummary(pl){
   if(STUDENT)return `<div class="card">${studentProgressCard(pl)}</div>`;
   const o=planScore(pl);
-  const rows=[...pl.blocks].reverse().map(b=>{const s=score(b.tasks);return `<div class="srow"><div class="t">${esc(blockLabel(b.name))}<small>${STUDENT?`Подтверждено: ${s.done} из ${s.n}`:`${s.done} of ${s.n} confirmed`}${s.wait?` · ${s.wait} ${STUDENT?'ожидает проверки':'waiting'}`:''} · ${STUDENT?`${s.e} из ${s.p} баллов`:`${s.e} of ${s.p} points`}</small></div><span class="${pcClass(s.r)} bigpc">${fmt(s.r)}</span></div>`}).join('');
+  const rows=[...pl.blocks].reverse().map(b=>{const s=score(b.tasks);return `<div class="srow"><div class="t">${esc(blockLabel(b.name))}<small>${`${s.done} of ${s.n} confirmed`}${s.wait?` · ${s.wait} waiting`:''} · ${`${s.e} of ${s.p} points`}</small></div><span class="${pcClass(s.r)} bigpc">${fmt(s.r)}</span></div>`}).join('');
   const link=STUDENT?'':`<p style="margin:14px 0 0"><button class="btn ghost" data-plink="1">Copy student link</button></p>`;
   return `<div class="card">${individualRings(pl)}${rows}${individualReport(pl)}${individualRatings(pl)}${link}</div>`;
 }
-const legend=()=>`<div class="legend2"><span><i class="st"></i>${STUDENT?'не сдано':'not done'}</span><span><i class="st sug">?</i>${STUDENT?'Выполнено учеником, ожидает проверки':'student suggests'}</span><span><i class="st ok">✓</i>${STUDENT?'подтверждено преподавателем':'confirmed by teacher'}</span><span><i class="st partial">◐</i>начато — продолжить</span><span class="sep"></span><span><i class="kd k-before"></i>${STUDENT?'до урока':'before the lesson'}</span><span><i class="kd k-classwork"></i>${STUDENT?'работа на уроке':'classwork'}</span><span><i class="kd k-homework"></i>${STUDENT?'домашняя работа':'homework'}</span></div>`;
+const legend=()=>`<div class="legend2"><span><i class="st"></i>not done</span><span><i class="st sug">?</i>${STUDENT?'waiting for review':'student suggests'}</span><span><i class="st ok">✓</i>confirmed by teacher</span><span><i class="st partial">◐</i>${STUDENT?'started — continue':'начато — продолжить'}</span><span class="sep"></span><span><i class="kd k-before"></i>before the lesson</span><span><i class="kd k-classwork"></i>classwork</span><span><i class="kd k-homework"></i>homework</span></div>`;
 function render(){
   if(!D.plans.length){$('#view').innerHTML='<div class="card empty">No plans found for this page. Add them in the Google Sheet (Plans tab).</div>';return}
   if(!P())ui.plan=D.plans[0].id;
   const pl=P();
   if(STUDENT&&!PARENT&&(QP.get('view')==='report'||QP.has('report'))){
-    $('#courses').innerHTML='';$('#tabs').innerHTML='';$('#sub').textContent='Личный фидбек';
+    $('#courses').innerHTML='';$('#tabs').innerHTML='';$('#sub').textContent='Personal feedback';
     $('#view').innerHTML=`<div class="card">${studentProgressCard(pl)}</div>`;return;
   }
   if(PARENT){
@@ -440,7 +444,7 @@ function render(){
   }
   $('#courses').innerHTML=STUDENT||D.plans.length<2?'':D.plans.map(p=>`<button class="pill ${p.id===ui.plan?'on':''}" data-plan="${esc(p.id)}">${esc(p.student)} · ${esc(p.title)}</button>`).join('');
   const order=pl.blocks.map((_,i)=>i).reverse();            // newest block first
-  const tabs=[...order.map(i=>({k:'b'+i,l:blockLabel(pl.blocks[i].name)})),{k:'sum',l:STUDENT?'Отчёт':'Summary',w:1}];
+  const tabs=[...order.map(i=>({k:'b'+i,l:blockLabel(pl.blocks[i].name)})),{k:'sum',l:STUDENT?'Report':'Summary',w:1}];
   if(!tabs.find(t=>t.k===ui.tab))ui.tab=tabs[0].k;
   if(!pl.blocks.length)ui.tab='sum';
   const wait=planScore(pl).wait;
@@ -452,7 +456,7 @@ function render(){
   if(ui.review&&!STUDENT){
     html=order.map(i=>viewBlock(pl,i,true)).join('')||'<div class="card empty">Nothing waiting for review.</div>';
   }else if(ui.tab==='sum'){html=(STUDENT?'':addBar(pl,-1))+viewSummary(pl)}
-  else{const bi=parseInt(ui.tab.slice(1));html=(STUDENT?`<div class="card hint">Нажмите на кружок после выполнения задания. Преподаватель проверит работу и подтвердит сдачу.</div>`:addBar(pl,bi))+legend()+viewBlock(pl,bi,false)}
+  else{const bi=parseInt(ui.tab.slice(1));html=(STUDENT?`<div class="card hint">Tap the circle when you finish a task. Your teacher will check it and confirm it.</div>`:addBar(pl,bi))+legend()+viewBlock(pl,bi,false)}
   if(!STUDENT)html=`<div class="report-teacher-actions"><button class="btn" data-student-reports>Личный фидбек</button><button class="btn ghost" data-plan-assessment>Оценки</button><details class="tracker-menu"><summary class="btn ghost">Ссылки и отчёты</summary><div class="erow" style="padding:12px;display:flex;gap:8px;flex-wrap:wrap"> ${individualShare(pl)} <button class="btn ghost" data-plink="1">Копировать ссылку ученице</button>${personalOnly(pl)?'':` <button class="btn ghost" data-parent-card>Отчёт для родителей</button> <button class="btn ghost" data-parent-link="${esc(pl.id)}">Копировать ссылку родителям</button>`}</div></details></div>`+html;
   $('#view').innerHTML=(window.AngleRewards?.panel(pl.rewards)||'')+(!STUDENT&&pl.rewards?'<button class="btn ghost" data-reward-sync>Обновить награды</button><button class="btn ghost" data-reward-manual>Выдать звезду</button>':'')+html;
 }
@@ -607,7 +611,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[d
   if(STUDENT){document.body.classList.add('parent');document.documentElement.lang='ru';document.title='ANGLE · Homework progress';if($('.title')?.firstChild)$('.title').firstChild.textContent='Homework tracker';}
   else if(!live)$('#banner').innerHTML='<div class="banner">Demo data. Nothing is saved to Google Sheets. Open ⚙ to connect your sheet.</div>';
   try{
-    $('#view').innerHTML='<div class="card tracker-loading" role="status"><b>Загружаем задания…</b><p>Подключаемся к таблице. Сохранённые данные появятся сразу, если они есть на этом устройстве.</p></div>';setSync('busy','Loading…');const slow=setTimeout(()=>setSync('busy','Still loading…'),6000);let d;try{
+    $('#view').innerHTML=`<div class="card tracker-loading" role="status"><b>${STUDENT&&!PARENT?'Loading tasks…':'Загружаем задания…'}</b><p>${STUDENT&&!PARENT?'Connecting to the tracker. If this device has a saved copy, it will appear first.':'Подключаемся к таблице. Сохранённые данные появятся сразу, если они есть на этом устройстве.'}</p></div>`;setSync('busy','Loading…');const slow=setTimeout(()=>setSync('busy','Still loading…'),6000);let d;try{
       const initialRequest=Store.load();initialRequest.catch(()=>{});
       if(!live&&!STUDENT)d=await initialRequest;
       else{
