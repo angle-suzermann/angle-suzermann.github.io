@@ -660,27 +660,6 @@
     ]
   },
   {
-    "id": "02850d83-1ffb-5a35-a70b-ab56a49177ae",
-    "path": "/as5/Unit 2/homework-2026-12-08/",
-    "courseId": "as5",
-    "course": "Flyers",
-    "lesson": "2026-12-08",
-    "due": "2026-12-10",
-    "title": "08. Homework 8 Dec — Grammar Goals Review 1 (pp.16–17)",
-    "parts": [
-      {
-        "id": "grammar-review",
-        "label": "Grammar Goals · pages 16–17 · Review 1",
-        "taskIds": [
-          "rv1",
-          "rv2",
-          "rv3",
-          "rv4"
-        ]
-      }
-    ]
-  },
-  {
     "id": "09949557-f51d-4a7a-b69c-ba5e1299c0ca",
     "path": "/as3/Unit 9/homework-2026-12-08/",
     "courseId": "as3",
@@ -725,6 +704,150 @@
         "taskIds": [
           "wb4",
           "wb5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "02850d83-1ffb-5a35-a70b-ab56a49177ae",
+    "path": "/as5/Unit 2/homework-2026-12-08/",
+    "courseId": "as5",
+    "course": "Flyers",
+    "lesson": "2026-12-08",
+    "due": "2026-12-10",
+    "title": "08. Homework 8 Dec — Functional language (WB p.26 + Grammar Goals p.16)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 26",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3"
+        ]
+      },
+      {
+        "id": "grammar-goals",
+        "label": "Grammar Goals · page 16 · Review 1",
+        "taskIds": [
+          "rv1",
+          "rv2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d68aebd1-1c80-5d04-9270-66946a93b23b",
+    "path": "/as5/Unit 2/homework-2026-12-10/",
+    "courseId": "as5",
+    "course": "Flyers",
+    "lesson": "2026-12-10",
+    "due": "2026-12-15",
+    "title": "09. Homework 10 Dec — In the wrong time (WB p.27 + Grammar Goals p.17)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 27",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3"
+        ]
+      },
+      {
+        "id": "grammar-goals",
+        "label": "Grammar Goals · page 17 · Review 1",
+        "taskIds": [
+          "rv3",
+          "rv4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1420fb11-8ae2-5ede-bbcc-af6bbedcfa02",
+    "path": "/as3/Unit 9/homework-2026-12-10/",
+    "courseId": "as3",
+    "course": "Movers",
+    "lesson": "2026-12-10",
+    "due": "2026-12-15",
+    "title": "10. Homework 10 Dec — Crack the secret code! (WB p.100 + Phonics o, u)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 100 · Check-up challenge",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3"
+        ]
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Workbook page 24",
+        "taskIds": [
+          "ph1",
+          "ph2",
+          "ph3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b16d96bf-37c4-58c3-a0eb-1988e182dcd9",
+    "path": "/as3/Unit 9/homework-2026-12-15/",
+    "courseId": "as3",
+    "course": "Movers",
+    "lesson": "2026-12-15",
+    "due": "2026-12-17",
+    "title": "11. Homework 15 Dec — Kings of the Sea (WB p.101 + Phonics a e i o u)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 101",
+        "taskIds": [
+          "wb1",
+          "wb2"
+        ]
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Workbook page 25",
+        "taskIds": [
+          "ph1",
+          "ph2",
+          "ph3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "819143d1-8db5-5a24-8ef6-d1bb7d2141dd",
+    "path": "/as2/Unit 3/homework-2026-12-17/",
+    "courseId": "as2",
+    "course": "Starters",
+    "lesson": "2026-12-17",
+    "due": "2026-12-24",
+    "title": "06. Homework 17 Dec — My gadget (WB pp.36–37 + Phonics sm sn sp sw st)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · pages 36–37 · Writing",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3",
+          "wb4",
+          "wb5",
+          "wb6"
+        ]
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Workbook page 15",
+        "taskIds": [
+          "ph1",
+          "ph2"
         ]
       }
     ]
