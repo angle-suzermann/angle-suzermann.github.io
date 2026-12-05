@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>ЕГЭ 30–36: фразовые глаголы — тренажёр на 10 минут</title>
+<meta name="ws:type"      content="worksheet">
+<meta name="ws:kind"      content="classwork">
+<meta name="ws:course"    content="ЕГЭ 2027">
+<meta name="ws:course-id" content="ege-2027">
+<meta name="ws:unit"      content="Тренажеры">
+<meta name="ws:title"     content="ЕГЭ 30–36: фразовые глаголы — тренажёр на 10 минут">
+<meta name="ws:emoji"     content="🧩">
+<meta name="ws:date"      content="2026-12-05">
+<meta name="ws:status"    content="published">
+<meta name="ws:formspree" content="mnjekjvq">
+<meta name="ws:tags"      content="фразовые глаголы, phrasal verbs, задания 30–36, повторение, тренажёр на уроке">
+<meta name="robots"       content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/angle.css">
+<meta name="theme-color" content="#453458">
+<style>
+
+:root{
+  --purple:#5E4877; --purple-dark:#453458; --black:#2D2926; --yellow:#FED500;
+  --card:#ffffff; --card-tint:#f6f2fa; --text:#2D2926; --text-invert:#ffffff;
+  --correct:#3fa66b; --wrong:#d6503f; --border:#e2dbea; --muted:#7a7288;
+}
+*{box-sizing:border-box;}
+html,body{ margin:0; padding:0; height:100%; overflow:hidden; }
+body{
+  font-family:'Apercu Pro','Helvetica Neue',Arial,sans-serif;
+  color:var(--text); background:var(--card-tint); position:relative;
+  overscroll-behavior-x:none; touch-action:pan-y;
+}
+/* iOS: no auto-zoom on focus */
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+@media (hover:none) and (pointer:coarse){ input, select, textarea{ font-size:16px !important; } }
+
+.app-shell{ position:fixed; inset:0; z-index:2; display:flex; flex-direction:column; overflow:hidden; background:transparent; }
+.scroll-area{ flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; position:relative; z-index:2; }
+
+/* optional topic background photo + purple wash, sits behind the whole app-shell */
+.bg-photo{ position:absolute; inset:0; z-index:0; background-size:cover; background-position:center 40%; opacity:0.5; pointer-events:none; }
+.bg-wash{ position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(20,14,25,.55), rgba(45,25,60,.9)); pointer-events:none; }
+
+.topbar{ position:relative; flex:0 0 auto; z-index:60; background:#fff; border-bottom:3px solid var(--purple); box-shadow:0 2px 10px rgba(45,25,60,.08); }
+.topbar-inner{ max-width:900px; margin:0 auto; padding:10px 20px; }
+.brand-row{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.lesson-title{ font-weight:800; color:var(--purple); font-size:1.02rem; }
+.namebar{ display:flex; align-items:center; gap:8px; font-size:.85rem; }
+.namebar input{ font-family:inherit; padding:6px 10px; border:1.5px solid var(--border); border-radius:8px; font-size:.85rem; width:190px; }
+.save-indicator{ font-size:.72rem; color:var(--correct); opacity:0; transition:opacity .3s ease; white-space:nowrap; }
+.save-indicator.show{ opacity:1; }
+.progress-row{ display:flex; align-items:center; gap:10px; margin-top:8px; }
+.progress-track{ flex:1; height:8px; background:var(--card-tint); border-radius:6px; overflow:hidden; }
+.progress-fill{ height:100%; background:var(--yellow); width:0%; transition:width .3s ease; }
+.progress-label{ font-size:.75rem; color:var(--muted); white-space:nowrap; }
+.page-dots{ display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+.page-dot{ width:27px; height:27px; border-radius:50%; background:var(--card-tint); border:1.5px solid var(--border); color:var(--muted); display:flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:700; cursor:pointer; }
+.page-dot.active{ background:var(--purple); border-color:var(--purple); color:#fff; }
+
+.page-wrap{ position:relative; z-index:5; max-width:900px; margin:0 auto; padding:24px 20px 90px; }
+.page{ display:none; }
+.page.active{ display:block; animation:fadein .25s ease; }
+@keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+.card{ background:var(--card); border-radius:16px; padding:24px 26px; margin-bottom:18px; box-shadow:0 10px 30px rgba(20,10,30,.10); }
+.card h2{ color:var(--purple); margin:0 0 6px; font-size:1.25rem; }
+.card h3{ color:var(--purple-dark); font-size:1.05rem; margin:20px 0 10px; }
+.card p{ line-height:1.55; }
+.muted{ color:var(--muted); font-size:.88rem; }
+.eyebrow{ text-transform:uppercase; letter-spacing:.08em; font-size:.72rem; font-weight:800; color:var(--purple); margin-bottom:4px; }
+.tag{ display:inline-block; background:var(--card-tint); color:var(--purple); border-radius:999px; padding:3px 11px; font-size:.74rem; font-weight:700; margin:2px 4px 2px 0; }
+
+.nav-btns{ display:flex; justify-content:space-between; margin-top:18px; gap:10px; }
+button{ font-family:inherit; cursor:pointer; border:none; }
+.btn{ background:var(--purple); color:#fff; font-weight:700; padding:11px 22px; border-radius:999px; font-size:.9rem; }
+.btn:hover{ background:var(--purple-dark); }
+.btn.ghost{ background:#fff; color:var(--purple); border:1.5px solid var(--purple); }
+.btn.cta{ background:var(--black); color:var(--yellow); text-transform:uppercase; letter-spacing:.03em; }
+.btn.cta:hover{ background:#1b1816; }
+.btn[disabled]{ opacity:.4; cursor:default; pointer-events:none; }
+
+/* reference table — wrap in .table-scroll so wide tables scroll horizontally
+   on narrow screens instead of being clipped by the fixed app-shell. */
+.table-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin:14px 0; border-radius:8px; }
+.table-scroll .reftable{ margin:0; min-width:560px; }
+.table-hint{ display:none; font-size:.76rem; color:var(--muted); margin:-6px 0 8px; }
+@media (max-width:640px){ .table-hint{ display:block; } }
+.reftable{ width:100%; border-collapse:collapse; font-size:.86rem; margin:14px 0; }
+.reftable th{ background:var(--purple); color:#fff; text-align:left; padding:8px 10px; font-size:.78rem; }
+.reftable td{ border-bottom:1px solid var(--border); padding:8px 10px; vertical-align:top; }
+.reftable tr:nth-child(even) td{ background:var(--card-tint); }
+.reftable .w{ font-weight:800; color:var(--purple-dark); }
+
+/* MCQ (component #1) */
+.mcq{ margin:10px 0 18px; }
+.mcq .opt{ display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:8px; font-size:.9rem; color:var(--text); }
+.mcq .opt:hover{ border-color:var(--purple); }
+.mcq .opt.chosen.correct{ background:#eafaf0; border-color:var(--correct); color:var(--correct); font-weight:700; }
+.mcq .opt.chosen.wrong{ background:#fdecec; border-color:var(--wrong); color:var(--wrong); }
+.mcq .opt.correct:not(.chosen){ background:#eafaf0; border-color:var(--correct); color:var(--correct); }
+.item{ margin-bottom:18px; padding-bottom:16px; border-bottom:1px dashed var(--border); }
+.item:last-child{ border-bottom:none; }
+.item .qn{ font-size:.78rem; font-weight:800; color:var(--muted); margin-bottom:6px; }
+.item .qtext{ font-size:.94rem; margin:0 0 8px; line-height:1.5; }
+
+/* recognition-judge component (qjudge) reused from task2 trainer */
+.qcat{ margin:16px 0 22px; padding:14px 16px; background:var(--card-tint); border-radius:12px; }
+.qcat-label{ font-weight:800; color:var(--purple-dark); font-size:.92rem; margin-bottom:10px; }
+.qjudge{ background:#fff; border:1.5px solid var(--border); border-radius:10px; padding:11px 14px; margin-bottom:9px; }
+.qjudge:last-child{ margin-bottom:0; }
+.qtext2{ margin:0 0 8px; font-size:.94rem; line-height:1.45; }
+.qbtns{ display:flex; gap:8px; flex-wrap:wrap; }
+.jbtn{ background:#fff; border:1.5px solid var(--border); border-radius:999px; padding:6px 14px; font-size:.82rem; font-weight:700; color:var(--muted); }
+.jbtn:hover{ border-color:var(--purple); color:var(--purple); }
+.qjudge[data-done] .jbtn{ pointer-events:none; }
+.jbtn.chosen.is-right{ background:#eafaf0; border-color:var(--correct); color:var(--correct); }
+.jbtn.chosen.is-wrong{ background:#fdecec; border-color:var(--wrong); color:var(--wrong); }
+.jbtn.reveal-correct{ background:#eafaf0; border-color:var(--correct); color:var(--correct); }
+.qexplain{ margin:9px 0 0; padding-top:9px; border-top:1px dashed var(--border); font-size:.85rem; color:var(--muted); line-height:1.5; }
+.qjudge .qexplain{ display:none; }
+.qjudge.judged-right .qexplain{ color:var(--correct); }
+.qjudge.judged-wrong .qexplain{ color:var(--wrong); }
+
+/* fill-in-the-blank */
+.gap{ font-family:inherit; font-size:.92rem; padding:6px 9px; border:1.5px solid var(--border); border-radius:7px; width:150px; text-align:center; }
+.gap.correct{ border-color:var(--correct); background:#eafaf0; color:var(--correct); font-weight:700; }
+.gap.wrong{ border-color:var(--wrong); background:#fdecec; color:var(--wrong); }
+.gap-explain{ display:none; margin-top:6px; font-size:.82rem; color:var(--muted); line-height:1.45; padding:8px 10px; background:var(--card-tint); border-radius:8px; }
+.gap-explain.show{ display:block; }
+.gap-item{ margin-bottom:14px; padding-bottom:12px; border-bottom:1px dashed var(--border); }
+.gap-item:last-child{ border-bottom:none; }
+.gap-item .gn{ font-size:.78rem; font-weight:800; color:var(--muted); margin-bottom:4px; }
+.gap-item .gtext{ font-size:.94rem; line-height:1.55; }
+.gap-item .gtext b{ color:var(--purple-dark); }
+
+/* dropdown matching (select) */
+select.dq{ font-family:inherit; font-size:.88rem; padding:6px 10px; border:1.5px solid var(--border); border-radius:7px; background:#fff; color:var(--text); min-width:220px; }
+select.dq.correct{ border-color:var(--correct); background:#eafaf0; color:var(--correct); font-weight:700; }
+select.dq.wrong{ border-color:var(--wrong); background:#fdecec; color:var(--wrong); }
+select.dq.inline{ min-width:0; max-width:100%; width:auto; padding:3px 6px; font-size:.86rem; vertical-align:baseline; }
+.gap.locked, select.dq.locked{ opacity:1; cursor:default; }
+select.dq:disabled{ -webkit-text-fill-color:currentColor; }
+.letter-text{ font-size:.95rem; line-height:2.1; background:var(--card-tint); border-radius:12px; padding:16px 18px; margin:12px 0; }
+.letter-text p{ margin:0 0 10px; }
+.mail-card{ border:1.5px solid var(--border); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:.9rem; line-height:1.55; }
+.mail-card .mail-head{ font-size:.8rem; color:var(--muted); margin-bottom:8px; }
+.phrase-bank{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 4px; }
+.phrase-bank span{ background:#fff; border:1.5px solid var(--border); border-radius:999px; padding:3px 10px; font-size:.82rem; }
+.inline-explain{ list-style:none; padding:0; margin:10px 0 0; }
+.inline-explain .gap-explain{ margin-top:6px; }
+.match-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; padding-bottom:10px; border-bottom:1px dashed var(--border); }
+.match-row:last-child{ border-bottom:none; }
+.match-row .mn{ font-size:.78rem; font-weight:800; color:var(--muted); min-width:22px; }
+.match-row .mtext{ flex:1 1 260px; font-size:.92rem; line-height:1.4; }
+.match-icon{ font-size:.95rem; width:18px; text-align:center; }
+
+/* page-level check button + status */
+.check-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px dashed var(--border); }
+.page-status{ font-size:.85rem; color:var(--muted); font-weight:700; }
+.page-status.done{ color:var(--correct); }
+
+.exam-card{ background:var(--purple); color:#fff; border-radius:14px; padding:18px 20px; margin:14px 0 18px; }
+.exam-card .exam-eyebrow{ text-transform:uppercase; font-size:.68rem; letter-spacing:.1em; font-weight:800; color:var(--yellow); margin-bottom:6px; }
+.exam-card p{ margin:0 0 10px; }
+.exam-card ul{ margin:6px 0 0; padding-left:20px; }
+.exam-card li{ margin-bottom:4px; }
+
+.task-submit{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:18px; padding-top:16px; border-top:1px dashed var(--border); }
+.task-submit-status{ font-size:.85rem; color:var(--muted); }
+
+/* results + sticker */
+.results-panel{ display:none; }
+.results-panel.show{ display:block; }
+.big-score{ font-size:2.4rem; font-weight:900; color:var(--purple); }
+.score-breakdown{ font-size:.88rem; color:var(--muted); margin-top:10px; line-height:1.6; white-space:pre-line; }
+.completion-stickers{ text-align:center; }
+.completion-sticker{ display:block; max-width:260px; margin:12px auto 0; animation:stickerPop .45s cubic-bezier(.2,1.4,.4,1); }
+.completion-sticker[hidden]{ display:none !important; }
+.completion-sticker--medium{ max-width:170px; }
+.completion-sticker--icon{ max-width:110px; }
+@keyframes stickerPop{ from{ opacity:0; transform:scale(.6); } to{ opacity:1; transform:scale(1); } }
+.result-caption{ text-align:center; font-size:.92rem; color:var(--muted); margin-top:6px; }
+
+.restore-note{ background:#fffbe6; border:1px solid #f0dd8a; border-radius:8px; padding:10px 14px; font-size:.88rem; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.restore-note[hidden]{ display:none !important; }
+.restore-note button{ background:#fff; border:1.5px solid var(--purple); color:var(--purple); font-weight:700; font-size:.78rem; padding:6px 12px; border-radius:16px; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.reset-link{ text-align:center; margin-top:6px; }
+.reset-link a{ color:var(--muted); font-size:.78rem; cursor:pointer; text-decoration:underline; }
+
+.angle-badge{ position:fixed; left:24px; bottom:18px; z-index:9999; pointer-events:none; display:flex; flex-direction:column; align-items:flex-start; opacity:.8; color:var(--yellow); }
+.angle-badge .wordmark{ width:110px; height:auto; display:block; }
+.angle-badge .credit{ margin-top:4px; margin-left:2px; font-family:'Apercu Pro',sans-serif; font-weight:400; font-size:10px; }
+@media (max-width:640px){ .angle-badge{ display:none; } }
+
+@media (max-width:640px){
+  .card{ padding:18px 16px; }
+  .namebar{ flex-wrap:wrap; row-gap:2px; }
+  .namebar input{ width:150px; }
+  .save-indicator{ flex-basis:100%; }
+}
+
+
+</style>
+<style id="angle-v2">
+/* ANGLE header v2: compact topbar (as in sample) + unified badge */
+.topbar-inner{ padding:7px 20px 8px; }
+.brand-row{ gap:6px 14px; }
+.lesson-title{ font-weight:800; color:var(--purple); font-size:.95rem; line-height:1.25; }
+.namebar{ gap:6px; font-size:.8rem; }
+.namebar label{ color:var(--muted); }
+.namebar input{ padding:4px 9px; font-size:.82rem; width:170px; border-radius:7px; }
+.save-indicator{ font-size:.68rem; }
+.progress-row{ margin-top:6px; gap:8px; }
+.progress-track{ height:6px; }
+.progress-fill{ background:linear-gradient(90deg, var(--purple), var(--yellow)); }
+.progress-label{ font-size:.7rem; }
+.page-dots{ gap:5px; margin-top:6px; }
+.page-dot{ width:24px; height:24px; font-size:.7rem; transition:transform .15s ease; }
+.page-dot:hover{ transform:translateY(-1px); border-color:var(--purple); color:var(--purple); }
+.page-dot.done{ border-color:var(--correct); color:var(--correct); }
+.page-dot.active, .page-dot.active:hover{ background:linear-gradient(135deg, var(--purple), var(--yellow)); border-color:var(--purple); color:#fff; box-shadow:0 2px 6px rgba(94,72,119,.4); }
+.angle-badge{ display:flex; left:24px; bottom:18px; opacity:.8; color:var(--yellow); }
+.angle-badge .wordmark{ width:110px; }
+.angle-badge .wordmark path{ stroke:none; }
+.angle-badge .credit{ color:var(--yellow); font-size:10px; margin-top:4px; text-shadow:none; }
+@media (max-width:640px){
+  .topbar-inner{ padding:6px 12px 7px; }
+  .brand-row{ gap:4px 10px; }
+  .lesson-title{ font-size:.85rem; }
+  .namebar{ flex-wrap:nowrap; }
+  .namebar input{ width:140px; }
+  .save-indicator{ flex-basis:auto; }
+  .page-dot{ width:22px; height:22px; font-size:.66rem; }
+  .angle-badge{ display:flex; left:10px; bottom:8px; }
+  .angle-badge .wordmark{ width:60px; }
+  .angle-badge .credit{ font-size:7px; margin-top:2px; }
+}
+
+/* ANGLE-UNIFIED-HEADER v4 - compact header (max 150px phone / 110px desktop), one fixed background, clean page dots. Same block in every worksheet. */
+html,body{background-color:#42304f;}
+.app-shell{background:#fff;}
+.scroll-area{background-color:transparent;}
+header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-inset-top,0px),rgba(255,255,255,.8) env(safe-area-inset-top,0px));}
+.topbar-inner{padding:calc(8px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) 8px calc(18px + env(safe-area-inset-left,0px));}
+.brand-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;}
+.lesson-title{font-weight:800;color:var(--purple,#5E4877);font-size:15px;line-height:1.25;background:var(--yellow,#FED500);clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:4px 16px 4px 10px;max-width:100%;}
+@media (max-width:600px){.lesson-title{font-size:13px;}}
+.lesson-sub{display:block;font-weight:400;font-size:11px;line-height:1.15;color:var(--purple-dark,#453458);margin-top:0;}
+.lesson-title small,.lesson-title .eyebrow{display:block;font-weight:400;font-size:11px;line-height:1.15;color:var(--purple-dark,#453458);text-transform:none;letter-spacing:0;margin:0;}
+.namebar{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;font-size:13px;line-height:1.2;}
+.namebar input{padding:0 8px;height:26px;box-sizing:border-box;font-size:13px;line-height:1.2;}
+@media (max-width:600px){.namebar input{width:112px;min-width:0;}.topbar-submit{padding:5px 10px;font-size:12px;}}
+.brand-row .lesson-sub{font-size:11px;line-height:1.15;margin-top:2px;max-width:none;}
+.autosave-row{gap:8px;margin-top:0;font-size:10.5px;line-height:1.05;}
+@media (min-width:601px){.namebar input ~ label ~ input{width:90px;min-width:0;}.namebar input:has(~ label ~ input){width:130px;min-width:0;}}
+.progress-row{display:flex;align-items:center;gap:10px;margin-top:6px;}
+.progress-track{height:8px;flex:1 1 auto;}
+.progress-fill{background:linear-gradient(90deg,var(--purple,#5E4877),var(--yellow,#FED500));}
+.progress-label{font-size:12px;line-height:1.2;white-space:nowrap;}
+.page-dots{display:flex;align-items:center;gap:4px;margin-top:1px;padding:2px 3px 3px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+.page-dots::-webkit-scrollbar{display:none;}
+.page-dot{box-sizing:border-box;width:auto;min-width:22px;height:22px;padding:0 4px;border-radius:999px;font-size:11px;line-height:1;white-space:nowrap;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
+.page-dot.active{background:linear-gradient(135deg,var(--purple,#5E4877),var(--yellow,#FED500));border-color:var(--purple,#5E4877);color:#fff;box-shadow:0 1px 4px rgba(94,72,119,.4);}
+.topbar-reset{font-size:11px;color:var(--muted);text-decoration:underline;white-space:nowrap;cursor:pointer;}
+.angle-badge{left:28px;bottom:24px;opacity:.8;}
+.angle-badge .credit{margin-left:3px;}
+</style>
+
+<style>
+/* PV-TRAINER */
+.who{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.who button,.sess button{font-family:inherit;border:1.5px solid var(--purple);background:#fff;color:var(--purple);font-weight:700;border-radius:999px;padding:8px 18px;cursor:pointer}
+.who button.on,.sess button.on{background:var(--purple);color:#fff}
+.sess{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.sess button{padding:6px 12px;min-width:44px;position:relative}
+.sess button:disabled{opacity:.35;cursor:default}
+.sess button.done::after{content:'✓';position:absolute;top:-6px;right:-4px;background:var(--correct);color:#fff;border-radius:999px;font-size:10px;width:16px;height:16px;line-height:16px;text-align:center}
+.vcard{border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;margin:10px 0}
+.vcard .ctx{font-size:.98rem;line-height:1.55;margin-bottom:8px}
+.vcard .ctx b{color:var(--purple);background:#fff6c2;padding:0 3px;border-radius:4px}
+.vnote{display:none;margin-top:8px;font-size:.86rem;color:var(--text);line-height:1.5}
+.vcard.answered .vnote{display:block}
+.vchip{display:inline-block;background:var(--yellow);color:var(--purple-dark);font-weight:800;border-radius:999px;padding:2px 10px;font-size:.8rem;margin-bottom:6px}
+.rec-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;line-height:1.7}
+.rec-row .ru{font-size:.8rem;color:var(--muted)}
+.rec-row input{font-family:inherit;font-size:16px;padding:5px 9px;border:1.5px solid var(--border);border-radius:7px;width:150px;text-align:center}
+.rec-row input.ok{border-color:var(--correct);background:#eafaf0}
+.rec-row input.bad{border-color:var(--wrong);background:#fdecec}
+.rec-row .show{font-size:.82rem;color:var(--correct);font-weight:700}
+.speakq{background:var(--card-tint);border-radius:12px;padding:12px 14px;margin:10px 0}
+.speakq details{margin-top:8px;font-size:.88rem;color:var(--muted)}
+.score-line{font-size:.95rem;margin:6px 0}
+.plan-list li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="bg-photo" style="background-image:url('img/bg.jpg')"></div><div class="bg-wash"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <span class="lesson-title">Тренажёр · фразовые глаголы</span>
+        <div class="namebar"><span id="whoLabel" style="font-weight:700;color:var(--purple)"></span></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-label" id="progressLabel">1 / 6</span>
+      </div>
+      <div class="page-dots" id="pageDots"></div>
+    </div>
+  </header>
+  <div class="scroll-area" id="scrollArea">
+    <div class="page-wrap">
+
+<section class="page active" data-page="0"><div class="card">
+  <div class="eyebrow">10 минут на уроке</div>
+  <h2>Фразовые глаголы для ЕГЭ</h2>
+  <p><b>Результат:</b> после сессии ты узнаёшь 7 новых фразовых глаголов в тексте, выбираешь нужную частицу в задании формата 30–36 и сама используешь эти глаголы в устном ответе.</p>
+  <p class="muted">Каждая сессия: повтор прошлых глаголов → новые глаголы в контексте → формат 30–36 → устный ответ. Глаголы возвращаются ещё в двух следующих сессиях.</p>
+  <p style="margin:14px 0 0"><b>Кто занимается?</b></p>
+  <div class="who" id="who"></div>
+  <p style="margin:14px 0 0"><b>Сессия</b> <span class="muted" id="nextHint"></span></p>
+  <div class="sess" id="sess"></div>
+  <p id="sessTheme" style="margin:6px 0 0"></p>
+  <div class="nav-btns"><span></span><button type="button" class="btn" id="startBtn" onclick="startSession()">Начать →</button></div>
+</div></section>
+
+<section class="page" data-page="1"><div class="card">
+  <div class="eyebrow">Шаг 1 · 3 минуты</div>
+  <h2>Вспомни</h2>
+  <div id="recallBox"></div>
+  <div class="nav-btns"><button type="button" class="btn ghost" onclick="showPage(0)">← Назад</button><button type="button" class="btn" onclick="showPage(2)">Далее →</button></div>
+</div></section>
+
+<section class="page" data-page="2"><div class="card">
+  <div class="eyebrow">Шаг 2 · 3 минуты</div>
+  <h2>Новые глаголы в контексте</h2>
+  <p class="muted">Прочитай предложение и выбери значение выделенного глагола. Потом прочитай подсказку о форме.</p>
+  <div id="newBox"></div>
+  <div class="nav-btns"><button type="button" class="btn ghost" onclick="showPage(1)">← Назад</button><button type="button" class="btn" onclick="showPage(3)">Далее →</button></div>
+</div></section>
+
+<section class="page" data-page="3"><div class="card">
+  <div class="eyebrow">Шаг 3 · 2–3 минуты</div>
+  <h2>Как в заданиях 30–36</h2>
+  <p class="muted">Выбери вариант, который подходит по смыслу. На ЕГЭ ловушка обычно в частице.</p>
+  <div id="examBox"></div>
+  <div class="nav-btns"><button type="button" class="btn ghost" onclick="showPage(2)">← Назад</button><button type="button" class="btn" onclick="showPage(4)">Далее →</button></div>
+</div></section>
+
+<section class="page" data-page="4"><div class="card">
+  <div class="eyebrow">Шаг 4 · 2 минуты</div>
+  <h2>Ответь устно</h2>
+  <p class="muted">Отвечай вслух, как в задании 3: 2–3 предложения, минимум два новых глагола. Образец открывай только после ответа.</p>
+  <div id="speakBox"></div>
+  <div class="nav-btns"><button type="button" class="btn ghost" onclick="showPage(3)">← Назад</button><button type="button" class="btn" onclick="finish()">Готово →</button></div>
+</div></section>
+
+<section class="page" data-page="5"><div class="card">
+  <div class="eyebrow">Итог сессии</div>
+  <h2 id="finTitle">Сессия завершена</h2>
+  <div id="finBox"></div>
+  <div class="nav-btns"><button type="button" class="btn ghost" onclick="showPage(0)">К выбору сессии</button><span></span></div>
+</div></section>
+
+    </div>
+  </div>
+</div>
+<script>
+const DATA = [{"n": 1, "theme": "Учёба и экзамены", "verbs": [{"v": "hand in", "ru": "сдать (работу учителю)", "ctx": "We have to **hand in** our essays by Friday, so I’m finishing mine tonight.", "opts": ["переписать", "раздать", "сдать"], "ok": "сдать", "note": "Можно разделить: <i>hand <b>it</b> in</i>. Противоположность — <b>hand out</b> (раздать): <i>The teacher handed out the tests.</i>", "ex": "Don’t forget to ___ your projects before the end of the lesson.", "exOpts": ["hand down", "hand out", "hand over", "hand in"], "exOk": "hand in", "exWhy": "<b>hand in</b> — сдать учителю. <i>hand out</i> — раздать, <i>hand down</i> — передать следующему поколению, <i>hand over</i> — передать (власть, преступника).", "rec": "Please ___ your homework on the teacher’s desk.", "recRu": "сдать", "recAns": ["hand in", "hand it in"]}, {"v": "look up", "ru": "посмотреть (в словаре, в интернете)", "ctx": "If you don’t know a word, **look it up** after the test, not during it.", "opts": ["посмотреть в словаре", "поднять глаза", "выучить наизусть"], "ok": "посмотреть в словаре", "note": "С местоимением только так: <i>look <b>it</b> up</i>, а не <i>look up it</i>. Не путай с <b>look up to</b> (уважать) — его разберём позже.", "ex": "I didn’t know what “mortgage” meant, so I looked it ___ online.", "exOpts": ["out", "after", "up", "into"], "exOk": "up", "exWhy": "<b>look up</b> — найти значение. <i>look out</i> — осторожно!, <i>look after</i> — заботиться, <i>look into</i> — расследовать.", "rec": "If you don’t understand a word, ___ in a dictionary.", "recRu": "посмотреть его", "recAns": ["look it up"]}, {"v": "go over", "ru": "повторить, ещё раз просмотреть", "ctx": "Before the mock exam, let’s **go over** your typical mistakes once again.", "opts": ["перейти на другую тему", "ещё раз просмотреть", "пропустить"], "ok": "ещё раз просмотреть", "note": "Не разделяется: <i>go over <b>it</b></i>. Очень частый глагол в учебной речи.", "ex": "Let’s ___ the answers once more before we hand in the test.", "exOpts": ["go on", "go out", "go off", "go over"], "exOk": "go over", "exWhy": "<b>go over</b> — проверить ещё раз. <i>go off</i> — сработать (о будильнике), <i>go on</i> — продолжать, <i>go out</i> — выйти, погаснуть.", "rec": "I always ___ my essay before I hand it in.", "recRu": "перечитать, проверить ещё раз", "recAns": ["go over"]}, {"v": "fall behind", "ru": "отстать", "ctx": "Alex missed two weeks of school and **fell behind** the rest of the class.", "opts": ["провалить экзамен", "отстать", "упасть назад"], "ok": "отстать", "note": "<i>fall behind <b>with</b> something</i> — отстать в чём-то: <i>fall behind with your homework</i>.", "ex": "If you miss lessons, it’s easy to fall ___ with your schoolwork.", "exOpts": ["behind", "back", "out", "down"], "exOk": "behind", "exWhy": "<b>fall behind</b> — отстать. <i>fall out</i> — поссориться, <i>fall down</i> — упасть, <i>fall back</i> — отступить.", "rec": "If you skip homework, you will ___ the others.", "recRu": "отстать от", "recAns": ["fall behind"]}, {"v": "drop out (of)", "ru": "бросить (учёбу)", "ctx": "He **dropped out of** university after the first year and started his own business.", "opts": ["заглянуть ненадолго", "выпасть из окна", "бросить учёбу"], "ok": "бросить учёбу", "note": "Учебное заведение — через <b>of</b>: <i>drop out of school / university</i>. <b>drop in</b> — заглянуть в гости.", "ex": "Fewer students ___ of university when they choose the right course.", "exOpts": ["drop out", "drop by", "drop in", "drop off"], "exOk": "drop out", "exWhy": "<b>drop out of</b> — бросить учёбу. <i>drop in / drop by</i> — заглянуть, <i>drop off</i> — задремать, подвезти.", "rec": "She didn’t want to ___ college, so she found a part-time job.", "recRu": "бросить", "recAns": ["drop out of"]}, {"v": "brush up (on)", "ru": "освежить (знания)", "ctx": "I need to **brush up on** my grammar before the mock exam next week.", "opts": ["проигнорировать", "освежить знания", "почистить"], "ok": "освежить знания", "note": "Две модели: <i>brush up <b>on</b> grammar</i> и <i>brush up your Spanish</i>. Обе верные.", "ex": "You should ___ your Spanish if you want to travel to Mexico next summer.", "exOpts": ["brush away", "brush off", "brush up", "brush aside"], "exOk": "brush up", "exWhy": "<b>brush up</b> — освежить. <i>brush aside / brush off</i> — отмахнуться, <i>brush away</i> — смахнуть.", "rec": "Before the exam I’m going to ___ my English grammar.", "recRu": "освежить", "recAns": ["brush up", "brush up on"]}, {"v": "read up on", "ru": "почитать по теме, подготовиться", "ctx": "Before writing my essay, I **read up on** the history of the Bolshoi Theatre.", "opts": ["почитать по теме", "перечитать", "прочитать вслух"], "ok": "почитать по теме", "note": "Всегда с <b>on</b>: <i>read up on a topic</i>. <b>read out</b> — прочитать вслух.", "ex": "Before the debate, we ___ on the topic of climate change.", "exOpts": ["read up", "read through", "read over", "read out"], "exOk": "read up", "exWhy": "Только <b>read up</b> сочетается с <b>on + тема</b>. <i>read out</i> — вслух, <i>read over / through</i> — перечитать.", "rec": "Before the trip, I want to ___ the history of Kazan.", "recRu": "почитать о", "recAns": ["read up on"]}], "speak": [["How do you prepare for important tests? What do you usually go over the day before?", "The day before a test I usually <b>go over</b> my notes and <b>brush up on</b> the topics I find difficult. If I don’t know a word, I <b>look it up</b> and write it down."], ["What should students do if they fall behind at school?", "If students <b>fall behind</b>, they should ask the teacher for help and <b>read up on</b> the topics they missed. It’s important not to <b>drop out</b> but to catch up step by step."]]}];
+const PLAN = [{"n": 2, "theme": "Задачи и решения", "verbs": ["come up with", "deal with", "work out", "look into", "carry out", "set up", "give up"]}, {"n": 3, "theme": "Отношения", "verbs": ["get along (with)", "get on (with)", "take after", "look up to", "let down", "count on", "make up"]}, {"n": 4, "theme": "Поддержка и трудности", "verbs": ["stand by", "stick up for", "get over", "open up", "settle in", "pull through", "face up to"]}, {"n": 5, "theme": "Планы и события", "verbs": ["call off", "turn down", "turn out", "hold off", "push ahead (with)", "set aside", "pull off"]}, {"n": 6, "theme": "Повседневная жизнь", "verbs": ["put on (weight)", "stay away from", "eat out", "drop in", "move in", "bring up", "pick up"]}, {"n": 7, "theme": "Путешествия и транспорт", "verbs": ["break down", "hold up", "stop over", "check in", "see off", "run into", "cut off"]}, {"n": 8, "theme": "Информация и общение", "verbs": ["find out", "make up (a story)", "leave out", "speak up", "get across", "put through", "make out"]}, {"n": 9, "theme": "Время и привычки", "verbs": ["run out (of)", "keep up", "keep on", "go off", "die down", "miss out (on)", "show off"]}, {"n": 10, "theme": "Вещи и деньги", "verbs": ["turn off", "throw away", "back up", "pay back", "bring back", "knock over", "pull down"]}, {"n": 11, "theme": "Решения и реакции", "verbs": ["come across", "think over", "give in", "take aback", "come forward", "hand down", "put together"]}, {"n": 12, "theme": "Сложные ситуации", "verbs": ["get away with", "go through", "do without", "let off", "pass away", "go down with", "go down well"]}];
+const STUDENTS = ['Ульяна', 'Мария'];
+const KEY = 'angle_pv_trainer_v1';
+const LABELS = ['Старт','Повтор','Новые','30–36','Говорим','Итог'];
+let st = load(); let cur = null; let score = {rec:[0,0], neu:[0,0], ex:[0,0]};
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {who:null, done:{}}; }catch(e){ return {who:null, done:{}}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s||'').toLowerCase().replace(/[’']/g,"'").replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();
+function bySession(n){ return DATA.find(s => s.n === n); }
+
+function renderStart(){
+  const w = document.getElementById('who');
+  w.innerHTML = STUDENTS.map(s => `<button type="button" class="${st.who===s?'on':''}" data-who="${s}">${s}</button>`).join('');
+  document.getElementById('whoLabel').textContent = st.who || '';
+  const done = (st.done[st.who] || []);
+  const all = PLAN.concat([]); const maxN = 1 + PLAN.length;
+  let html = '';
+  for(let n = 1; n <= maxN; n++){
+    const ready = !!bySession(n);
+    html += `<button type="button" data-s="${n}" ${ready?'':'disabled'} class="${cur===n?'on':''} ${done.includes(n)?'done':''}">${n}</button>`;
+  }
+  document.getElementById('sess').innerHTML = html;
+  const next = (() => { for(let n=1;n<=maxN;n++) if(!done.includes(n)) return n; return maxN; })();
+  document.getElementById('nextHint').textContent = st.who ? `· следующая для тебя: ${next}` : '';
+  if(cur === null && st.who && bySession(next)) cur = next;
+  const s = cur && bySession(cur); const p = cur && PLAN.find(x => x.n === cur);
+  document.getElementById('sessTheme').innerHTML = s ? `<b>${cur}. ${esc(s.theme)}:</b> ${s.verbs.map(v=>esc(v.v)).join(', ')}` : (p ? `<span class="muted">${p.n}. ${esc(p.theme)} — сессия ещё готовится.</span>` : '');
+  document.getElementById('startBtn').disabled = !(st.who && s);
+  [...document.querySelectorAll('.sess button')].forEach(b => b.classList.toggle('on', +b.dataset.s === cur));
+}
+document.addEventListener('click', e => {
+  const w = e.target.closest('[data-who]'); if(w){ st.who = w.dataset.who; save(); cur = null; renderStart(); return; }
+  const s = e.target.closest('[data-s]'); if(s && !s.disabled){ cur = +s.dataset.s; renderStart(); return; }
+  const o = e.target.closest('[data-opt]'); if(o) return pick(o);
+  const c = e.target.closest('[data-reccheck]'); if(c) return checkRec(c.dataset.reccheck);
+});
+
+function startSession(){
+  const s = bySession(cur); if(!s || !st.who) return;
+  score = {rec:[0,0], neu:[0,0], ex:[0,0]};
+  // шаг 1: повтор — вся прошлая сессия + 2 глагола из позапрошлой
+  const prev = bySession(cur-1), prev2 = bySession(cur-2);
+  let rec = []; if(prev) rec = rec.concat(prev.verbs); if(prev2) rec = rec.concat(prev2.verbs.slice(0,2));
+  document.getElementById('recallBox').innerHTML = rec.length ? ('<p class="muted">Впиши фразовый глагол по смыслу. Подсказка по-русски — под строкой.</p>' + rec.map((v,i) => {
+      const [a,b] = v.rec.split('___');
+      return `<div class="rec-row" data-r="${i}">${i+1}. ${esc(a)}<input type="text" data-ans="${esc(JSON.stringify(v.recAns))}" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(b)} <span class="ru">(${esc(v.recRu)})</span> <span class="show"></span></div>`;
+    }).join('') + '<button type="button" class="btn" data-reccheck="1">Проверить</button>')
+    : '<p>Это первая сессия, повторять пока нечего. Сразу переходим к новым глаголам, а в шаге 4 у тебя будет больше времени на ответ.</p>';
+  // шаг 2
+  document.getElementById('newBox').innerHTML = s.verbs.map((v,i) => `<div class="vcard" data-v="${i}"><span class="vchip">${esc(v.v)}</span>
+    <div class="ctx">${esc(v.ctx).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</div>
+    <div class="qbtns">${v.opts.map(o => `<button type="button" class="jbtn" data-opt="neu" data-i="${i}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+    <div class="vnote"><b>${esc(v.v)}</b> — ${esc(v.ru)}. ${v.note}</div></div>`).join('');
+  // шаг 3
+  const ex = s.verbs.map((v,i)=>({v,i})).sort((a,b)=> (a.i*7)%5 - (b.i*7)%5);
+  document.getElementById('examBox').innerHTML = ex.map(({v,i},k) => `<div class="vcard" data-e="${i}"><div class="ctx">${k+1}. ${esc(v.ex).replace('___','<b>______</b>')}</div>
+    <div class="qbtns">${v.exOpts.map(o => `<button type="button" class="jbtn" data-opt="ex" data-i="${i}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+    <div class="vnote">${v.exWhy}</div></div>`).join('');
+  // шаг 4
+  document.getElementById('speakBox').innerHTML = s.speak.map(([q,m]) => `<div class="speakq"><b>${esc(q)}</b><details><summary>Образец ответа</summary><p>${m}</p></details></div>`).join('')
+    + `<p class="muted">Глаголы этой сессии: ${s.verbs.map(v=>esc(v.v)).join(' · ')}</p>`;
+  showPage(rec.length ? 1 : 2);
+}
+function pick(btn){
+  const card = btn.closest('.vcard'); if(card.classList.contains('answered')) return;
+  const s = bySession(cur); const v = s.verbs[+btn.dataset.i]; const kind = btn.dataset.opt;
+  const right = kind === 'neu' ? v.ok : v.exOk; const good = btn.dataset.val === right;
+  btn.classList.add('chosen', good ? 'is-right' : 'is-wrong');
+  if(!good) card.querySelectorAll('.jbtn').forEach(b => { if(b.dataset.val === right) b.classList.add('reveal-correct'); });
+  card.classList.add('answered'); score[kind][1]++; if(good) score[kind][0]++;
+}
+function checkRec(){
+  let ok = 0, n = 0;
+  document.querySelectorAll('#recallBox .rec-row').forEach(r => {
+    const inp = r.querySelector('input'); const ans = JSON.parse(inp.dataset.ans); n++;
+    const good = ans.some(a => norm(a) === norm(inp.value));
+    inp.classList.toggle('ok', good); inp.classList.toggle('bad', !good);
+    r.querySelector('.show').textContent = good ? '✓' : '→ ' + ans[0];
+    if(good) ok++;
+  });
+  score.rec = [ok, n];
+}
+function finish(){
+  const done = st.done[st.who] || []; if(!done.includes(cur)) done.push(cur); st.done[st.who] = done; save();
+  const line = (t,[a,b]) => b ? `<div class="score-line">${t}: <b>${a} из ${b}</b></div>` : '';
+  document.getElementById('finTitle').textContent = `Сессия ${cur} завершена`;
+  const s = bySession(cur);
+  document.getElementById('finBox').innerHTML = line('Повтор', score.rec) + line('Значения', score.neu) + line('Формат 30–36', score.ex)
+    + `<p class="muted" style="margin-top:12px">Эти глаголы вернутся в шаге «Повтор» на следующих двух сессиях. Дома можно выписать их в тетрадь с примером из этой сессии.</p>`
+    + `<p><b>Глаголы:</b> ${s.verbs.map(v => esc(v.v) + ' — ' + esc(v.ru)).join('; ')}</p>`;
+  showPage(5); renderStart();
+}
+let page = 0;
+function showPage(n){
+  page = n; document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', +p.dataset.page === n));
+  document.getElementById('progressFill').style.width = ((n+1)/6*100) + '%';
+  document.getElementById('progressLabel').textContent = (n+1) + ' / 6';
+  document.querySelectorAll('.page-dot').forEach((d,i) => d.classList.toggle('active', i === n));
+  const sa = document.getElementById('scrollArea'); if(sa) sa.scrollTop = 0;
+}
+document.getElementById('pageDots').innerHTML = LABELS.map((l,i) => `<button type="button" class="page-dot${i===0?' active':''}" onclick="if(${i}===0||cur)showPage(${i})">${l}</button>`).join('');
+renderStart();
+</script>
+</body>
+</html>
