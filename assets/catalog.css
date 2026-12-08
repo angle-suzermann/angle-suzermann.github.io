@@ -619,3 +619,12 @@ body{ position: relative; }
 .tracker-symbol{display:inline-block;margin:0 0 10px;line-height:0;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 4px 8px rgba(30,15,45,.35));transition:transform .15s}
 .tracker-symbol img{display:block;width:84px;height:84px}
 .tracker-symbol:active{transform:scale(.94)}
+
+/* Панель учителя, 08.12.2026: поиск, крошки и счётчик раздела — одной строкой;
+   «← Все курсы» скрыта, когда видны крошки (их «Все курсы» её заменяет);
+   на уровне семьи курсов без крошек кнопка остаётся в той же строке. */
+.staff-nav-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px}
+.staff-nav-row>.search-toggle,.staff-nav-row>.folder-crumbs,.staff-nav-row>.count{margin:0}
+.staff-nav-row>.search-toggle:has(input:not([hidden])){flex:1 1 100%}
+.staff-nav-row>.count:empty{display:none}
+.staff-nav-row:has(#staffCrumbs:not([hidden])) #backToCourses{display:none!important}

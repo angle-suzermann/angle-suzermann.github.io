@@ -2062,18 +2062,21 @@ fs.writeFileSync(path.join(staffDir, 'index.html'), page({
   heading: 'ANGLE Teacher',
   headingIcon: '/assets/brand/heading-teacher.png',
   sub: '',
-  body: `  <div class="search-toggle toolbar">
+  body: `  <div class="staff-nav-row">
+  <div class="search-toggle toolbar">
     <button type="button" class="link-copy" id="searchToggleBtn" aria-label="Поиск">🔍</button>
     <input type="search" id="q" placeholder="Поиск по названию, теме, юниту…" hidden>
   </div>
+  <button type="button" class="link-copy" id="backToCourses" hidden>← Все курсы</button>
+  <nav class="folder-crumbs" id="staffCrumbs" hidden></nav>
+  <p class="count" id="count"></p>
+  </div>
+  <div id="courseTilesWrap">
   <p class="count" id="staffSummary">${esc(staffSummary)}</p>
   <div class="tile-grid" style="margin-bottom:14px"><a class="tracker-symbol" href="${BASE}/all-trackers/" title="Все трекеры" aria-label="Все трекеры"><img src="${BASE}/assets/brand/material-icons/tracker-rings-3d.png?v=1" alt="" width="84" height="84"></a></div>
-  <div id="courseTilesWrap">
 ${staffTileFamilyBlocks}
 ${staffTileStandaloneBlock}
   </div>
-  <nav class="folder-crumbs" id="staffCrumbs" hidden></nav>
-  <button type="button" class="link-copy" id="backToCourses" hidden>← Все курсы</button>
   <div hidden>
     <div class="toolbar">
       ${filterBtns}
@@ -2082,7 +2085,6 @@ ${staffTileStandaloneBlock}
 ${subTabRows}
 ${courseGroupRows}
   <p class="empty" id="pickHint"></p>
-  <p class="count" id="count"></p>
   <button type="button" class="link-copy" id="courseLinkBtn" data-copy="" hidden>🔗 Скопировать ссылку на страницу курса</button>
 ${sortToolbar(true)}
   <div class="staff-list" id="staffList">
