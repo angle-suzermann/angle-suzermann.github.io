@@ -13,7 +13,7 @@
 6. **Совместное письмо**: `collab.js`, режим shared, две кнопки групп — «🐬 Dolphins» → `gwb1-u2-blog-post-dolphins`, «🐼 Pandas» → `gwb1-u2-blog-post-pandas`. Выбор хранится в `localStorage gwb1-u2-collab-group`; `?room=` главнее кнопок. Учительский режим из панели — та же страница, группа переключается кнопкой.
 7. Чек-лист 5b — Writing checklist SB p. 141 (10 пунктов; в «Content», «Linkers» и «Grammar» добавлены пункты задания 5a, слова последовательности и past simple / continuous), отзыв о блоге другой группы, Exam tip (критерии хорошей оценки), Check & Submit.
 
-Движок и оболочка — из Unit 7 classwork (тот же код MCQ, банков слов, сопоставления, сохранения, отправки и кнопки копирования, `window.angleOwnSendFallback = true`). Фон — фото велосипеда из SB p. 27.
+Движок и оболочка — из Unit 7 classwork (тот же код MCQ, банков слов, сопоставления, сохранения, отправки и кнопки копирования, `window.angleOwnSendFallback = true`). Фон — фото полицейской ленты из папки обложек Виктории (`Downloads/фото обложки/david-von-diemar-jM6Y2nhsAtk-unsplash.jpg`, по её просьбе), уменьшено до 1067×1600.
 
 Исходник на компьютере: `Courses/Gateway/Gateway to the world B1/unit 2/blog post/Unit 2 - Blog Post Classwork.html` + `img/`; рендер страницы SB — `raw/sb-027.jpg`.
 
