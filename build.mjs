@@ -2067,7 +2067,7 @@ fs.writeFileSync(path.join(staffDir, 'index.html'), page({
     <button type="button" class="link-copy" id="searchToggleBtn" aria-label="Поиск">🔍</button>
     <input type="search" id="q" placeholder="Поиск по названию, теме, юниту…" hidden>
   </div>
-  <button type="button" class="link-copy" id="backToCourses" hidden>← Все курсы</button>
+  <button type="button" class="link-copy" id="backToCourses" hidden>← Назад</button>
   <nav class="folder-crumbs" id="staffCrumbs" hidden></nav>
   <p class="count" id="count"></p>
   </div>
