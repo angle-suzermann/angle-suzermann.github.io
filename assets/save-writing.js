@@ -287,6 +287,23 @@
           y += bh + 8; i += take;
           if (i < al.length) newPage(false);
         }
+        /* v12: комментарий учителя под ответом (совместное письмо) — жёлтая плашка */
+        if (it.note && String(it.note).trim()) {
+          var nl = wrap(String(it.note).trim(), 10.5, false, CW - 22), nh = 15, j = 0;
+          room(14 + Math.min(nl.length, 3) * nh + 14);
+          font(7.5, true); cx.fillStyle = PURPLE; cx.fillText("TEACHER'S COMMENT", MG, y + 8);
+          y += 14;
+          while (j < nl.length) {
+            var nfit = Math.max(1, Math.floor((PH - 62 - y - 16) / nh)), ntake = Math.min(nfit, nl.length - j);
+            var nbh = ntake * nh + 14;
+            rrect(MG, y, CW, nbh, 6, '#FFF9DF', '#F2E3A0');
+            cx.fillStyle = YEL; cx.fillRect(MG, y + 3, 3, nbh - 6);
+            font(10.5, false); cx.fillStyle = '#2D2926';
+            for (var q = 0; q < ntake; q++) cx.fillText(nl[j + q], MG + 14, y + 7 + nh * (q + 1) - 4);
+            y += nbh + 8; j += ntake;
+            if (j < nl.length) newPage(false);
+          }
+        }
         y += 6;
       });
     });

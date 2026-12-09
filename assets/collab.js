@@ -15,6 +15,7 @@
    (простой текст, для правил, подсчёта слов, письма и копирования) хранится html — только
    разрешённые теги, чистится и при записи, и при показе. Если старая вкладка изменила text,
    а html остался прежним, показывается text.
+   v7 (09.12.2026): «Скачать всё в PDF» — под каждой частью комментарий учителя (TEACHER'S COMMENT), у учителя и у учеников; письмо и «Скопировать всё» без комментариев.
    v6 (09.12.2026): та же панель форматирования в комментарии учителя (feedback.html рядом с feedback.text).
    v5 (09.12.2026): «Скачать всё в PDF» — все части всех учеников в одном файле (бланк save-writing.js);
    в письме и «Скопировать всё» имя автора стоит перед каждой частью; письмо помечено angle_collab и в трекер не пишется.
@@ -639,12 +640,12 @@
       if (data.mode === 'blocks') {
         Object.keys(data.blocks || {}).forEach(function (k) {
           var b = data.blocks[k];
-          if (b && b.text && (!onlyMine || k === uid)) out.push({ name: b.name || 'Student', text: b.text });
+          if (b && b.text && (!onlyMine || k === uid)) out.push({ name: b.name || 'Student', text: b.text, note: (b.feedback || {}).text || '' });
         });
       } else {
         Object.keys(data.paras || {}).sort().forEach(function (k) {
           var p = data.paras[k];
-          if (p && p.text && (!onlyMine || p.uid === uid)) out.push({ name: p.name || 'Student', text: p.text });
+          if (p && p.text && (!onlyMine || p.uid === uid)) out.push({ name: p.name || 'Student', text: p.text, note: (p.feedback || {}).text || '' });
         });
       }
       return out;
@@ -690,7 +691,7 @@
     function savePdf() {
       var list = entries(false);
       if (!list.length) { status.textContent = isTeacher ? 'Комната пока пустая' : 'Nothing written yet'; return; }
-      var items = list.map(function (e, i) { return { tag: 'PART ' + (i + 1), q: e.name, a: e.text }; });
+      var items = list.map(function (e, i) { return { tag: 'PART ' + (i + 1), q: e.name, a: e.text, note: e.note }; });
       var title = meta('ws:title') || document.title;
       var label = (document.getElementById('groupNow') && document.getElementById('groupNow').hidden === false && (document.querySelector('.gp-btns button.on') || {}).textContent) || room;
       var base = (title + ' - ' + String(label).replace(/[^\w\u0400-\u04ff -]+/g, '').trim()).replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90);
@@ -698,7 +699,7 @@
       if (window.angleWritingPdf) return go();
       var sc = document.createElement('script');
       var m = (document.querySelector('script[src*="collab.js"]') || {}).getAttribute ? document.querySelector('script[src*="collab.js"]').getAttribute('src').match(/^(.*)\/assets\/collab\.js/) : null;
-      sc.src = (m ? m[1] : '') + '/assets/save-writing.js?v=11';
+      sc.src = (m ? m[1] : '') + '/assets/save-writing.js?v=12';
       sc.onload = function () { if (window.angleWritingPdf) go(); else status.textContent = 'PDF is not available on this page'; };
       sc.onerror = function () { status.textContent = 'PDF is not available right now'; };
       document.head.appendChild(sc);
