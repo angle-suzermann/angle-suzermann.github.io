@@ -321,4 +321,4 @@ const params=new URLSearchParams(location.search);document.getElementById('roomN
 document.getElementById('openRoom').onclick=()=>{const room=document.getElementById('roomName').value.trim();if(!/^[a-zA-Z0-9_-]{3,80}$/.test(room)){document.getElementById('roomStatus').textContent='Use 3–80 letters, numbers, hyphens or underscores.';return}const url=new URL(location.href);url.searchParams.set('room',room);location.href=url.href};
 setInterval(()=>{const box=document.querySelector('.collab');const fields=[...box.querySelectorAll('.cb-ta,.cb-ro')];const words=fields.map(x=>x.value===undefined?x.textContent:x.value).join(' ').trim();document.getElementById('groupCount').textContent=fields.length?'Group draft: '+(words?words.split(/\s+/).length:0)+' words · classroom target 180–220':''},1500);
 showPage(0);
-</script><script src="/assets/collab-config.js"></script><script src="/assets/collab.js?v=4"></script></body></html>
+</script><script src="/assets/collab-config.js"></script><script src="/assets/collab.js?v=5"></script></body></html>

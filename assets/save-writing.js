@@ -10,6 +10,8 @@
   'use strict';
   if (window.__angleSaveWriting) return;
   window.__angleSaveWriting = true;
+  /* v11 (09.12.2026): общий экспорт для других скриптов (совместное письмо). groups: [{title, items:[{q, a, tag}]}] */
+  window.angleWritingPdf = function (groups, name, base) { exportPdf(groups, name || '', base || fileBase(name || '')); };
 
   var PURPLE = '#5E4877';
   var SKIP_ID = /^(studentName|studentGroup|name|group|student|nick)$/i;
@@ -269,7 +271,7 @@
         room((ql.length ? 14 + ql.length * 15 : 0) + Math.min(al.length, 3) * lh + 22);
         if (it.q) {
           qn++;
-          font(7.5, true); cx.fillStyle = PURPLE; cx.fillText('QUESTION ' + qn, MG, y + 8);
+          font(7.5, true); cx.fillStyle = PURPLE; cx.fillText(it.tag || ('QUESTION ' + qn), MG, y + 8);
           font(11, true); cx.fillStyle = '#2D2926';
           ql.forEach(function (l, i) { cx.fillText(l, MG, y + 22 + i * 15); });
           y += 14 + ql.length * 15;

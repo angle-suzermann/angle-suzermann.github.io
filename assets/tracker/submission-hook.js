@@ -124,6 +124,8 @@
   function payload(body) {
     const data = toData(body);
     if (!data) return null;
+    /* v10 (09.12.2026): письмо из совместного письма (collab.js) — не сдача воркшита, в трекер не пишется */
+    if (data.angle_collab || data.student_name === 'вся комната') return null;
     const student = String(data.student || data.student_name || data.name || document.querySelector('#studentName,#nameInput,input[name="student"]')?.value || '').trim();
     if (!student) return null;
     const score = String(data.score || data.score_fraction || data.recognition_score || data.result || '');
@@ -276,5 +278,8 @@
   window.addEventListener('online', flush);
   setInterval(flush, 30000);
   flush();
+  /* v10: прежние записи «вся комната» из учительского режима совместного письма — не сдачи, убрать */
+  if (rejected().some(x => x && x.payload && x.payload.student === 'вся комната')) writeRejected(rejected().filter(x => !(x && x.payload && x.payload.student === 'вся комната')));
+  if (read().some(x => x && x.payload && x.payload.student === 'вся комната')) write(read().filter(x => !(x && x.payload && x.payload.student === 'вся комната')));
   if (rejected().length) message('Есть неотправленные записи сдачи на этом устройстве.', true);
 })();

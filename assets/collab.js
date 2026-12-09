@@ -15,6 +15,8 @@
    (простой текст, для правил, подсчёта слов, письма и копирования) хранится html — только
    разрешённые теги, чистится и при записи, и при показе. Если старая вкладка изменила text,
    а html остался прежним, показывается text.
+   v5 (09.12.2026): «Скачать всё в PDF» — все части всех учеников в одном файле (бланк save-writing.js);
+   в письме и «Скопировать всё» имя автора стоит перед каждой частью; письмо помечено angle_collab и в трекер не пишется.
    Учитель: ссылка с ?teacher=<teacherKey из collab-config.js>. Это удобство, а не защита. */
 (function () {
   'use strict';
@@ -267,6 +269,7 @@
     }
     btnCopy = mkBtn('Скопировать всё', '', copyAll);
     bar.appendChild(btnCopy);
+    bar.appendChild(mkBtn(isTeacher ? 'Скачать всё в PDF' : 'Save all as PDF', '', savePdf));
     btnSend = mkBtn(isTeacher ? 'Отправить итог на почту' : 'Send to teacher', 'main', sendResult);
     bar.appendChild(btnSend);
     if (isTeacher) {
@@ -612,20 +615,24 @@
     }
 
     function meta(n) { var m = document.querySelector('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; }
-    function compile(onlyMine) {
+    /* части текста по порядку: [{name, text}] — имя автора перед каждой частью */
+    function entries(onlyMine) {
       var out = [];
       if (data.mode === 'blocks') {
         Object.keys(data.blocks || {}).forEach(function (k) {
           var b = data.blocks[k];
-          if (b.text && (!onlyMine || k === uid)) out.push(b.name + ':\n' + b.text);
+          if (b && b.text && (!onlyMine || k === uid)) out.push({ name: b.name || 'Student', text: b.text });
         });
       } else {
         Object.keys(data.paras || {}).sort().forEach(function (k) {
           var p = data.paras[k];
-          if (p.text && (!onlyMine || p.uid === uid)) out.push(p.text + '  (' + p.name + ')');
+          if (p && p.text && (!onlyMine || p.uid === uid)) out.push({ name: p.name || 'Student', text: p.text });
         });
       }
-      return out.join('\n\n');
+      return out;
+    }
+    function compile(onlyMine) {
+      return entries(onlyMine).map(function (e) { return e.name + ':\n' + e.text; }).join('\n\n');
     }
     function sendResult() {
       var label = btnSend.textContent;
@@ -645,6 +652,7 @@
         mode: data.mode === 'shared' ? 'общий текст' : 'блок на каждого',
         text: mine,
         whole_room: compile(false),
+        angle_collab: 'yes',
         submitted_at: new Date().toLocaleString('ru-RU')
       };
       btnSend.disabled = true; btnSend.textContent = '…';
@@ -661,18 +669,25 @@
       });
     }
 
+    function savePdf() {
+      var list = entries(false);
+      if (!list.length) { status.textContent = isTeacher ? 'Комната пока пустая' : 'Nothing written yet'; return; }
+      var items = list.map(function (e, i) { return { tag: 'PART ' + (i + 1), q: e.name, a: e.text }; });
+      var title = meta('ws:title') || document.title;
+      var label = (document.getElementById('groupNow') && document.getElementById('groupNow').hidden === false && (document.querySelector('.gp-btns button.on') || {}).textContent) || room;
+      var base = (title + ' - ' + String(label).replace(/[^\w\u0400-\u04ff -]+/g, '').trim()).replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90);
+      function go() { window.angleWritingPdf([{ title: 'Our text', items: items }], String(label).trim(), base); }
+      if (window.angleWritingPdf) return go();
+      var sc = document.createElement('script');
+      var m = (document.querySelector('script[src*="collab.js"]') || {}).getAttribute ? document.querySelector('script[src*="collab.js"]').getAttribute('src').match(/^(.*)\/assets\/collab\.js/) : null;
+      sc.src = (m ? m[1] : '') + '/assets/save-writing.js?v=11';
+      sc.onload = function () { if (window.angleWritingPdf) go(); else status.textContent = 'PDF is not available on this page'; };
+      sc.onerror = function () { status.textContent = 'PDF is not available right now'; };
+      document.head.appendChild(sc);
+    }
+
     function copyAll() {
-      var out = [];
-      if (data.mode === 'blocks') {
-        Object.keys(data.blocks || {}).forEach(function (k) {
-          var b = data.blocks[k]; if (b.text) out.push(b.name + ':\n' + b.text);
-        });
-      } else {
-        Object.keys(data.paras || {}).sort().forEach(function (k) {
-          var p = data.paras[k]; if (p.text) out.push(p.text + '  (' + p.name + ')');
-        });
-      }
-      var txt = out.join('\n\n');
+      var txt = compile(false);
       function done() { btnCopy.textContent = 'Скопировано'; setTimeout(function () { btnCopy.textContent = 'Скопировать всё'; }, 1500); }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
       else done();
