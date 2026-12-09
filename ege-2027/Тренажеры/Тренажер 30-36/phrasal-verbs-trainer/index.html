@@ -416,7 +416,7 @@ function startSession(){
   let rec = []; if(prev) rec = rec.concat(prev.verbs); if(prev2) rec = rec.concat(prev2.verbs.slice(0,2));
   document.getElementById('recallBox').innerHTML = rec.length ? ('<p class="muted">Впиши фразовый глагол по смыслу. Подсказка по-русски — под строкой.</p>' + rec.map((v,i) => {
       const [a,b] = v.rec.split('___');
-      return `<div class="rec-row" data-r="${i}">${i+1}. ${esc(a)}<input type="text" data-ans="${esc(JSON.stringify(v.recAns))}" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(b)} <span class="ru">(${esc(v.recRu)})</span> <span class="show"></span></div>`;
+      return `<div class="rec-row" data-r="${i}">${i+1}. ${esc(a)}<input type="text" data-ans="${esc(v.recAns[0])}" data-recall-answers="${esc(JSON.stringify(v.recAns))}" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(b)} <span class="ru">(${esc(v.recRu)})</span> <span class="show"></span></div>`;
     }).join('') + '<button type="button" class="btn" data-reccheck="1">Проверить</button>')
     : '<p>Это первая сессия, повторять пока нечего. Сразу переходим к новым глаголам, а в шаге 4 у тебя будет больше времени на ответ.</p>';
   // шаг 2
@@ -445,7 +445,7 @@ function pick(btn){
 function checkRec(){
   let ok = 0, n = 0;
   document.querySelectorAll('#recallBox .rec-row').forEach(r => {
-    const inp = r.querySelector('input'); const ans = JSON.parse(inp.dataset.ans); n++;
+    const inp = r.querySelector('input'); const ans = JSON.parse(inp.dataset.recallAnswers); n++;
     const good = ans.some(a => norm(a) === norm(inp.value));
     inp.classList.toggle('ok', good); inp.classList.toggle('bad', !good);
     r.querySelector('.show').textContent = good ? '✓' : '→ ' + ans[0];
