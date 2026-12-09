@@ -15,6 +15,7 @@
    (простой текст, для правил, подсчёта слов, письма и копирования) хранится html — только
    разрешённые теги, чистится и при записи, и при показе. Если старая вкладка изменила text,
    а html остался прежним, показывается text.
+   v6 (09.12.2026): та же панель форматирования в комментарии учителя (feedback.html рядом с feedback.text).
    v5 (09.12.2026): «Скачать всё в PDF» — все части всех учеников в одном файле (бланк save-writing.js);
    в письме и «Скопировать всё» имя автора стоит перед каждой частью; письмо помечено angle_collab и в трекер не пишется.
    Учитель: ссылка с ?teacher=<teacherKey из collab-config.js>. Это удобство, а не защита. */
@@ -56,7 +57,9 @@
     '.cb-msg{padding:12px;border:2px dashed var(--c-b);border-radius:12px;font-size:14px}',
     '.cb-feedback{border-top:1px solid var(--c-b);margin-top:6px;padding-top:10px;font-size:14px}',
     '.cb-feedback[hidden]{display:none}.cb-feedback-title{font-weight:700;color:var(--c-p);margin-bottom:6px}',
-    '.cb-feedback-text{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff9df;border-left:3px solid var(--c-y);border-radius:8px;padding:10px;line-height:1.45}',
+    '.cb-feedback-box[hidden]{display:none}.cb-feedback-ed{min-height:85px;font-size:inherit}',
+    '.cb-feedback-text p,.cb-feedback-text div{margin:0}.cb-feedback-text ul,.cb-feedback-text ol{margin:4px 0;padding-left:26px}.cb-feedback-text blockquote{margin:0 0 0 40px;border:0;padding:0}',
+    '.cb-feedback-text{white-space:normal;overflow-wrap:anywhere;background:#fff9df;border-left:3px solid var(--c-y);border-radius:8px;padding:10px;line-height:1.45}',
     '.cb-feedback-editor{font:inherit;font-size:16px;width:100%;min-height:85px;resize:vertical;border:1px solid var(--c-b);border-radius:10px;padding:8px;line-height:1.45}',
     '.cb-feedback-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cb-feedback-actions[hidden]{display:none}.cb-feedback-status{font-size:12px;margin-top:6px}',
     '.cb-tb{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--c-b);border-bottom:0;border-radius:10px 10px 0 0;background:#f6f3fb}',
@@ -523,17 +526,30 @@
       if (isTeacher) {
         var f = c.feedback;
         var edit = mkBtn('Добавить комментарий', '', function () {
-          f.editing = true;f.editor.value = feedbackValue(c).text || '';updateFeedback(c);f.editor.focus();
+          var fv = feedbackValue(c);
+          f.editing = true;f.editor.innerHTML = fv.text ? displayHtml(fv) : '';updateFeedback(c);f.editor.focus();
         });
-        var editor = el('textarea', 'cb-feedback-editor');editor.maxLength = MAX_TEXT;
-        editor.placeholder = 'Ваши замечания к ответу ученика…';editor.setAttribute('aria-label', 'Комментарий к ответу ' + c.who.textContent);
+        /* v6 (09.12.2026): комментарий учителя — с той же панелью форматирования, что у учеников */
+        var editor = el('div', 'cb-ed cb-feedback-ed');editor.contentEditable = 'true';
+        editor.setAttribute('role', 'textbox');editor.setAttribute('aria-multiline', 'true');
+        editor.setAttribute('data-placeholder', 'Ваши замечания к ответу ученика…');editor.setAttribute('aria-label', 'Комментарий к ответу ' + c.who.textContent);
+        editor.addEventListener('paste', function (e) {
+          var cd = e.clipboardData || window.clipboardData;
+          if (!cd) return;
+          e.preventDefault();
+          document.execCommand('insertText', false, cd.getData('text/plain') || '');
+        });
+        editor.addEventListener('drop', function (e) { e.preventDefault(); });
+        var editorBox = el('div', 'cb-feedback-box');
+        editorBox.appendChild(makeToolbar(editor));editorBox.appendChild(editor);
         var actions = el('div', 'cb-feedback-actions');
         var result = el('div', 'cb-feedback-status');result.setAttribute('role', 'status');
         var save = mkBtn('Сохранить комментарий', 'main', function () {
-          var value = editor.value.trim().slice(0, MAX_TEXT);
+          var html = sanitize(editor.innerHTML), value = plainOf(html).trim();
           if (!value) { result.textContent = 'Напишите комментарий или нажмите «Удалить».';return; }
+          if (value.length > MAX_TEXT || html.length > MAX_HTML) { result.textContent = 'Комментарий слишком длинный — сократите его.';return; }
           save.disabled = true;result.textContent = 'Сохранение…';
-          var saved = { text: value, updatedAt: Date.now() };
+          var saved = { text: value, html: html, updatedAt: Date.now() };
           adapter.set(f.path, saved).then(function () {
             rememberFeedback(c, saved);
             f.editing = false;save.disabled = false;updateFeedback(c);result.textContent = 'Сохранено — ученик видит комментарий.';
@@ -549,18 +565,20 @@
         var removeDirect = mkBtn('Удалить комментарий', '', function () { remove.click(); });
         var viewActions = el('div', 'cb-feedback-actions');viewActions.appendChild(edit);viewActions.appendChild(removeDirect);
         actions.appendChild(save);actions.appendChild(cancel);actions.appendChild(remove);
-        section.appendChild(viewActions);section.appendChild(editor);section.appendChild(actions);section.appendChild(result);
-        f.edit = edit;f.editor = editor;f.actions = actions;f.remove = remove;f.removeDirect = removeDirect;f.viewActions = viewActions;
+        section.appendChild(viewActions);section.appendChild(editorBox);section.appendChild(actions);section.appendChild(result);
+        f.edit = edit;f.editor = editor;f.editorBox = editorBox;f.actions = actions;f.remove = remove;f.removeDirect = removeDirect;f.viewActions = viewActions;
       }
       c.wrap.appendChild(section);
     }
     function updateFeedback(c) {
-      var f = c.feedback, value = feedbackValue(c).text || '';
+      var f = c.feedback, fv = feedbackValue(c), value = fv.text || '';
       f.section.hidden = !isTeacher && !value;
-      f.text.textContent = value;f.text.hidden = !value || f.editing;
+      var shown = value ? displayHtml(fv) : '';
+      if (f.text.__html !== shown) { f.text.innerHTML = shown; f.text.__html = shown; }
+      f.text.hidden = !value || f.editing;
       if (isTeacher) {
         f.edit.textContent = value ? 'Изменить комментарий' : 'Добавить комментарий';
-        f.edit.hidden = f.editing;f.editor.hidden = !f.editing;f.actions.hidden = !f.editing;
+        f.edit.hidden = f.editing;f.editorBox.hidden = !f.editing;f.actions.hidden = !f.editing;
         f.remove.hidden = !value;
         f.removeDirect.hidden = !value || f.editing;f.viewActions.hidden = f.editing;
       }
