@@ -10,6 +10,11 @@
    Режимы (учитель переключает на странице, выбор хранится в комнате):
      blocks — у каждого свой блок, остальные видят его вживую, но не правят;
      shared — общий текст из абзацев: каждый правит только свои, новые добавляются кнопкой.
+   Форматирование (v4, 09.12.2026): у каждого поля панель — жирный, курсив, подчёркивание,
+   выравнивание, отступы, маркированный и нумерованный список, очистка. В базе рядом с text
+   (простой текст, для правил, подсчёта слов, письма и копирования) хранится html — только
+   разрешённые теги, чистится и при записи, и при показе. Если старая вкладка изменила text,
+   а html остался прежним, показывается text.
    Учитель: ссылка с ?teacher=<teacherKey из collab-config.js>. Это удобство, а не защита. */
 (function () {
   'use strict';
@@ -17,6 +22,7 @@
   var CDN = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var SEND_DELAY = 300;
   var MAX_TEXT = 5000;
+  var MAX_HTML = 20000;
 
   /* ---------- стили ---------- */
   var css = [
@@ -51,7 +57,21 @@
     '.cb-feedback-text{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff9df;border-left:3px solid var(--c-y);border-radius:8px;padding:10px;line-height:1.45}',
     '.cb-feedback-editor{font:inherit;font-size:16px;width:100%;min-height:85px;resize:vertical;border:1px solid var(--c-b);border-radius:10px;padding:8px;line-height:1.45}',
     '.cb-feedback-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cb-feedback-actions[hidden]{display:none}.cb-feedback-status{font-size:12px;margin-top:6px}',
-    '@media (hover:none) and (pointer:coarse){.cb-ta,.cb-join input{font-size:16px}}'
+    '.cb-tb{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--c-b);border-bottom:0;border-radius:10px 10px 0 0;background:#f6f3fb}',
+    '.cb-tb button{font:inherit;font-size:14px;line-height:1;min-width:32px;height:30px;padding:0 7px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--c-p);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}',
+    '.cb-tb button:hover{background:#fff;border-color:var(--c-b)}',
+    '.cb-tb button.on{background:var(--c-p);color:#fff}',
+    '.cb-tb .cb-sep{width:1px;align-self:stretch;margin:3px 2px;background:var(--c-b)}',
+    '.cb-tb svg{width:16px;height:16px;display:block}',
+    '.cb-ed{font:inherit;width:100%;min-height:150px;border:1px solid var(--c-b);border-radius:0 0 10px 10px;padding:8px 10px;line-height:1.45;background:#fff;overflow-wrap:anywhere;outline:none;resize:vertical;overflow:auto}',
+    '.cb-ed:focus{border-color:var(--c-p);box-shadow:0 0 0 2px rgba(94,72,119,.15)}',
+    '.cb-ed:empty::before{content:attr(data-placeholder);opacity:.45;pointer-events:none}',
+    '.cb-list .cb-ed{min-height:70px}',
+    '.cb-ro.cb-rich{white-space:normal}',
+    '.cb-ed p,.cb-ed div,.cb-rich p,.cb-rich div{margin:0}',
+    '.cb-ed ul,.cb-ed ol,.cb-rich ul,.cb-rich ol{margin:4px 0;padding-left:26px}',
+    '.cb-ed blockquote,.cb-rich blockquote{margin:0 0 0 40px;border:0;padding:0}',
+    '@media (hover:none) and (pointer:coarse){.cb-ta,.cb-ed,.cb-join input{font-size:16px}.cb-tb button{min-width:36px;height:34px}}'
   ].join('\n');
   var st = document.createElement('style');
   st.textContent = css;
@@ -98,9 +118,114 @@
     return e;
   }
   function wc(n) { return n + (n === 1 ? ' word' : ' words'); }
-  function words(t) { t = (t || '').trim(); return t ? t.split(/\s+/).length : 0; }
+  function words(t) { t = (t || '').trim(); return t ? t.split(/\s+/).filter(function (w) { return !/^(•|\d+\.)$/.test(w); }).length : 0; }
   function rid() { return Math.random().toString(36).slice(2, 10); }
   function safeKey(s) { return String(s).replace(/[.#$\[\]\/]/g, '_'); }
+
+  /* ---------- форматирование: очистка HTML ---------- */
+  var ALLOWED = { B: 'b', STRONG: 'b', I: 'i', EM: 'i', U: 'u', S: 's', STRIKE: 's', BR: 'br', DIV: 'div', P: 'div',
+    UL: 'ul', OL: 'ol', LI: 'li', BLOCKQUOTE: 'blockquote' };
+  var DROP = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, TEMPLATE: 1, SVG: 1, MATH: 1, NOSCRIPT: 1, HEAD: 1, TITLE: 1, META: 1, LINK: 1, INPUT: 1, TEXTAREA: 1, SELECT: 1, BUTTON: 1, IMG: 1, VIDEO: 1, AUDIO: 1 };
+  var BLOCKY = { div: 1, li: 1, blockquote: 1, ul: 1, ol: 1 };
+  function cleanStyle(src, tag) {
+    if (!src || !BLOCKY[tag]) return '';
+    var out = [], m;
+    m = /text-align\s*:\s*(left|center|right|justify)/i.exec(src.getAttribute('style') || '') || (src.getAttribute('align') ? [0, src.getAttribute('align')] : null);
+    if (m && /^(left|center|right|justify)$/i.test(m[1])) out.push('text-align:' + m[1].toLowerCase());
+    if (tag !== 'ul' && tag !== 'ol' && tag !== 'li') {
+      m = /margin-left\s*:\s*(\d{1,3})px/i.exec(src.getAttribute('style') || '');
+      if (m && +m[1] > 0) out.push('margin-left:' + Math.min(+m[1], 240) + 'px');
+    }
+    return out.join(';');
+  }
+  function cleanInto(src, dst, doc) {
+    for (var n = src.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3) { dst.appendChild(doc.createTextNode(n.nodeValue)); continue; }
+      if (n.nodeType !== 1) continue;
+      var T = n.tagName.toUpperCase();
+      if (DROP[T]) continue;
+      var tag = ALLOWED[T];
+      if (!tag) { cleanInto(n, dst, doc); continue; }   /* span, font, a … — оставить только текст */
+      var e = doc.createElement(tag);
+      var stl = cleanStyle(n, tag);
+      if (stl) e.setAttribute('style', stl);
+      if (tag !== 'br') cleanInto(n, e, doc);
+      dst.appendChild(e);
+    }
+  }
+  function sanitize(html) {
+    if (!html) return '';
+    var parsed = new DOMParser().parseFromString('<body>' + String(html) + '</body>', 'text/html');
+    var box = document.createElement('div');
+    cleanInto(parsed.body, box, document);
+    return box.innerHTML;
+  }
+  function textToHtml(t) {
+    var d = document.createElement('div'); d.textContent = t || '';
+    return d.innerHTML.replace(/\n/g, '<br>');
+  }
+  /* простой текст из разметки: абзацы и пункты списков — с новой строки */
+  function plainOf(html) {
+    var d = document.createElement('div'); d.innerHTML = html || '';
+    var out = '';
+    (function walk(node, listInfo) {
+      for (var n = node.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3) { out += n.nodeValue; continue; }
+        if (n.nodeType !== 1) continue;
+        var t = n.tagName;
+        if (t === 'BR') { out += '\n'; continue; }
+        if (t === 'UL' || t === 'OL') { if (out && !/\n$/.test(out)) out += '\n'; walk(n, { ol: t === 'OL', i: 0 }); continue; }
+        if (t === 'LI') {
+          if (out && !/\n$/.test(out)) out += '\n';
+          out += listInfo && listInfo.ol ? (++listInfo.i) + '. ' : '• ';
+          walk(n, null); out += '\n'; continue;
+        }
+        if (t === 'DIV' || t === 'BLOCKQUOTE' || t === 'P') {
+          if (out && !/\n$/.test(out)) out += '\n';
+          walk(n, null); if (!/\n$/.test(out)) out += '\n'; continue;
+        }
+        walk(n, listInfo);
+      }
+    })(d, null);
+    return out.replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/\s+$/, '');
+  }
+  function norm(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
+  /* что показывать: html, если он соответствует тексту (старые вкладки пишут только text) */
+  function displayHtml(item) {
+    var h = item && item.html ? sanitize(item.html) : '';
+    if (h && norm(plainOf(h)) === norm(item.text)) return h;
+    return textToHtml(item && item.text);
+  }
+
+  var ICON = {
+    left: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="14" height="2" rx="1"/><rect x="1" y="7" width="9" height="2" rx="1"/><rect x="1" y="12" width="12" height="2" rx="1"/></svg>',
+    center: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="14" height="2" rx="1"/><rect x="3.5" y="7" width="9" height="2" rx="1"/><rect x="2" y="12" width="12" height="2" rx="1"/></svg>',
+    right: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="14" height="2" rx="1"/><rect x="6" y="7" width="9" height="2" rx="1"/><rect x="3" y="12" width="12" height="2" rx="1"/></svg>',
+    justify: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="14" height="2" rx="1"/><rect x="1" y="7" width="14" height="2" rx="1"/><rect x="1" y="12" width="14" height="2" rx="1"/></svg>',
+    ul: '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="2.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><rect x="6" y="2" width="9" height="2" rx="1"/><rect x="6" y="7" width="9" height="2" rx="1"/><rect x="6" y="12" width="9" height="2" rx="1"/></svg>',
+    ol: '<svg viewBox="0 0 16 16" fill="currentColor"><text x="0" y="5" font-size="5" font-family="Arial" font-weight="700">1</text><text x="0" y="10" font-size="5" font-family="Arial" font-weight="700">2</text><text x="0" y="15" font-size="5" font-family="Arial" font-weight="700">3</text><rect x="6" y="2" width="9" height="2" rx="1"/><rect x="6" y="7" width="9" height="2" rx="1"/><rect x="6" y="12" width="9" height="2" rx="1"/></svg>',
+    indent: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="14" height="2" rx="1"/><rect x="7" y="7" width="8" height="2" rx="1"/><rect x="1" y="12" width="14" height="2" rx="1"/><path d="M1 5.5l3.5 2.5L1 10.5z"/></svg>',
+    outdent: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="14" height="2" rx="1"/><rect x="7" y="7" width="8" height="2" rx="1"/><rect x="1" y="12" width="14" height="2" rx="1"/><path d="M4.5 5.5L1 8l3.5 2.5z"/></svg>',
+    clear: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3h9M7.5 3L5 13"/><path d="M10 9l4 4M14 9l-4 4"/></svg>'
+  };
+  var TOOLS = [
+    { cmd: 'bold', html: '<b>B</b>', title: 'Bold (Ctrl+B)', state: 1 },
+    { cmd: 'italic', html: '<i style="font-family:Georgia,serif">I</i>', title: 'Italic (Ctrl+I)', state: 1 },
+    { cmd: 'underline', html: '<u>U</u>', title: 'Underline (Ctrl+U)', state: 1 },
+    { cmd: 'strikeThrough', html: '<s>S</s>', title: 'Strikethrough', state: 1 },
+    { sep: 1 },
+    { cmd: 'justifyLeft', html: ICON.left, title: 'Align left', state: 1 },
+    { cmd: 'justifyCenter', html: ICON.center, title: 'Center', state: 1 },
+    { cmd: 'justifyRight', html: ICON.right, title: 'Align right', state: 1 },
+    { cmd: 'justifyFull', html: ICON.justify, title: 'Justify', state: 1 },
+    { sep: 1 },
+    { cmd: 'insertUnorderedList', html: ICON.ul, title: 'Bulleted list', state: 1 },
+    { cmd: 'insertOrderedList', html: ICON.ol, title: 'Numbered list', state: 1 },
+    { cmd: 'outdent', html: ICON.outdent, title: 'Decrease indent' },
+    { cmd: 'indent', html: ICON.indent, title: 'Increase indent' },
+    { sep: 1 },
+    { cmd: 'removeFormat', html: ICON.clear, title: 'Clear formatting' }
+  ];
 
   /* ---------- компонент ---------- */
   function init(root) {
@@ -202,15 +327,102 @@
         }
       }, SEND_DELAY);
     }
-    function own(path, textarea, extra, metaEl) {
-      textarea.addEventListener('input', function () {
-        var t = textarea.value.slice(0, MAX_TEXT);
+    function own(path, editor, extra, metaEl) {
+      function push() {
+        var h = sanitize(editor.innerHTML);
+        var t = plainOf(h);
+        if (!t.trim()) { h = ''; t = ''; }
         metaEl.textContent = wc(words(t));
-        var obj = { uid: uid, name: name, text: t, ts: Date.now() };
+        if (t.length > MAX_TEXT || h.length > MAX_HTML) {
+          status.textContent = 'This part is too long — it is not saved. Shorten it a little.';
+          clearTimeout(timers[path]); delete timers[path];
+          return;
+        }
+        var obj = { uid: uid, name: name, text: t, html: h, ts: Date.now() };
         for (var k in extra) obj[k] = extra[k];
         queueSend(path, obj);
+      }
+      editor.addEventListener('input', push);
+      editor.addEventListener('angle-format', push);
+      /* вставка — только простой текст, без чужих стилей */
+      editor.addEventListener('paste', function (e) {
+        var cd = e.clipboardData || window.clipboardData;
+        if (!cd) return;
+        e.preventDefault();
+        var txt = cd.getData('text/plain') || '';
+        if (!document.execCommand('insertText', false, txt)) {
+          var sel = window.getSelection();
+          if (sel.rangeCount) { var r = sel.getRangeAt(0); r.deleteContents(); r.insertNode(document.createTextNode(txt)); r.collapse(false); }
+          push();
+        }
       });
+      editor.addEventListener('drop', function (e) { e.preventDefault(); });
     }
+
+    /* позиция курсора как число символов от начала поля (только для свёрнутого выделения) */
+    function caretOffset(root) {
+      var sel = window.getSelection();
+      if (!sel.rangeCount || !sel.isCollapsed || !root.contains(sel.anchorNode)) return null;
+      var r = document.createRange(); r.selectNodeContents(root);
+      r.setEnd(sel.anchorNode, sel.anchorOffset);
+      return r.toString().length;
+    }
+    function setCaret(root, n) {
+      var sel = window.getSelection();
+      if (!sel.rangeCount || !sel.isCollapsed) return;
+      if (caretOffset(root) === n) return;
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), node, left = n, last = null;
+      while ((node = w.nextNode())) {
+        last = node;
+        if (left <= node.nodeValue.length) { var r = document.createRange(); r.setStart(node, left); r.collapse(true); sel.removeAllRanges(); sel.addRange(r); return; }
+        left -= node.nodeValue.length;
+      }
+      if (last) { var r2 = document.createRange(); r2.setStart(last, last.nodeValue.length); r2.collapse(true); sel.removeAllRanges(); sel.addRange(r2); }
+    }
+
+    var activeEditor = null;
+    function makeToolbar(editor) {
+      var tb = el('div', 'cb-tb');
+      tb.setAttribute('role', 'toolbar'); tb.setAttribute('aria-label', 'Text formatting');
+      var btns = [];
+      TOOLS.forEach(function (t) {
+        if (t.sep) { tb.appendChild(el('span', 'cb-sep')); return; }
+        var b = el('button'); b.type = 'button'; b.innerHTML = t.html; b.title = t.title; b.setAttribute('aria-label', t.title);
+        b.tabIndex = -1;
+        /* mousedown не забирает выделение из поля */
+        b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        b.addEventListener('click', function () {
+          if (document.activeElement !== editor) editor.focus();
+          try { document.execCommand('styleWithCSS', false, false); } catch (e) {}
+          /* Chrome после списка/выравнивания иногда ставит курсор в начало строки: вернуть на место */
+          var at = caretOffset(editor);
+          document.execCommand(t.cmd, false, null);
+          if (at != null) setCaret(editor, at);
+          editor.dispatchEvent(new Event('angle-format'));
+          refreshTools();
+        });
+        if (t.state) btns.push({ b: b, cmd: t.cmd });
+        tb.appendChild(b);
+      });
+      function refreshTools() {
+        var on = document.activeElement === editor;
+        btns.forEach(function (x) {
+          var s = false;
+          if (on) { try { s = document.queryCommandState(x.cmd); } catch (e) {} }
+          x.b.classList.toggle('on', !!s);
+          x.b.setAttribute('aria-pressed', s ? 'true' : 'false');
+        });
+      }
+      editor.__refreshTools = refreshTools;
+      editor.addEventListener('focus', function () { activeEditor = editor; refreshTools(); });
+      editor.addEventListener('blur', function () { setTimeout(refreshTools, 0); });
+      editor.addEventListener('keyup', refreshTools);
+      editor.addEventListener('mouseup', refreshTools);
+      return tb;
+    }
+    document.addEventListener('selectionchange', function () {
+      if (activeEditor && document.activeElement === activeEditor && activeEditor.__refreshTools) activeEditor.__refreshTools();
+    });
 
     /* keyed-DOM: чужие блоки обновляем на месте, свои textarea не трогаем во время набора */
     var cards = {};
@@ -255,12 +467,16 @@
         wrap.appendChild(head);
         var field;
         if (canEdit) {
-          field = el('textarea', 'cb-ta'); field.maxLength = MAX_TEXT;
-          field.placeholder = 'Write here…';
+          field = el('div', 'cb-ed');
+          field.contentEditable = 'true';
+          field.setAttribute('role', 'textbox'); field.setAttribute('aria-multiline', 'true');
+          field.setAttribute('aria-label', 'Your text'); field.setAttribute('data-placeholder', 'Write here…');
+          field.spellcheck = true;
           own(path, field, extra || {}, meta);
-          field.value = item.text || '';
+          field.innerHTML = item.text || item.html ? displayHtml(item) : '';
+          wrap.appendChild(makeToolbar(field));
         } else {
-          field = el('div', 'cb-ro');
+          field = el('div', 'cb-ro cb-rich');
         }
         wrap.appendChild(field);
         c = cards[key] = { wrap: wrap, who: who, meta: meta, field: field, canEdit: canEdit, path: path };
@@ -269,13 +485,17 @@
       }
       c.who.textContent = item.name || '—';
       if (c.canEdit) {
-        if (document.activeElement !== c.field && !timers[path] && c.field.value !== (item.text || '')) c.field.value = item.text || '';
+        var want = item.text ? displayHtml(item) : '';
+        if (document.activeElement !== c.field && !timers[path] && sanitize(c.field.innerHTML) !== want) c.field.innerHTML = want;
       } else {
         var t = item.text || '';
-        if (t) { c.field.classList.remove('cb-empty'); c.field.textContent = t; }
-        else { c.field.classList.add('cb-empty'); c.field.textContent = '…'; }
+        if (t) {
+          c.field.classList.remove('cb-empty');
+          var h = displayHtml(item);
+          if (c.field.__html !== h) { c.field.innerHTML = h; c.field.__html = h; }
+        } else { c.field.classList.add('cb-empty'); c.field.textContent = '…'; c.field.__html = null; }
       }
-      c.meta.textContent = wc(words(c.canEdit ? c.field.value : item.text));
+      c.meta.textContent = wc(words(c.canEdit ? plainOf(sanitize(c.field.innerHTML)) : item.text));
       updateFeedback(c);
       return c;
     }

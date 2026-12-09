@@ -24,7 +24,7 @@ const {chromium}=require('playwright');
   assert.equal(metrics.cards,9);assert(metrics.height>10000,'exercise includes long collaborative answers');
   for(const c of metrics.canvases){assert(c.width*c.height<=4000000,'backing buffer bounded');assert(c.width<=8192&&c.height<=8192)}
   if(teacher){await p.getByRole('button',{name:'Изменить комментарий'}).first().click();await p.locator('.cb-feedback-editor:visible').fill('Updated comment');await p.getByRole('button',{name:'Сохранить комментарий'}).click();}
-  else{await p.locator('.cb-ta').fill('My new answer');await p.waitForTimeout(450);assert.equal(await p.locator('.cb-feedback-text').first().innerText(),'Teacher feedback');}
+  else{await p.locator('.cb-ed').fill('My new answer');await p.waitForTimeout(450);assert.equal(await p.locator('.cb-feedback-text').first().innerText(),'Teacher feedback');}
   await p.locator('.page-dot').nth(0).click();assert(await p.locator('[data-page="0"] .card').first().isVisible());
   await p.locator('.page-dot').nth(5).click();assert(await p.locator('.collab').isVisible());
   assert(!crashed);assert.deepEqual(errors,[]);await ctx.close();
