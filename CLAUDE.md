@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+ЕГЭ 10.12: [essay-38 («Путешествие», задание 38, classwork) приведён к формату прототипа — Apercu, карточки с тенью, eyebrow и h2 вместо плашек и h1, колонка 980; задания и сохранение не менялись; локальная копия обновлена](handoffs/2026-12-10-ege-essay38-prototype-format.md).
+
 Starters 10.12: [ДЗ 3.12 не отправлялось — в назначении хранился старый объект карточки («Unknown homework task»); переназначено с живой карточкой, #test для Маши и Лёвы проходит, остальные активные карточки YLE проверены dryRun](handoffs/2026-12-10-starters-0312-submit-fix.md).
 
 YLE 10.12: [тесты по юнитам — Starters AS2 Unit 3 (27 + Speaking), Movers AS3 Unit 9 (68), Flyers AS5 Unit 2 (65); Speaking отдельной страницей, отступления от бумажных баллов описаны; назначены: Starters 24.12, Movers и Flyers 15.12](handoffs/2026-12-10-yle-unit-tests.md).

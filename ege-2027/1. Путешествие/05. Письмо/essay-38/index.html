@@ -171,6 +171,17 @@ body{overflow-wrap:break-word;}
   .send-box{ margin-top:14px; padding:12px 14px; border:1.5px dashed var(--purple); border-radius:12px; background:#fff; }
   .send-box .st{ font-size:13.5px; margin-left:8px; color:var(--purple-dark); }
 
+/* PROTOTYPE-FORMAT e38 v1 */
+body{font-family:'Apercu Pro','Helvetica Neue',Arial,sans-serif;}
+.topbar-inner,.page-wrap{max-width:980px;}
+.page-wrap{padding:24px 20px 100px;width:auto;}
+.card{border:none;border-radius:16px;padding:24px 26px;margin-bottom:18px;box-shadow:0 10px 30px rgba(20,10,30,.18);}
+.card h2{color:var(--purple);margin:0 0 6px;font-size:1.25rem;border-left:none;padding-left:0;line-height:1.3;}
+.card h3{color:var(--purple-dark);font-size:1.02rem;margin:18px 0 8px;}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;font-weight:800;color:var(--purple);margin-bottom:4px;}
+.btn{border-radius:999px;padding:11px 22px;font-size:.9rem;}
+.btn.secondary{background:#fff;color:var(--purple);border:1.5px solid var(--purple);}
+@media (max-width:600px){.card{padding:18px 16px;}.card h2{font-size:1.1rem;}.page-wrap{padding:16px 12px 100px;}}
 /* ANGLE-UNIFIED-HEADER v4 - compact header (max 150px phone / 110px desktop), one fixed background, clean page dots. Same block in every worksheet. */
 html,body{background-color:#42304f;}
 .app-shell{background:#fff;}
@@ -246,8 +257,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
     <button onclick="clearProgress()">Начать заново (стереть сохранённые ответы)</button>
   </div>
   <div class="card">
-    <span class="tag">Как пользоваться тренажёром</span>
-    <h1>Задание 38: комментарий к данным + своё мнение</h1><a class="dl-btn" data-ege-dl="38" href="/assets/ege/task38-templates.pdf" download="Задание 38 — шаблоны эссе (памятка) ANGLE.pdf"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span><span><span class="k">PDF · 3 стр.</span><span class="t">Скачать шаблоны эссе</span></span><span class="stk"></span></a><div class="fipi26-box" style="background:#fffbe6;border:1px solid #f0dd8a;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem;line-height:1.5"><b>ФИПИ, ЕГЭ 2026: две ошибки, на которые указали эксперты</b><ol style="margin:6px 0 0 18px;padding:0"><li>В опросе каждый участник выбирал <b>один</b> вариант (<i>Choose one option</i>). Поэтому не <s>mention</s>: пишите <i>40% of the respondents <b>chose</b> / <b>opted for</b> / <b>selected</b> …</i>, <i>… was <b>chosen</b> by only 9%</i>.</li><li>Аудитория опроса одна на весь текст. Если в задании <i>a survey conducted among <b>teenagers</b></i>, то и в пунктах 2–4 пишите <i>teenagers / the young people surveyed</i>, а не <i>Zetlanders</i> вообще.</li></ol></div>
+    <div class="eyebrow">ANGLE · ЕГЭ-2027 · Письмо · Classwork</div>
+    <h2>Задание 38: комментарий к данным + своё мнение</h2><a class="dl-btn" data-ege-dl="38" href="/assets/ege/task38-templates.pdf" download="Задание 38 — шаблоны эссе (памятка) ANGLE.pdf"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span><span><span class="k">PDF · 3 стр.</span><span class="t">Скачать шаблоны эссе</span></span><span class="stk"></span></a><div class="fipi26-box" style="background:#fffbe6;border:1px solid #f0dd8a;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem;line-height:1.5"><b>ФИПИ, ЕГЭ 2026: две ошибки, на которые указали эксперты</b><ol style="margin:6px 0 0 18px;padding:0"><li>В опросе каждый участник выбирал <b>один</b> вариант (<i>Choose one option</i>). Поэтому не <s>mention</s>: пишите <i>40% of the respondents <b>chose</b> / <b>opted for</b> / <b>selected</b> …</i>, <i>… was <b>chosen</b> by only 9%</i>.</li><li>Аудитория опроса одна на весь текст. Если в задании <i>a survey conducted among <b>teenagers</b></i>, то и в пунктах 2–4 пишите <i>teenagers / the young people surveyed</i>, а не <i>Zetlanders</i> вообще.</li></ol></div>
     <p class="lead">Тренажёр подходит и для урока, и для самостоятельной подготовки дома. Он построен на двух реальных
     кейсах ЕГЭ («Путешествия за рубеж» и «Путешествия по России»). Формулировки заданий, тексты и данные — дословно
     из экзаменационных материалов.</p>
@@ -264,8 +275,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 1 — CHECKLIST -->
 <section class="page" data-page="1">
   <div class="card">
-    <span class="tag alt">Опора 1</span>
-    <h1>Чек-лист для ученика</h1>
+    <div class="eyebrow">Опора 1</div>
+    <h2>Чек-лист для ученика</h2>
     <p class="lead">Проверяй по этому списку каждое своё письменное высказывание — на уроке и дома.</p>
     <div id="checklistMain"></div>
   </div>
@@ -275,8 +286,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 2 — PLAN SCHEME -->
 <section class="page" data-page="2">
   <div class="card">
-    <span class="tag alt">Опора 2</span>
-    <h1>План-схема для Задания 38</h1>
+    <div class="eyebrow">Опора 2</div>
+    <h2>План-схема для Задания 38</h2>
     <p class="lead">Пять блоков высказывания — инструкция и элементы содержания для каждого, как в исходной план-схеме.</p>
     <div id="planScheme"></div>
   </div>
@@ -286,8 +297,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 3 — CASE A INTRO -->
 <section class="page" data-page="3">
   <div class="card">
-    <span class="tag">Кейс 1</span>
-    <h1>Imagine that you are doing a project on why people in Zetland travel abroad.</h1>
+    <div class="eyebrow">Кейс 1</div>
+    <h2>Imagine that you are doing a project on why people in Zetland travel abroad.</h2>
     <p class="survey-q">The survey question: Why do you travel abroad?</p><p class="muted-note">Choose one option.</p>
     <table><tr><th>Reason</th><th>Number of respondents (%)</th></tr>
       <tr><td>to see famous sights</td><td>40</td></tr>
@@ -303,8 +314,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 4 — CASE A TASK 1 (paraphrase) -->
 <section class="page" data-page="4">
   <div class="card">
-    <span class="tag">Кейс 1 · Task 1</span>
-    <h1>Paraphrase the sentences using the given constructions. Mind that you should not change the meaning of the initial sentence.</h1>
+    <div class="eyebrow">Кейс 1 · Task 1</div>
+    <h2>Paraphrase the sentences using the given constructions. Mind that you should not change the meaning of the initial sentence.</h2>
     <div id="a-task1"></div>
   </div>
   <div class="nav-btns"><button class="btn secondary" onclick="prevPage()">← Назад</button><button class="btn" onclick="nextPage()">Дальше →</button></div>
@@ -313,8 +324,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 5 — CASE A TASK 2 (gap fill) -->
 <section class="page" data-page="5">
   <div class="card">
-    <span class="tag">Кейс 1 · Task 2</span>
-    <h1>Fill in the gaps with suitable words and phrases from the box below.</h1>
+    <div class="eyebrow">Кейс 1 · Task 2</div>
+    <h2>Fill in the gaps with suitable words and phrases from the box below.</h2>
     <div class="wordbank">
       <span>significantly larger</span><span>it can be seen</span><span>provide information</span>
       <span>compared to</span><span>more interested</span><span>stands out</span>
@@ -328,8 +339,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 6 — CASE A TASK 3 (matching) -->
 <section class="page" data-page="6">
   <div class="card">
-    <span class="tag">Кейс 1 · Task 3</span>
-    <h1>Match the headings 1–7 with the Texts A–F. Mind that there is ONE heading that you do not need to use.</h1>
+    <div class="eyebrow">Кейс 1 · Task 3</div>
+    <h2>Match the headings 1–7 with the Texts A–F. Mind that there is ONE heading that you do not need to use.</h2>
     <div id="a-task3"></div>
     <button class="btn" onclick="checkBlock('a-task3')">Проверить</button>
   </div>
@@ -339,8 +350,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 7 — CASE A EXAM ESSAY -->
 <section class="page" data-page="7">
   <div class="card">
-    <span class="tag alt">Кейс 1 · Exam Task</span>
-    <h1>Exam Task</h1><a class="dl-btn" data-ege-dl="38" href="/assets/ege/task38-templates.pdf" download="Задание 38 — шаблоны эссе (памятка) ANGLE.pdf"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span><span><span class="k">PDF · 3 стр.</span><span class="t">Скачать шаблоны эссе</span></span><span class="stk"></span></a>
+    <div class="eyebrow">Кейс 1 · Exam Task</div>
+    <h2>Exam Task</h2><a class="dl-btn" data-ege-dl="38" href="/assets/ege/task38-templates.pdf" download="Задание 38 — шаблоны эссе (памятка) ANGLE.pdf"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span><span><span class="k">PDF · 3 стр.</span><span class="t">Скачать шаблоны эссе</span></span><span class="stk"></span></a>
     <div class="exam-block">
       <p>Imagine that you are doing a project on <b>why people in Zetland travel abroad</b>. You have found some data
       on the subject – the results of a survey conducted among people in Zetland (see the table below). <b>Comment on the survey data
@@ -410,8 +421,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 8 — CASE B INTRO -->
 <section class="page" data-page="8">
   <div class="card">
-    <span class="tag">Кейс 2</span>
-    <h1>Imagine that you are doing a project on why people from Zetland come to visit Russia.</h1>
+    <div class="eyebrow">Кейс 2</div>
+    <h2>Imagine that you are doing a project on why people from Zetland come to visit Russia.</h2>
     <p class="survey-q">The survey question: Why do you come to visit Russia?</p><p class="muted-note">Choose one option.</p>
     <div id="barchart-intro" class="pie-wrap"></div>
   </div>
@@ -421,8 +432,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 9 — CASE B TASK 1 -->
 <section class="page" data-page="9">
   <div class="card">
-    <span class="tag">Кейс 2 · Task 1</span>
-    <h1>Paraphrase the sentences using the given constructions. Mind that you should not change the meaning of the initial sentence.</h1>
+    <div class="eyebrow">Кейс 2 · Task 1</div>
+    <h2>Paraphrase the sentences using the given constructions. Mind that you should not change the meaning of the initial sentence.</h2>
     <div id="b-task1"></div>
   </div>
   <div class="nav-btns"><button class="btn secondary" onclick="prevPage()">← Назад</button><button class="btn" onclick="nextPage()">Дальше →</button></div>
@@ -431,8 +442,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 10 — CASE B TASK 2 -->
 <section class="page" data-page="10">
   <div class="card">
-    <span class="tag">Кейс 2 · Task 2</span>
-    <h1>Fill in the gaps with suitable words and phrases from the box below.</h1>
+    <div class="eyebrow">Кейс 2 · Task 2</div>
+    <h2>Fill in the gaps with suitable words and phrases from the box below.</h2>
     <div class="wordbank">
       <span>contrary to</span><span>a minority</span><span>similar to</span>
       <span>ranges from</span><span>a very large majority</span><span>less than a fifth of</span>
@@ -446,8 +457,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 11 — CASE B EXAM ESSAY -->
 <section class="page" data-page="11">
   <div class="card">
-    <span class="tag alt">Кейс 2 · Exam Task</span>
-    <h1>Exam Task</h1><a class="dl-btn" data-ege-dl="38" href="/assets/ege/task38-templates.pdf" download="Задание 38 — шаблоны эссе (памятка) ANGLE.pdf"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span><span><span class="k">PDF · 3 стр.</span><span class="t">Скачать шаблоны эссе</span></span><span class="stk"></span></a>
+    <div class="eyebrow">Кейс 2 · Exam Task</div>
+    <h2>Exam Task</h2><a class="dl-btn" data-ege-dl="38" href="/assets/ege/task38-templates.pdf" download="Задание 38 — шаблоны эссе (памятка) ANGLE.pdf"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span><span><span class="k">PDF · 3 стр.</span><span class="t">Скачать шаблоны эссе</span></span><span class="stk"></span></a>
     <div class="exam-block">
       <p>Imagine that you are doing a project on <b>why people from Zetland come to visit Russia</b>. You have found
       some data on the subject – the results of a survey conducted among people in Zetland (see the pie chart below). <b>Comment on
@@ -494,8 +505,8 @@ header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-in
 <!-- PAGE 12 — FINISH -->
 <section class="page" data-page="12">
   <div class="card">
-    <span class="tag alt">Готово</span>
-    <h1>Итог занятия</h1>
+    <div class="eyebrow">Готово</div>
+    <h2>Итог занятия</h2>
     <p>Результат автопроверяемых упражнений (лексика + сопоставление) — вверху страницы. Перефраз и оба эссе
     проверяй по чек-листу и (для Кейса 1) по образцу — это части, где нужен собственный или учительский взгляд.</p>
     <div id="finalScore" class="card" style="background:var(--card-tint); margin-top:10px;"></div>
