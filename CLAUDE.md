@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Starters 10.12: [ДЗ 3.12 не отправлялось — в назначении хранился старый объект карточки («Unknown homework task»); переназначено с живой карточкой, #test для Маши и Лёвы проходит, остальные активные карточки YLE проверены dryRun](handoffs/2026-12-10-starters-0312-submit-fix.md).
+
 YLE 10.12: [тесты по юнитам — Starters AS2 Unit 3 (27 + Speaking), Movers AS3 Unit 9 (68), Flyers AS5 Unit 2 (65); Speaking отдельной страницей, отступления от бумажных баллов описаны; назначены: Starters 24.12, Movers и Flyers 15.12](handoffs/2026-12-10-yle-unit-tests.md).
 
 Gateway B1 10.12: [Unit 2 Test по Progress Test Standard — без Speaking, автопроверка 77 + учитель 13 (ex 14, блог-пост); ex 11 q2 засчитывается C по аудиоскрипту (в ключе B); прямой вызов трекера убран, пишет общий hook; назначен 🐼🐬 на 14.12, срок 21.12](handoffs/2026-12-10-gwb1-unit2-test.md).
