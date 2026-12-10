@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gateway to the World B1 — Unit 2 Test</title>
+<meta name="ws:type"      content="test">
+<meta name="ws:course"    content="Gateway to the World B1">
+<meta name="ws:course-id" content="gateway/gateway-to-the-world-b1">
+<meta name="ws:unit"      content="2">
+<meta name="ws:title"     content="03. Unit 2 — Test">
+<meta name="ws:emoji"     content="📝">
+<meta name="ws:date"      content="2026-12-10">
+<meta name="ws:status"    content="published">
+<meta name="ws:formspree" content="xdvxrcsn">
+<meta name="ws:tags"      content="crime, past simple, past continuous, used to, phrasal verbs, test">
+<meta name="robots"       content="noindex, nofollow">
+<style>
+@font-face{font-family:'Apercu Pro';src:url('/assets/fonts/apercu-pro-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Apercu Pro';src:url('/assets/fonts/apercu-pro-700.woff2') format('woff2');font-weight:700 900;font-style:normal;font-display:swap;}
+</style>
+<style>
+:root{
+  --purple:#5E4877; --purple-dark:#453458; --black:#2D2926; --yellow:#FED500;
+  --card:#ffffff; --card-tint:#f6f2fa; --text:#2D2926; --text-invert:#ffffff;
+  --correct:#3fa66b; --wrong:#d6503f; --border:#e2dbea; --muted:#7a7288;
+}
+*{box-sizing:border-box;}
+body{ margin:0; font-family:'Apercu Pro','Helvetica Neue',Arial,sans-serif; color:var(--text); background:var(--card-tint); position:relative; }
+/* App-shell (Telegram in-app-browser fix, 2026-09-12) */
+html,body{ height:100%; overflow:hidden; background:var(--card); color-scheme:light; }
+.app-shell{ position:fixed; inset:0; display:flex; flex-direction:column; overflow:hidden; }
+.scroll-area{ flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; position:relative; z-index:2; background-color:transparent; }
+.bg-photo{ position:absolute; inset:0; z-index:0; background-image:url('img/bg-photo.jpg'); background-size:cover; background-position:center 40%; opacity:0.5; }
+.bg-wash{ position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(20,14,25,.55), rgba(45,25,60,.9)); }
+
+.topbar{ position:relative; flex:0 0 auto; z-index:60; background:#fff; border-bottom:3px solid var(--purple); }
+.topbar-inner{ max-width:900px; margin:0 auto; padding:10px 20px; }
+.brand-row{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.lesson-title{ font-weight:900; color:var(--purple); font-size:1.05rem; }
+.namebar{ display:flex; align-items:center; gap:8px; font-size:.85rem; }
+.namebar input{ font-family:inherit; border:1.5px solid var(--border); border-radius:8px; padding:6px 10px; font-size:.9rem; min-width:180px; }
+.save-indicator{ font-size:.72rem; color:var(--correct); opacity:0; transition:opacity .3s ease; white-space:nowrap; margin-left:6px; }
+.save-indicator.show{ opacity:1; }
+.progress-row{ display:flex; align-items:center; gap:10px; margin-top:8px; }
+.progress-track{ flex:1; height:8px; border-radius:6px; background:var(--card-tint); overflow:hidden; }
+.progress-fill{ height:100%; background:var(--yellow); width:0%; transition:width .3s ease; }
+.progress-label{ font-size:.78rem; color:var(--muted); white-space:nowrap; }
+.page-dots{ display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+.page-dot{ width:22px; height:22px; border-radius:50%; background:var(--card-tint); border:1.5px solid var(--border); color:var(--muted); font-size:.7rem; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:700; }
+.page-dot.active{ background:var(--purple); border-color:var(--purple); color:#fff; }
+
+.page-wrap{ position:relative; z-index:2; max-width:820px; margin:0 auto; padding:22px 16px 70px; }
+.page{ display:none; }
+.page.active{ display:block; animation:fadein .25s ease; }
+@keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+.card{ background:var(--card); border-radius:16px; padding:22px 22px 26px; box-shadow:0 12px 34px rgba(20,10,30,.28); margin-bottom:18px; }
+.card h1{ color:var(--purple); font-size:1.4rem; margin:0 0 6px; }
+.card h2{ color:var(--purple); font-size:1.1rem; margin:0 0 14px; display:flex; align-items:center; gap:8px; }
+.card h2 .badge-num{ background:var(--purple); color:#fff; width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:.8rem; }
+.card p.instr{ color:var(--muted); font-size:.92rem; margin:0 0 16px; }
+.item{ margin-bottom:14px; }
+.item p.q{ margin:0 0 6px; font-size:1rem; line-height:1.6; }
+.example-line{ color:var(--muted); font-size:.85rem; font-style:italic; margin-bottom:10px; }
+
+input.fib{ font-family:inherit; border:none; border-bottom:2px solid var(--purple); background:transparent; font-size:1rem; padding:3px 4px; width:170px; text-align:center; font-weight:700; color:var(--purple-dark); }
+input.fib.small{ width:130px; }
+input.fib:focus{ outline:none; border-bottom-color:var(--yellow); }
+input.fib.is-correct{ border-bottom-color:var(--correct); color:var(--correct); }
+input.fib.is-wrong{ border-bottom-color:var(--wrong); color:var(--wrong); }
+textarea.prod{ font-family:inherit; width:100%; min-height:44px; border:1.5px solid var(--border); border-radius:8px; padding:8px 10px; font-size:.95rem; resize:vertical; }
+textarea.prod.is-correct{ border-color:var(--correct); background:#f2fbf5; }
+textarea.prod.is-wrong{ border-color:var(--wrong); background:#fdf3f2; }
+
+.btn{ font-family:inherit; cursor:pointer; border-radius:10px; border:1.5px solid var(--purple); background:#fff; color:var(--purple); font-weight:700; padding:9px 16px; font-size:.92rem; }
+.btn:hover{ background:var(--card-tint); }
+.btn-primary{ background:var(--purple); color:#fff; }
+.btn-primary:hover{ background:var(--purple-dark); }
+.btn-yellow{ background:var(--yellow); color:var(--black); border-color:var(--yellow); }
+.nav-btns{ display:flex; justify-content:space-between; margin-top:20px; gap:10px; }
+
+.mcq{ display:inline-flex; gap:8px; flex-wrap:wrap; }
+.mcq .opt{ font-family:inherit; cursor:pointer; border-radius:8px; border:1.5px solid var(--border); background:#fff; padding:6px 12px; font-size:.88rem; font-weight:700; color:var(--text); }
+.mcq .opt:hover{ border-color:var(--purple); }
+.mcq .opt.chosen{ border-color:var(--purple); background:var(--card-tint); }
+.mcq .opt.correct{ border-color:var(--correct); background:#e8f7ee; color:var(--correct); }
+.mcq .opt.wrong{ border-color:var(--wrong); background:#fbeceb; color:var(--wrong); }
+
+.wordbank{ display:flex; gap:8px; flex-wrap:wrap; background:var(--card-tint); border-radius:10px; padding:10px 12px; margin-bottom:16px; font-size:.88rem; }
+.wordbank span{ background:#fff; border:1px solid var(--border); border-radius:6px; padding:4px 10px; font-weight:700; color:var(--purple-dark); }
+.wordbank span.used-example{ text-decoration:line-through; opacity:.5; }
+
+.scene-img2{ max-width:260px; width:100%; height:auto; border-radius:12px; display:block; margin:0 auto 16px; }
+.passage{ background:var(--card-tint); border-radius:12px; padding:16px 18px; font-size:1rem; line-height:2.1; }
+.passage .mcq{ vertical-align:middle; margin:0 2px; }
+.passage .mcq .opt{ padding:3px 9px; font-size:.82rem; }
+
+.results-panel{ display:none; background:var(--card-tint); border-radius:14px; padding:18px; margin-top:14px; }
+.results-panel.show{ display:block; }
+.results-percent{ font-size:2.2rem; font-weight:900; color:var(--purple); }
+.results-fraction{ color:var(--muted); font-size:.95rem; }
+.results-breakdown{ display:none; margin-top:10px; font-size:.88rem; color:var(--text); white-space:pre-line; }
+#submitStatus{ margin-top:8px; font-size:.85rem; color:var(--muted); }
+
+.restore-note{ background:#fffbe6; border:1px solid #f0dd8a; border-radius:8px; padding:10px 14px; font-size:.88rem; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.restore-note[hidden]{ display:none !important; }
+.restore-note button{ background:#fff; border:1.5px solid var(--purple); color:var(--purple); font-weight:700; font-size:.78rem; padding:6px 12px; border-radius:16px; cursor:pointer; font-family:inherit; white-space:nowrap; }
+
+.angle-badge{ position:fixed; left:28px; bottom:24px; z-index:9999; pointer-events:none; display:flex; flex-direction:column; align-items:flex-start; opacity:.8; color:var(--yellow); }
+.angle-badge .wordmark{ width:120px; height:auto; display:block; }
+.angle-badge .credit{ margin-top:4px; margin-left:3px; font-family:'Apercu Pro',sans-serif; font-weight:400; font-size:11px; }
+.as-sticker{ position:fixed; right:20px; bottom:20px; z-index:9999; pointer-events:none; width:130px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+.as-sticker img{ width:100%; height:auto; display:block; }
+
+.completion-stickers{ text-align:center; }
+.completion-sticker{ display:block; max-width:260px; margin:12px auto 0; animation:stickerPop .45s cubic-bezier(.2,1.4,.4,1); }
+.completion-sticker[hidden]{ display:none; }
+.completion-sticker--medium{ max-width:170px; }
+.completion-sticker--icon{ max-width:110px; }
+@keyframes stickerPop{ from{ opacity:0; transform:scale(.6); } to{ opacity:1; transform:scale(1); } }
+.result-caption{ text-align:center; font-size:.92rem; color:var(--muted); margin-top:6px; }
+@media (max-width:600px){ .angle-badge .wordmark{ width:90px; } .as-sticker{ width:92px; right:12px; bottom:12px; } }
+
+
+.btn-yellow:hover{ background:#ffe033; }
+.qn{ display:inline-block; min-width:1.4em; font-weight:900; color:var(--purple); }
+.audio-box{ background:var(--card-tint); border:1.5px solid var(--border); border-radius:12px; padding:12px 14px; margin:0 0 18px; }
+.audio-box audio{ width:100%; display:block; }
+.audio-btns{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.audio-btns .btn{ padding:6px 12px; font-size:.82rem; }
+.audio-note{ color:var(--muted); font-size:.82rem; margin:8px 0 0; }
+.item.tf{ display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.item.tf p.q{ margin:0; flex:1 1 auto; }
+.item.tf .mcq{ flex:0 0 auto; }
+.item.tf .mcq .opt{ min-width:44px; text-align:center; }
+.score-line{ color:var(--muted); font-size:.85rem; margin-top:10px; text-align:right; }
+
+/* iOS: no auto-zoom on focus */
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+@media (hover:none) and (pointer:coarse){ input, select, textarea, .namebar input{ font-size:16px !important; } }
+
+.btn-yellow:hover{ background:#ffe033; }
+.qn{ display:inline-block; min-width:1.4em; font-weight:900; color:var(--purple); }
+.audio-box{ background:var(--card-tint); border:1.5px solid var(--border); border-radius:12px; padding:12px 14px; margin:0 0 18px; }
+.audio-box audio{ width:100%; display:block; }
+.audio-btns{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.audio-btns .btn{ padding:6px 12px; font-size:.82rem; }
+.audio-note{ color:var(--muted); font-size:.82rem; margin:8px 0 0; }
+.item.tf{ display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.item.tf p.q{ margin:0; flex:1 1 auto; }
+.item.tf .mcq{ flex:0 0 auto; }
+.item.tf .mcq .opt{ min-width:44px; text-align:center; }
+.score-line{ color:var(--muted); font-size:.85rem; margin-top:10px; text-align:right; }
+
+.fib.wide{ width:100%; text-align:left; font-weight:400; color:var(--text); }
+.fib.wide:focus{ color:var(--purple-dark); }
+.fib.tiny{ width:92px; }
+.prompt{ color:var(--muted); font-size:.88rem; margin:0 0 2px; }
+.mcq.block{ display:flex; flex-direction:column; align-items:stretch; gap:6px; margin-top:6px; }
+.mcq.block .opt{ text-align:left; font-weight:400; padding:8px 12px; }
+.mcq.row{ display:flex; margin-top:6px; }
+.heads{ background:var(--card-tint); border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:.92rem; line-height:1.7; }
+.heads b{ color:var(--purple); }
+.article{ background:var(--card-tint); border-radius:12px; padding:14px 16px; font-size:.97rem; line-height:1.75; margin-bottom:16px; }
+.article .gap{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0 4px; }
+.article .gap .gn{ font-weight:900; color:var(--purple); }
+.article .gap .mcq .opt{ padding:3px 10px; font-size:.82rem; min-width:34px; }
+.article p{ margin:0 0 6px; }
+.comments{ background:var(--card-tint); border-radius:10px; padding:10px 14px; margin-bottom:14px; line-height:1.7; font-size:.95rem; }
+.comments b{ color:var(--purple); }
+.sub-card{ border-top:2px dashed var(--border); margin-top:22px; padding-top:18px; }
+.wc{ text-align:right; font-size:.8rem; color:var(--muted); margin-top:4px; }
+textarea.essay{ font-family:inherit; width:100%; min-height:200px; border:1.5px solid var(--border); border-radius:10px; padding:10px 12px; font-size:1rem; line-height:1.55; resize:vertical; }
+.email-box{ background:var(--card-tint); border-left:4px solid var(--purple); border-radius:8px; padding:12px 16px; margin-bottom:14px; line-height:1.6; }
+.note-box{ background:#fffbe6; border:1px solid #f0dd8a; border-radius:10px; padding:10px 14px; font-size:.9rem; margin:12px 0; }
+.passage.uoe{ line-height:2.2; }
+.passage.uoe .gn{ font-weight:900; color:var(--purple); font-size:.8rem; margin-right:2px; }
+
+/* ANGLE-UNIFIED-HEADER v4 - compact header (max 150px phone / 110px desktop), one fixed background, clean page dots. Same block in every worksheet. */
+html,body{background-color:#42304f;}
+.app-shell{background:#fff;}
+.scroll-area{background-color:transparent;}
+header.topbar,.topbar{background:linear-gradient(180deg,#453458 env(safe-area-inset-top,0px),rgba(255,255,255,.8) env(safe-area-inset-top,0px));}
+.topbar-inner{padding:calc(8px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) 8px calc(18px + env(safe-area-inset-left,0px));}
+.brand-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;}
+.lesson-title{font-weight:800;color:var(--purple,#5E4877);font-size:15px;line-height:1.25;background:var(--yellow,#FED500);clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:4px 16px 4px 10px;max-width:100%;}
+@media (max-width:600px){.lesson-title{font-size:13px;}}
+.lesson-sub{display:block;font-weight:400;font-size:11px;line-height:1.15;color:var(--purple-dark,#453458);margin-top:0;}
+.lesson-title small,.lesson-title .eyebrow{display:block;font-weight:400;font-size:11px;line-height:1.15;color:var(--purple-dark,#453458);text-transform:none;letter-spacing:0;margin:0;}
+.namebar{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;font-size:13px;line-height:1.2;}
+.namebar input{padding:0 8px;height:26px;box-sizing:border-box;font-size:13px;line-height:1.2;}
+@media (max-width:600px){.namebar input{width:112px;min-width:0;}.topbar-submit{padding:5px 10px;font-size:12px;}}
+.brand-row .lesson-sub{font-size:11px;line-height:1.15;margin-top:2px;max-width:none;}
+.autosave-row{gap:8px;margin-top:0;font-size:10.5px;line-height:1.05;}
+@media (min-width:601px){.namebar input ~ label ~ input{width:90px;min-width:0;}.namebar input:has(~ label ~ input){width:130px;min-width:0;}}
+.progress-row{display:flex;align-items:center;gap:10px;margin-top:6px;}
+.progress-track{height:8px;flex:1 1 auto;}
+.progress-fill{background:linear-gradient(90deg,var(--purple,#5E4877),var(--yellow,#FED500));}
+.progress-label{font-size:12px;line-height:1.2;white-space:nowrap;}
+.page-dots{display:flex;align-items:center;gap:4px;margin-top:1px;padding:2px 3px 3px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+.page-dots::-webkit-scrollbar{display:none;}
+.page-dot{box-sizing:border-box;width:auto;min-width:22px;height:22px;padding:0 4px;border-radius:999px;font-size:11px;line-height:1;white-space:nowrap;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
+.page-dot.active{background:linear-gradient(135deg,var(--purple,#5E4877),var(--yellow,#FED500));border-color:var(--purple,#5E4877);color:#fff;box-shadow:0 1px 4px rgba(94,72,119,.4);}
+</style>
+<meta name="theme-color" content="#453458">
+</head>
+<body>
+
+<div class="app-shell">
+<div class="bg-photo"></div>
+<div class="bg-wash"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <span class="lesson-title">Unit 2 · Test</span>
+      <div class="namebar">
+        <label for="studentName">Name:</label>
+        <input type="text" id="studentName" placeholder="Your full name">
+        <span class="save-indicator" id="saveIndicator"></span>
+        <a href="#" class="topbar-reset" onclick="clearProgress();return false;" style="font-size:.78rem;color:var(--muted);margin-left:4px;white-space:nowrap;" title="Delete all saved answers on this page and start over">↺ Start over</a>
+      </div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-label" id="progressLabel">Page 1 / 8</span>
+    </div>
+    <div class="page-dots" id="pageDots"></div>
+  </div>
+</header>
+
+<div class="scroll-area" id="scrollArea">
+<div class="page-wrap">
+
+  <section class="page active" data-page="0">
+    <div class="card">
+      <div class="restore-note" id="restoreNote" hidden>
+        <span id="restoreNoteText"></span>
+        <button onclick="clearProgress()">Start over (clear saved answers)</button>
+      </div>
+      <h1>Gateway to the World B1 — Unit 1 Test</h1>
+      <p class="instr">Standard level, Unit 2: Vocabulary, Grammar, Use of English, Listening and Reading are checked automatically (77 points). Exercise 14 (3 points) and the Writing task (10 points) are marked by your teacher. Type your name at the top, then work through the pages. Your answers are saved on this device as you go.</p>
+      <div class="nav-btns"><span></span><button class="btn btn-primary" onclick="nextPage()">Start →</button></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="1">
+<div class="card"><h2><span class="badge-num">1</span>Crimes and criminals</h2><p class="instr">Choose the correct alternative.</p><div class="item"><p class="q">1. Someone <span class="mcq " data-correct="b"><button type="button" class="opt" data-val="a">stole</button><button type="button" class="opt" data-val="b">broke</button></span> into my car and took my phone which was on the front seat.</p></div>
+<div class="item"><p class="q">2. It is <span class="mcq " data-correct="b"><button type="button" class="opt" data-val="a">legal</button><button type="button" class="opt" data-val="b">illegal</button></span> to steal information from other people’s computers.</p></div>
+<div class="item"><p class="q">3. A murderer is someone who <span class="mcq " data-correct="b"><button type="button" class="opt" data-val="a">steals</button><button type="button" class="opt" data-val="b">kills</button></span> someone else.</p></div>
+<div class="item"><p class="q">4. A <span class="mcq " data-correct="b"><button type="button" class="opt" data-val="a">hacker</button><button type="button" class="opt" data-val="b">mugger</button></span> attacks people in the street and steals their money.</p></div>
+<div class="item"><p class="q">5. The men who did the bank <span class="mcq " data-correct="b"><button type="button" class="opt" data-val="a">theft</button><button type="button" class="opt" data-val="b">robbery</button></span> took £5,000,000 in cash.</p></div>
+</div>
+<div class="card"><h2><span class="badge-num">2</span>Who is talking?</h2><p class="instr">Match the sentences to the criminals.</p><div class="item"><p class="q">1. ‘Shhh. They’re upstairs sleeping. Let’s see if there’s anything worth taking down here.’</p><span class="mcq row" data-correct="burglar"><button type="button" class="opt" data-val="arsonist">arsonist</button><button type="button" class="opt" data-val="burglar">burglar</button><button type="button" class="opt" data-val="kidnapper">kidnapper</button><button type="button" class="opt" data-val="shoplifter">shoplifter</button><button type="button" class="opt" data-val="vandal">vandal</button></span></div>
+<div class="item"><p class="q">2. ‘I’ve got that camera under my coat. Nobody saw me. Let’s get out of here and get away.’</p><span class="mcq row" data-correct="shoplifter"><button type="button" class="opt" data-val="arsonist">arsonist</button><button type="button" class="opt" data-val="burglar">burglar</button><button type="button" class="opt" data-val="kidnapper">kidnapper</button><button type="button" class="opt" data-val="shoplifter">shoplifter</button><button type="button" class="opt" data-val="vandal">vandal</button></span></div>
+<div class="item"><p class="q">3. ‘Look, nobody uses the old wooden hut in the field – let’s go and burn it down.’</p><span class="mcq row" data-correct="arsonist"><button type="button" class="opt" data-val="arsonist">arsonist</button><button type="button" class="opt" data-val="burglar">burglar</button><button type="button" class="opt" data-val="kidnapper">kidnapper</button><button type="button" class="opt" data-val="shoplifter">shoplifter</button><button type="button" class="opt" data-val="vandal">vandal</button></span></div>
+<div class="item"><p class="q">4. ‘I have your son. Pay me $1,000,000 in Bitcoin by Thursday.’</p><span class="mcq row" data-correct="kidnapper"><button type="button" class="opt" data-val="arsonist">arsonist</button><button type="button" class="opt" data-val="burglar">burglar</button><button type="button" class="opt" data-val="kidnapper">kidnapper</button><button type="button" class="opt" data-val="shoplifter">shoplifter</button><button type="button" class="opt" data-val="vandal">vandal</button></span></div>
+<div class="item"><p class="q">5. ‘Hey, come on – let’s smash the windows on that factory and run away.’</p><span class="mcq row" data-correct="vandal"><button type="button" class="opt" data-val="arsonist">arsonist</button><button type="button" class="opt" data-val="burglar">burglar</button><button type="button" class="opt" data-val="kidnapper">kidnapper</button><button type="button" class="opt" data-val="shoplifter">shoplifter</button><button type="button" class="opt" data-val="vandal">vandal</button></span></div>
+</div>
+<div class="card"><h2><span class="badge-num">3</span>Match the halves</h2><p class="instr">Match the sentence beginnings (1–5) to the endings (A–E).</p><div class="heads"><b>A</b> and took her to the police station.<br><b>B</b> but we can’t actually prove it.<br><b>C</b> the witness who saw everything.<br><b>D</b> charge the man with murder.<br><b>E</b> to search for evidence.</div><div class="item"><p class="q">1. We’re pretty sure that Sid stole the money, …</p><span class="mcq row" data-correct="b"><button type="button" class="opt" data-val="a">A</button><button type="button" class="opt" data-val="b">B</button><button type="button" class="opt" data-val="c">C</button><button type="button" class="opt" data-val="d">D</button><button type="button" class="opt" data-val="e">E</button></span></div>
+<div class="item"><p class="q">2. They’ve now got enough evidence to …</p><span class="mcq row" data-correct="d"><button type="button" class="opt" data-val="a">A</button><button type="button" class="opt" data-val="b">B</button><button type="button" class="opt" data-val="c">C</button><button type="button" class="opt" data-val="d">D</button><button type="button" class="opt" data-val="e">E</button></span></div>
+<div class="item"><p class="q">3. The police are looking through every room …</p><span class="mcq row" data-correct="e"><button type="button" class="opt" data-val="a">A</button><button type="button" class="opt" data-val="b">B</button><button type="button" class="opt" data-val="c">C</button><button type="button" class="opt" data-val="d">D</button><button type="button" class="opt" data-val="e">E</button></span></div>
+<div class="item"><p class="q">4. They arrested the woman …</p><span class="mcq row" data-correct="a"><button type="button" class="opt" data-val="a">A</button><button type="button" class="opt" data-val="b">B</button><button type="button" class="opt" data-val="c">C</button><button type="button" class="opt" data-val="d">D</button><button type="button" class="opt" data-val="e">E</button></span></div>
+<div class="item"><p class="q">5. We want to question …</p><span class="mcq row" data-correct="c"><button type="button" class="opt" data-val="a">A</button><button type="button" class="opt" data-val="b">B</button><button type="button" class="opt" data-val="c">C</button><button type="button" class="opt" data-val="d">D</button><button type="button" class="opt" data-val="e">E</button></span></div>
+</div>
+<div class="card"><h2><span class="badge-num">4</span>Phrasal verbs</h2><p class="instr">Choose the correct word to complete the sentences.</p><div class="item"><p class="q">1. We didn’t know what to do, but then Amy came <span class="mcq " data-correct="b"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp; down</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp; up</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp; across</button></span> with a brilliant idea.</p></div>
+<div class="item"><p class="q">2. If Peter finds <span class="mcq " data-correct="c"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp; up</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp; across</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp; out</button></span> that I’m talking to you, he’s going to be very angry.</p></div>
+<div class="item"><p class="q">3. I <span class="mcq " data-correct="a"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp; came</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp; looked</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp; found</button></span> across a really interesting book in the library.</p></div>
+<div class="item"><p class="q">4. The police are <span class="mcq " data-correct="a"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp; looking</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp; finding</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp; turning</button></span> for a tall, thin man in his 20s with dark hair.</p></div>
+<div class="item"><p class="q">5. I can’t find my bank card anywhere, but I expect it’ll turn <span class="mcq " data-correct="b"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp; in</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp; up</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp; out</button></span> some time.</p></div>
+</div>
+    <div class="card" style="padding:14px 22px"><div class="nav-btns"><button class="btn" onclick="prevPage()">← Back</button><button class="btn btn-primary" onclick="nextPage()">Next →</button></div></div>
+  </section>
+  <section class="page" data-page="2">
+<div class="card"><h2><span class="badge-num">5</span>Past simple</h2><p class="instr">Complete the sentences with the correct form of the verbs given.</p><div class="item"><p class="q">1. I usually see Sue at the weekends, but I <input type="text" class="fib small" data-answer="didn’t see" data-answer-list="didn’t see|did not see" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (not see) her last weekend.</p></div>
+<div class="item"><p class="q">2. That’s a nice dress. Where <input type="text" class="fib small" data-answer="did you buy" data-answer-list="did you buy" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (you / buy) it?</p></div>
+<div class="item"><p class="q">3.  <input type="text" class="fib small" data-answer="Did you go" data-answer-list="Did you go" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (you / go) to Peter’s party last Friday?</p></div>
+<div class="item"><p class="q">4. It’s not fair. I <input type="text" class="fib small" data-answer="did" data-answer-list="did" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (do) all the washing up yesterday.</p></div>
+<div class="item"><p class="q">5. We <input type="text" class="fib small" data-answer="tried" data-answer-list="tried" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (try) really hard, but we lost the match 3–2.</p></div>
+<div class="item"><p class="q">6. I’m really tired. I <input type="text" class="fib small" data-answer="didn’t sleep" data-answer-list="didn’t sleep|did not sleep" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (not sleep) very well last night.</p></div>
+</div>
+<div class="card"><h2><span class="badge-num">6</span>Pronunciation: -ed endings</h2><p class="instr">Think about how you pronounce these words. Which is the <b>odd one out</b>? Choose it.</p><div class="item"><p class="q">1.</p><span class="mcq row" data-correct="b"><button type="button" class="opt" data-val="a">finished</button><button type="button" class="opt" data-val="b">wanted</button><button type="button" class="opt" data-val="c">liked</button></span></div>
+<div class="item"><p class="q">2.</p><span class="mcq row" data-correct="c"><button type="button" class="opt" data-val="a">watched</button><button type="button" class="opt" data-val="b">liked</button><button type="button" class="opt" data-val="c">arrived</button></span></div>
+<div class="item"><p class="q">3.</p><span class="mcq row" data-correct="c"><button type="button" class="opt" data-val="a">stayed</button><button type="button" class="opt" data-val="b">planned</button><button type="button" class="opt" data-val="c">needed</button></span></div>
+<div class="item"><p class="q">4.</p><span class="mcq row" data-correct="b"><button type="button" class="opt" data-val="a">discovered</button><button type="button" class="opt" data-val="b">watched</button><button type="button" class="opt" data-val="c">arrived</button></span></div>
+<div class="item"><p class="q">5.</p><span class="mcq row" data-correct="a"><button type="button" class="opt" data-val="a">planned</button><button type="button" class="opt" data-val="b">started</button><button type="button" class="opt" data-val="c">needed</button></span></div>
+<div class="item"><p class="q">6.</p><span class="mcq row" data-correct="c"><button type="button" class="opt" data-val="a">wanted</button><button type="button" class="opt" data-val="b">painted</button><button type="button" class="opt" data-val="c">liked</button></span></div>
+</div>
+<div class="card"><h2><span class="badge-num">7</span>Past simple or past continuous?</h2><p class="instr">Complete the sentences using the verbs given. Use the <b>past simple</b> for one verb and the <b>past continuous</b> for the other verb.</p><div class="item"><p class="q">1. ‘ <input type="text" class="fib small" data-answer="Were you having" data-answer-list="Were you having" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (you / have) a bath or something when I <input type="text" class="fib small" data-answer="rang" data-answer-list="rang" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (ring)? You didn’t answer.’</p></div>
+<div class="item"><p class="q">2. My mum and dad <input type="text" class="fib small" data-answer="met" data-answer-list="met" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (meet) when they <input type="text" class="fib small" data-answer="were teaching" data-answer-list="were teaching|were teaching" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (teach) in the same summer school.</p></div>
+<div class="item"><p class="q">3. The police <input type="text" class="fib small" data-answer="stopped" data-answer-list="stopped" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (stop) me even though I <input type="text" class="fib small" data-answer="wasn’t driving" data-answer-list="wasn’t driving|was not driving" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (not drive) too fast or anything.</p></div>
+<div class="item"><p class="q">4. The teacher <input type="text" class="fib small" data-answer="told" data-answer-list="told" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (tell) the class to be quiet because they <input type="text" class="fib small" data-answer="were making" data-answer-list="were making" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> (make) too much noise.</p></div>
+</div>
+<div class="card"><h2><span class="badge-num">8</span>used to</h2><p class="instr">Complete the sentences with the verbs in the box and the correct form of <b>used to</b>.</p><div class="wordbank"><span>cook</span><span>drink</span><span>live</span><span>not have</span><span>not read</span></div><div class="item"><p class="q">1. We <input type="text" class="fib small" data-answer="used to live" data-answer-list="used to live" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> in Australia, but we moved to England two years ago.</p></div>
+<div class="item"><p class="q">2. We <input type="text" class="fib small" data-answer="didn’t use to have" data-answer-list="didn’t use to have|did not use to have" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> a very good Internet connection, but we’ve got cable now.</p></div>
+<div class="item"><p class="q">3. What <input type="text" class="fib small" data-answer="did you use to cook" data-answer-list="did you use to cook" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> when you were a student? I liked to make pasta dishes.</p></div>
+<div class="item"><p class="q">4. John <input type="text" class="fib small" data-answer="didn’t use to read" data-answer-list="didn’t use to read|did not use to read" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> much, but now he reads two books a week.</p></div>
+<div class="item"><p class="q">5. I <input type="text" class="fib small" data-answer="used to drink" data-answer-list="used to drink" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> a lot of coffee, but I prefer tea now.</p></div>
+</div>
+    <div class="card" style="padding:14px 22px"><div class="nav-btns"><button class="btn" onclick="prevPage()">← Back</button><button class="btn btn-primary" onclick="nextPage()">Next →</button></div></div>
+  </section>
+  <section class="page" data-page="3">
+<div class="card"><h2><span class="badge-num">9</span>Welshmen in court</h2><p class="instr">Read the text and decide which answer (A, B, C or D) best fits each gap.</p><div class="passage"><b>Welshmen in court after night at Sea World</b><br>Two tourists from Wales, Rhys Jones, 21 and Keri Mules, 20, appeared in an Australian court yesterday and had to pay a fine of 1,000 Australian dollars for stealing a penguin named Dirk.<br>The court heard that on <span class="gn">(1)</span><span class="mcq " data-correct="c"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp;a</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp;those</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp;the</button><button type="button" class="opt" data-val="d"><b>D</b>&nbsp;one</button></span> night of April 14, the two men went to a beach party next to the Sea World theme park in Queensland. They stayed very late, and as they <span class="gn">(2)</span><span class="mcq " data-correct="d"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp;are</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp;have</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp;was</button><button type="button" class="opt" data-val="d"><b>D</b>&nbsp;were</button></span> walking past the entrance to Sea World on their way home, they decided to break <span class="gn">(3)</span><span class="mcq " data-correct="b"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp;across</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp;into</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp;over</button><button type="button" class="opt" data-val="d"><b>D</b>&nbsp;in</button></span> the park. While they were inside, they went swimming with dolphins and let off a fire extinguisher, causing a lot of damage. On their way out, they <span class="gn">(4)</span><span class="mcq " data-correct="d"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp;found</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp;saw</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp;went</button><button type="button" class="opt" data-val="d"><b>D</b>&nbsp;came</button></span> across Dirk, a seven-year-old penguin, which they <span class="gn">(5)</span><span class="mcq " data-correct="a"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp;stole</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp;proved</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp;hacked</button><button type="button" class="opt" data-val="d"><b>D</b>&nbsp;analysed</button></span> and took home with them.<br>The following morning they could not <span class="gn">(6)</span><span class="mcq " data-correct="a"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp;remember</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp;remembers</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp;remembered</button><button type="button" class="opt" data-val="d"><b>D</b>&nbsp;remembering</button></span> much about the night before and were shocked to find the penguin in their apartment. They tried to look after the bird by feeding it and putting it in the shower, and then took it to a canal and let it go. A member of the public saw the bird and contacted the keepers from Sea World, who came and rescued the penguin. The police arrested the men and <span class="gn">(7)</span><span class="mcq " data-correct="d"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp;accused</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp;investigated</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp;questioned</button><button type="button" class="opt" data-val="d"><b>D</b>&nbsp;charged</button></span> them with theft of a protected animal and with <span class="gn">(8)</span><span class="mcq " data-correct="b"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp;arson</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp;vandalism</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp;robbery</button><button type="button" class="opt" data-val="d"><b>D</b>&nbsp;mugging</button></span>.<br>In court, the judge said the two men were very stupid and were lucky to be alive. Jones and Mules wrote a letter of apology to Sea World and the Australian public and regretted what they had done.</div></div>
+    <div class="card" style="padding:14px 22px"><div class="nav-btns"><button class="btn" onclick="prevPage()">← Back</button><button class="btn btn-primary" onclick="nextPage()">Next →</button></div></div>
+  </section>
+  <section class="page" data-page="4">
+<div class="card"><h2><span class="badge-num">10</span>Complete the sentences</h2><p class="instr">Listen to a boy talking to a classmate at school. Complete the sentences. Write <b>one or two words</b> for each gap.</p><div class="audio-box"><audio controls preload="metadata" src="audio/unit2-test.mp3" data-audio></audio><p class="audio-note">One recording for both exercises. Listen once for Exercise 10, then play it again for Exercise 11.</p></div><div class="item"><p class="q">1. The boy was having <input type="text" class="fib small" data-answer="breakfast" data-answer-list="breakfast" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> when these events started.</p></div>
+<div class="item"><p class="q">2. The horse was running towards the <input type="text" class="fib small" data-answer="main road" data-answer-list="main road|the main road" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> .</p></div>
+<div class="item"><p class="q">3. The woman said some <input type="text" class="fib small" data-answer="teenagers" data-answer-list="teenagers" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> left the gate open.</p></div>
+<div class="item"><p class="q">4. The boy went off on his <input type="text" class="fib small" data-answer="bicycle" data-answer-list="bicycle|bike" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> .</p></div>
+<div class="item"><p class="q">5. The boy didn’t <input type="text" class="fib small" data-answer="find" data-answer-list="find|see" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> the horse, so he came back.</p></div>
+<div class="item"><p class="q">6. The boy and the woman finally found the horse by the <input type="text" class="fib small" data-answer="river" data-answer-list="river|the river" placeholder="..." autocomplete="off" autocapitalize="off" spellcheck="false"> .</p></div>
+</div>
+<div class="card"><h2><span class="badge-num">11</span>Choose the best answer</h2><p class="instr">Listen again and choose the best answers.</p><div class="item"><p class="q">1. How many lessons did the boy miss?</p><span class="mcq block" data-correct="a"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp; two</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp; three</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp; seven</button></span></div>
+<div class="item"><p class="q">2. Why did the boy go to the window?</p><span class="mcq block" data-correct="c"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp; He saw a horse.</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp; He heard a horse.</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp; He heard someone making a noise.</button></span></div>
+<div class="item"><p class="q">3. The woman says that someone …</p><span class="mcq block" data-correct="b"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp; tried to steal the horse.</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp; left the gate open.</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp; wanted to ride the horse.</button></span></div>
+<div class="item"><p class="q">4. The boy used his phone to call …</p><span class="mcq block" data-correct="c"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp; home.</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp; the woman.</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp; the police.</button></span></div>
+<div class="item"><p class="q">5. When they found the horse it was …</p><span class="mcq block" data-correct="c"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp; frightened.</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp; stressed.</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp; relaxed.</button></span></div>
+<div class="item"><p class="q">6. What happened after the boy got home?</p><span class="mcq block" data-correct="c"><button type="button" class="opt" data-val="a"><b>A</b>&nbsp; He started looking for his mother.</button><button type="button" class="opt" data-val="b"><b>B</b>&nbsp; His mother spoke to the police.</button><button type="button" class="opt" data-val="c"><b>C</b>&nbsp; The police car arrived.</button></span></div>
+</div>
+    <div class="card" style="padding:14px 22px"><div class="nav-btns"><button class="btn" onclick="prevPage()">← Back</button><button class="btn btn-primary" onclick="nextPage()">Next →</button></div></div>
+  </section>
+  <section class="page" data-page="5">
+<div class="card"><h2><span class="badge-num">12</span>The greatest detective</h2><p class="instr">Read the article. Then match the topics (1–6) to the paragraphs (A–F).</p><div class="article"><p style="font-weight:900;color:var(--purple)">THE GREATEST DETECTIVE</p><p><b style="color:var(--purple)">A</b>&nbsp; If you walk down Baker Street in London, you might come across a house with this blue sign on the wall: ‘221b, Sherlock Holmes, Consulting Detective, 1881–1904’. And you will probably also find people from all over the world who have come to visit.</p><p><b style="color:var(--purple)">B</b>&nbsp; The building is now the Sherlock Holmes Museum and shows the rooms where Holmes lived and worked. His chair is by the fire, his famous hat and pipe are on the table, and the violin that he loved to play is leaning against the wall. The place looks exactly as it did more than a hundred years ago.</p><p><b style="color:var(--purple)">C</b>&nbsp; Many of the visitors who come to the museum believe that Sherlock Holmes was a real person. In fact, he was just a character invented by Sir Arthur Conan Doyle, who wrote a huge number of books about the great detective. In all, there were 56 short stories and four novels about him, written between 1887 and 1927.</p><p><b style="color:var(--purple)">D</b>&nbsp; Conan Doyle gives us lots of details about Holmes. He is serious and highly intelligent, but not very sociable – and can sometimes appear rude and unfriendly. Holmes is single and has no interest in romance. ‘Love is an emotional thing,’ he tells Watson, and the only thing he is interested in is ‘cold reason’.</p><p><b style="color:var(--purple)">E</b>&nbsp; However, there was a real person who gave Conan Doyle the original idea of Sherlock Holmes. This was Dr Joseph Bell, who was one of the professors at the medical school that Conan Doyle went to. He used to amaze his students by his ability, for example, to tell what someone’s job was just by noticing very small pieces of evidence. Dr Bell also helped the police with some of their investigations by analysing evidence scientifically.</p><p><b style="color:var(--purple)">F</b>&nbsp; Conan Doyle once tried to kill off Sherlock Holmes in <i>The Final Problem</i> in 1893. His readers were shocked and sent in angry letters. In the end, Conan Doyle brought Holmes back and explained that his death had just been a piece of ‘fake news’ to protect him from his enemies. And since then, Holmes has kept coming back in Hollywood movies, documentaries and dramas. He now has the world record for appearing in films and TV.</p></div><div class="item"><p class="q">1. The inside of a building</p><span class="mcq row" data-correct="b"><button type="button" class="opt" data-val="a">A</button><button type="button" class="opt" data-val="b">B</button><button type="button" class="opt" data-val="c">C</button><button type="button" class="opt" data-val="d">D</button><button type="button" class="opt" data-val="e">E</button><button type="button" class="opt" data-val="f">F</button></span></div>
+<div class="item"><p class="q">2. The personality of Sherlock Holmes</p><span class="mcq row" data-correct="d"><button type="button" class="opt" data-val="a">A</button><button type="button" class="opt" data-val="b">B</button><button type="button" class="opt" data-val="c">C</button><button type="button" class="opt" data-val="d">D</button><button type="button" class="opt" data-val="e">E</button><button type="button" class="opt" data-val="f">F</button></span></div>
+<div class="item"><p class="q">3. A famous address</p><span class="mcq row" data-correct="a"><button type="button" class="opt" data-val="a">A</button><button type="button" class="opt" data-val="b">B</button><button type="button" class="opt" data-val="c">C</button><button type="button" class="opt" data-val="d">D</button><button type="button" class="opt" data-val="e">E</button><button type="button" class="opt" data-val="f">F</button></span></div>
+<div class="item"><p class="q">4. The popularity of Sherlock Holmes</p><span class="mcq row" data-correct="f"><button type="button" class="opt" data-val="a">A</button><button type="button" class="opt" data-val="b">B</button><button type="button" class="opt" data-val="c">C</button><button type="button" class="opt" data-val="d">D</button><button type="button" class="opt" data-val="e">E</button><button type="button" class="opt" data-val="f">F</button></span></div>
+<div class="item"><p class="q">5. The number of books Conan Doyle wrote</p><span class="mcq row" data-correct="c"><button type="button" class="opt" data-val="a">A</button><button type="button" class="opt" data-val="b">B</button><button type="button" class="opt" data-val="c">C</button><button type="button" class="opt" data-val="d">D</button><button type="button" class="opt" data-val="e">E</button><button type="button" class="opt" data-val="f">F</button></span></div>
+<div class="item"><p class="q">6. A real person similar to Sherlock Holmes</p><span class="mcq row" data-correct="e"><button type="button" class="opt" data-val="a">A</button><button type="button" class="opt" data-val="b">B</button><button type="button" class="opt" data-val="c">C</button><button type="button" class="opt" data-val="d">D</button><button type="button" class="opt" data-val="e">E</button><button type="button" class="opt" data-val="f">F</button></span></div>
+</div>
+<div class="card"><h2><span class="badge-num">13</span>Correct the mistakes</h2><p class="instr">Correct the mistakes in the following sentences. Write <b>whole sentences</b>.</p><div class="item"><p class="q prompt">1. The blue sign that mentions Sherlock Holmes is in Oxford Street.</p><input type="text" class="fib wide" data-answer="The blue sign that mentions Sherlock Holmes is in Baker Street." data-must="baker street" data-not="oxford" placeholder="Write the whole correct sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></div>
+<div class="item"><p class="q prompt">2. The building at 221B is a police station.</p><input type="text" class="fib wide" data-answer="The building at 221B is a museum." data-must="museum" data-not="police station" placeholder="Write the whole correct sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></div>
+<div class="item"><p class="q prompt">3. Everyone knows Sherlock Holmes was not a real person.</p><input type="text" class="fib wide" data-answer="Some people think Sherlock Holmes was a real person." data-must="\b(some|many|lots of|a lot of|not everyone|not all|visitors?)\b;;real" data-not="^everyone knows" placeholder="Write the whole correct sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></div>
+<div class="item"><p class="q prompt">4. Sherlock Holmes was married once.</p><input type="text" class="fib wide" data-answer="Sherlock Holmes was single." data-must="single|not married|never married|wasnt married|never got married|didnt get married|didnt marry|never married" data-not="married once" placeholder="Write the whole correct sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></div>
+<div class="item"><p class="q prompt">5. Sherlock Holmes was very different from Dr Joseph Bell.</p><input type="text" class="fib wide" data-answer="Sherlock Holmes was similar to Dr Joseph Bell." data-must="similar|like dr|like joseph|same as|not very different|wasnt very different|not different" data-not="^sherlock holmes was very different|^holmes was very different" placeholder="Write the whole correct sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></div>
+<div class="item"><p class="q prompt">6. Readers were happy when Conan Doyle ‘killed’ Holmes.</p><input type="text" class="fib wide" data-answer="Readers were shocked and angry when Conan Doyle ‘killed’ Holmes." data-must="shocked|angry|unhappy|upset|not happy|werent happy|sad" data-not="\bwere happy\b" placeholder="Write the whole correct sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></div>
+</div>
+<div class="card"><h2><span class="badge-num">14</span>Your opinion</h2><p class="instr">Do you like reading detective stories? Why / Why not? Give <b>three reasons</b> for your answer.</p><textarea class="essay" id="reasons" style="min-height:130px" placeholder="I like / don’t like reading detective stories because…"></textarea><div class="note-box">This task is marked by your teacher (3 points).</div></div>
+    <div class="card" style="padding:14px 22px"><div class="nav-btns"><button class="btn" onclick="prevPage()">← Back</button><button class="btn btn-primary" onclick="nextPage()">Next →</button></div></div>
+  </section>
+  <section class="page" data-page="6">
+<div class="card"><h2><span class="badge-num">15</span>A blog post</h2><p class="instr">Write a blog post about a time when you suddenly found <b>water coming into your home</b>.</p><p class="instr">In your post, include the following points:</p><div class="comments">• when the incident took place<br>• what the different people in your house were doing at the time<br>• what you did and what you discovered or saw<br>• how you managed to deal with the problem</div><p class="instr"><b>Write a post of 80–100 words.</b></p><div class="note-box"><b>Remember to:</b><br>• use the past continuous to set the scene: <i>At the time, Mum and Dad were …</i><br>• use the past simple to talk about things that happened one after the other: <i>I ran down the stairs and opened the door …</i><br>• use time expressions to make the order of events clear: <i>It all began when … After that … Suddenly … In the end …</i></div><textarea class="essay" id="essay" placeholder="Title of your post…"></textarea><div class="wc" id="wc">0 words</div><div class="note-box">This task is marked by your teacher (10 points). Your text is sent to your teacher when you submit.</div></div>
+    <div class="card" style="padding:14px 22px"><div class="nav-btns"><button class="btn" onclick="prevPage()">← Back</button><button class="btn btn-primary" onclick="nextPage()">Next →</button></div></div>
+  </section>
+
+  <section class="page" data-page="7">
+    <div class="card">
+      <h2>Finished!</h2>
+      <p class="instr">Check that your name is filled in, then press Check &amp; Submit. You can go back to change an answer before you submit.</p>
+      <div class="nav-btns"><button class="btn" onclick="prevPage()">← Back</button><button class="btn btn-yellow" id="checkBtn" onclick="submitAll()">Check &amp; Submit</button></div>
+      <div id="scoreSummary" hidden></div>
+      <div class="results-panel" id="resultsPanel">
+        <div class="results-percent" id="resultsPercent"></div>
+        <div class="results-fraction" id="resultsFraction"></div>
+        <div class="results-breakdown" id="resultsBreakdown"></div>
+        <div class="completion-stickers" id="completionStickers">
+          <img class="completion-sticker" data-tier="eggcellent-a" hidden alt="">
+          <img class="completion-sticker completion-sticker--icon" data-tier="eggcellent-b" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="perfect" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="excellent" hidden alt="">
+          <img class="completion-sticker" data-tier="amazing_work" hidden alt="">
+          <img class="completion-sticker" data-tier="i_love_it" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="awesome" hidden alt="">
+          <img class="completion-sticker" data-tier="too_cool-a" hidden alt="">
+          <img class="completion-sticker" data-tier="too_cool-b" hidden alt="">
+          <img class="completion-sticker" data-tier="vzhukh" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="youre_a_star" hidden alt="">
+          <img class="completion-sticker" data-tier="imagination-a" hidden alt="">
+          <img class="completion-sticker" data-tier="imagination-b" hidden alt="">
+          <img class="completion-sticker" data-tier="fire" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="great_work" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="good_job" hidden alt="">
+          <img class="completion-sticker" data-tier="good_vibes" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="nice" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="not_bad" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="hehe" hidden alt="">
+          <img class="completion-sticker completion-sticker--icon" data-tier="strawberry-a" hidden alt="">
+          <img class="completion-sticker completion-sticker--icon" data-tier="strawberry-b" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="keep_going" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="you_tried" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="loading" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="strawberry-sparkle" hidden alt="">
+          <img class="completion-sticker completion-sticker--icon" data-tier="plain" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="strawberry-full" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="no_luck" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="still_lost" hidden alt="">
+          <img class="completion-sticker completion-sticker--medium" data-tier="not_hehe" hidden alt="">
+        </div>
+        <p id="resultCaption" class="result-caption"></p>
+        <p class="result-caption" id="manualNote"></p>
+      </div>
+      <div id="submitStatus"></div>
+      <div class="nav-btns" style="margin-top:18px;"><a href="#" id="resetLink" onclick="clearProgress();return false;" style="font-size:.8rem;color:var(--muted);">Start over (clear saved answers)</a></div>
+    </div>
+  </section>
+
+</div></div>
+</div>
+
+
+<div class="angle-badge">
+  <svg class="wordmark" viewBox="0 0 2190 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANGLE">
+    <g transform="translate(0.000000,640.000000) scale(0.100000,-0.100000)" fill="currentColor">
+      <path d="M4253 6000 c-18 -4 -49 -20 -69 -36 -39 -30 -101 -79 -230 -179 -43 -33 -94 -73 -115 -90 -41 -33 -162 -127 -243 -190 -96 -73 -200 -154 -267 -208 -68 -54 -406 -318 -508 -397 -32 -25 -96 -74 -141 -110 -46 -36 -106 -83 -135 -105 -50 -38 -81 -62 -225 -176 -36 -28 -96 -75 -135 -105 -38 -30 -101 -79 -140 -109 -38 -30 -101 -79 -140 -109 -38 -30 -99 -77 -135 -106 -128 -101 -148 -116 -221 -172 -41 -31 -103 -80 -139 -108 -36 -28 -96 -75 -135 -105 -38 -30 -99 -77 -135 -106 -36 -28 -89 -70 -119 -92 -188 -146 -276 -215 -391 -307 -41 -33 -100 -78 -131 -99 -57 -40 -119 -104 -119 -122 0 -42 21 -51 190 -79 36 -6 110 -24 165 -39 55 -16 164 -41 241 -56 165 -31 177 -29 290 61 34 27 92 73 130 102 69 53 110 84 239 186 101 80 111 80 364 18 113 -28 246 -58 294 -67 48 -9 113 -25 144 -36 30 -10 128 -32 217 -49 88 -17 204 -43 256 -59 52 -16 165 -42 250 -59 85 -17 200 -43 255 -57 55 -14 120 -30 145 -35 83 -19 104 -67 75 -165 -8 -27 -23 -92 -31 -145 -9 -52 -25 -121 -35 -153 -25 -79 -11 -117 52 -140 89 -32 218 -66 356 -93 192 -38 210 -29 238 122 9 43 26 112 39 154 13 41 31 118 40 170 9 52 37 173 61 269 25 96 45 184 45 196 0 12 13 69 30 126 16 57 45 183 64 279 20 96 45 204 56 240 11 35 32 127 46 205 15 77 37 174 49 215 13 41 35 136 49 211 15 75 39 183 56 240 16 57 34 136 40 174 7 39 29 140 51 225 21 85 50 209 63 275 14 66 32 139 40 163 9 24 25 91 36 150 11 59 28 137 36 173 32 134 0 165 -211 203 -77 14 -176 37 -220 50 -71 22 -182 46 -270 59 -16 2 -45 1 -62 -3z m-65 -974 c2 -15 -10 -70 -27 -124 -16 -53 -44 -168 -61 -255 -17 -87 -40 -186 -50 -220 -11 -34 -29 -111 -41 -172 -11 -60 -38 -177 -59 -260 -22 -82 -46 -189 -54 -237 -18 -108 -50 -213 -76 -256 -32 -52 -57 -58 -147 -34 -43 11 -123 28 -178 38 -55 9 -145 29 -200 45 -55 15 -143 35 -195 44 -52 9 -153 31 -225 50 -127 33 -202 48 -298 60 -124 16 -110 95 32 196 63 44 120 88 201 154 58 48 132 105 250 195 40 30 118 91 174 135 168 133 226 178 276 215 26 19 84 64 129 100 45 36 95 75 111 86 44 33 147 114 199 159 159 135 230 159 239 81z M5488 5700 c-39 -30 -54 -72 -82 -230 -15 -80 -40 -194 -57 -253 -17 -60 -34 -134 -39 -165 -8 -51 -61 -280 -135 -582 -14 -58 -43 -189 -64 -291 -22 -103 -49 -216 -60 -253 -11 -36 -34 -141 -51 -232 -17 -91 -40 -191 -51 -222 -11 -31 -29 -106 -41 -167 -11 -60 -33 -162 -50 -225 -16 -63 -40 -167 -53 -231 -13 -64 -35 -156 -49 -205 -13 -49 -39 -161 -56 -248 -17 -88 -40 -185 -52 -215 -69 -190 -35 -234 216 -276 50 -9 137 -29 194 -46 170 -51 195 -30 243 204 16 79 35 163 44 186 8 23 28 113 45 199 17 86 44 204 59 262 16 58 42 170 57 250 15 80 37 175 50 212 12 36 27 99 33 140 6 40 31 154 56 253 24 99 49 209 55 245 7 36 23 103 36 150 14 47 38 153 55 235 16 83 38 179 48 215 11 36 25 94 31 130 16 90 33 120 70 120 34 0 56 -27 90 -115 13 -33 45 -103 71 -155 26 -52 86 -174 134 -270 47 -96 95 -191 106 -210 11 -19 33 -64 49 -100 17 -36 39 -81 51 -100 11 -19 32 -60 45 -90 50 -109 125 -266 144 -302 47 -89 69 -133 258 -518 110 -223 308 -623 440 -890 132 -267 252 -510 265 -541 43 -97 90 -122 317 -163 78 -15 195 -42 259 -60 190 -56 266 -59 296 -12 8 12 26 80 40 151 13 70 33 156 44 189 11 34 36 140 56 237 19 96 41 195 50 218 8 23 22 82 30 129 14 79 58 266 146 627 17 72 46 203 65 293 18 90 42 193 53 230 12 37 34 139 51 227 16 88 39 187 50 220 12 33 30 107 41 165 10 58 33 159 50 225 16 66 43 184 60 262 16 79 34 154 39 168 5 14 23 86 40 161 46 207 34 234 -116 260 -49 8 -147 31 -219 51 -273 75 -273 76 -350 -340 -9 -49 -27 -125 -41 -169 -13 -44 -33 -131 -44 -192 -30 -163 -39 -203 -65 -286 -14 -41 -31 -118 -40 -170 -9 -52 -34 -162 -55 -245 -21 -82 -41 -170 -45 -195 -4 -25 -24 -112 -45 -195 -21 -82 -51 -210 -65 -284 -14 -74 -32 -149 -40 -167 -7 -18 -30 -117 -50 -220 -46 -238 -68 -309 -101 -330 -33 -22 -69 -6 -88 38 -55 126 -316 674 -357 748 -46 84 -340 681 -359 731 -12 29 -35 76 -51 103 -17 26 -39 71 -50 100 -11 28 -34 73 -50 100 -17 26 -39 71 -50 100 -11 28 -34 73 -50 100 -17 26 -38 69 -49 95 -10 25 -36 77 -59 116 -23 38 -41 74 -41 79 0 5 -23 57 -51 115 -71 145 -295 598 -319 641 -10 19 -48 96 -85 170 -94 188 -81 178 -277 215 -73 13 -160 34 -193 45 -33 11 -96 27 -140 35 -44 7 -93 19 -108 24 -46 18 -111 13 -139 -9z M11020 4450 c-189 -30 -353 -70 -430 -104 -41 -19 -93 -39 -115 -46 -117 -36 -405 -219 -550 -350 -233 -210 -442 -499 -526 -728 -17 -48 -42 -108 -55 -133 -22 -45 -83 -327 -102 -479 -31 -234 26 -703 107 -888 16 -37 40 -94 52 -127 81 -217 315 -548 503 -710 142 -123 334 -256 412 -287 24 -10 62 -29 85 -43 22 -15 86 -42 142 -62 56 -19 113 -41 127 -48 83 -42 468 -95 660 -91 165 4 425 44 530 80 98 35 229 93 270 120 20 13 58 35 85 49 28 14 84 52 125 86 95 76 123 88 151 60 24 -24 21 -60 -17 -204 -13 -49 -36 -135 -50 -189 -49 -185 -31 -201 285 -255 115 -20 175 -46 186 -81 5 -15 15 -20 43 -20 62 1 118 109 158 310 18 85 46 208 63 272 16 64 37 159 46 210 9 51 27 127 40 168 13 42 33 130 45 195 11 66 34 167 50 225 16 58 45 182 64 276 19 94 41 187 50 208 57 137 3 179 -299 236 -88 16 -187 39 -220 50 -33 11 -112 30 -175 41 -63 12 -164 34 -225 50 -60 16 -164 40 -230 53 -66 14 -183 41 -260 62 -288 78 -302 71 -345 -167 -11 -64 -34 -156 -50 -205 -65 -192 -39 -219 275 -279 355 -68 379 -103 207 -305 -233 -276 -562 -418 -912 -394 -143 9 -438 86 -516 134 -19 12 -61 35 -94 51 -168 81 -437 345 -520 509 -13 24 -33 61 -46 80 -43 65 -121 297 -139 415 -44 277 16 642 139 845 19 30 43 73 54 95 70 139 331 399 472 470 19 10 54 31 77 46 49 34 268 114 368 135 198 41 537 23 674 -35 37 -16 94 -36 126 -46 124 -36 349 -189 481 -326 68 -72 156 -184 203 -262 43 -70 83 -78 226 -48 50 10 161 27 249 36 135 15 162 21 184 40 40 35 35 87 -17 173 -22 37 -41 73 -41 79 0 38 -210 322 -330 446 -178 186 -494 402 -665 457 -22 7 -74 28 -116 46 -226 99 -692 149 -969 104z M21320 3909 c-74 -4 -840 -7 -1701 -8 -1527 -1 -1567 -1 -1590 -20 -24 -19 -24 -19 -29 -1863 -5 -1800 -5 -1845 14 -1931 20 -87 20 -87 1786 -87 1765 0 1765 0 1778 65 16 84 16 519 1 565 -23 64 61 61 -1459 60 -865 -1 -1386 3 -1397 9 -48 25 -55 44 -63 188 -15 238 -16 665 -2 690 31 57 -46 54 1428 54 1472 -1 1402 -3 1440 54 15 24 17 56 17 293 0 266 0 266 -27 289 -15 13 -37 23 -49 23 -12 0 -636 2 -1387 3 -1307 2 -1366 3 -1392 20 -40 27 -39 23 -40 456 0 431 0 428 55 461 31 19 63 20 1420 20 1527 0 1433 -4 1456 61 15 44 15 519 0 553 -21 46 -70 54 -259 45z M14548 3809 c-27 -15 -35 -37 -58 -150 -12 -57 -30 -135 -42 -174 -11 -38 -33 -131 -49 -205 -16 -74 -40 -178 -54 -230 -14 -52 -34 -142 -46 -200 -11 -58 -31 -139 -44 -180 -12 -41 -37 -148 -55 -238 -17 -90 -40 -189 -51 -220 -11 -31 -29 -104 -40 -162 -10 -58 -30 -148 -44 -200 -14 -52 -34 -138 -46 -190 -12 -52 -41 -174 -64 -270 -24 -96 -50 -214 -59 -261 -9 -47 -25 -112 -36 -143 -11 -32 -35 -135 -54 -229 -19 -95 -42 -192 -51 -217 -9 -25 -27 -99 -40 -165 -13 -66 -31 -151 -39 -190 -9 -38 -16 -96 -16 -128 0 -57 0 -57 1947 -55 1946 3 1946 3 1965 68 20 74 27 515 8 565 -22 58 52 56 -1533 55 -799 0 -1462 0 -1474 0 -68 1 -79 72 -34 219 16 53 43 166 60 251 17 86 39 181 50 213 11 32 32 118 46 192 14 73 39 180 55 237 17 57 37 142 45 190 9 48 24 116 35 150 23 78 53 206 74 319 9 47 25 112 36 143 10 31 35 138 55 237 19 99 44 202 55 228 10 27 28 100 40 162 29 154 55 260 81 333 25 71 21 108 -15 131 -30 20 -206 70 -277 80 -30 4 -96 16 -148 26 -103 21 -157 23 -183 8z"/>
+    </g>
+  </svg>
+  <div class="credit">by Viktoria Syuzyova</div>
+</div>
+
+<div class="as-sticker"><img src="/assets/brand/logos/gateway-to-the-world-b1.png" alt="Gateway to the World B1"></div>
+
+<script src="/assets/sticker-data.js"></script>
+<script src="/assets/sticker-logic.js"></script>
+<script>
+const COURSE_NAME = "Gateway to the World B1";
+const WEB3FORMS_ACCESS_KEY = "8af30ecf-0d8b-4e1f-aa4b-2b3b76fe8234";
+const PAGE_LABELS = ["Start","Vocabulary","Grammar","Use of English","Listening","Reading","Writing","Finish"];
+let current = 0;
+
+function buildDots(){
+  const wrap = document.getElementById('pageDots');
+  PAGE_LABELS.forEach((label,i)=>{
+    const d = document.createElement('div'); d.className='page-dot'; d.textContent = i+1; d.title = label;
+    d.onclick = ()=>showPage(i); wrap.appendChild(d);
+  });
+}
+function showPage(n){
+  const pages = document.querySelectorAll('.page');
+  document.querySelectorAll('audio[data-audio]').forEach(a=>a.pause());
+  current = Math.max(0, Math.min(pages.length-1, n));
+  pages.forEach((p,i)=>p.classList.toggle('active', i===current));
+  document.getElementById('progressFill').style.width = `${(current+1)/pages.length*100}%`;
+  document.getElementById('progressLabel').textContent = `Page ${current+1} / ${pages.length}`;
+  document.querySelectorAll('.page-dot').forEach((d,i)=>d.classList.toggle('active', i===current));
+  (function(){ var sa = document.getElementById('scrollArea'); if(sa) sa.scrollTo({top:0, behavior:'smooth'}); })();
+  scheduleSave();
+}
+function nextPage(){ showPage(current+1); }
+function prevPage(){ showPage(current-1); }
+
+document.addEventListener('click', function(e){
+  const mc = e.target.closest('.mcq .opt');
+  if(mc){
+    const group = mc.closest('.mcq');
+    group.querySelectorAll('.opt').forEach(o=>o.classList.remove('chosen','correct','wrong'));
+    mc.classList.add('chosen');
+    scheduleSave();
+  }
+});
+
+// ---------- scoring / submit ----------
+function normalize(s){ return (s||'').trim().toLowerCase().replace(/[’‘'"`]/g,'').replace(/[.,?!;:]/g,'').replace(/\s+/g,' ').trim(); }
+function exTitle(el){
+  const card = el.closest('.card');
+  const h2 = card ? card.querySelector('h2') : null;
+  if(!h2) return '';
+  const n = h2.querySelector('.badge-num');
+  return (n ? 'Ex ' + n.textContent.trim() + ' ' : '') + h2.textContent.replace(/^\d+/,'').trim();
+}
+function itemContext(el){
+  const item = el.closest('.item');
+  if(item){
+    const q = item.querySelector('p.q');
+    if(q){
+      const clone = q.cloneNode(true);
+      clone.querySelectorAll('.mcq').forEach(x=>x.replaceWith('___'));
+      clone.querySelectorAll('input').forEach(x=>x.replaceWith('___'));
+      const txt = clone.textContent.replace(/\s+/g,' ').trim();
+      if(txt) return txt.slice(0,110);
+    }
+    const gn = item.querySelector('.gn');
+    if(gn) return 'gap ' + gn.textContent.trim();
+  }
+  const p = el.closest('p, .passage');
+  if(p){ const gs=[...p.querySelectorAll('input.fib')]; const i=gs.indexOf(el)+1; if(gs.length>1) return 'gap '+i+' of '+gs.length; }
+  return '';
+}
+function wordCount(s){ const m = (s||'').trim().match(/\S+/g); return m ? m.length : 0; }
+
+window.angleOwnSendFallback = true;   // this page shows its own copy button
+async function submitAll(){
+  const nameInput = document.getElementById('studentName');
+  if(!nameInput.value.trim()){ nameInput.focus(); showPage(0); alert('Please type your name at the top before submitting.'); return; }
+  let correct=0, total=0;
+  const wrongList = [];
+
+  document.querySelectorAll('.fib[data-answer]').forEach(inp=>{
+    total++;
+    let ok;
+    if(inp.dataset.must){ /* whole-sentence correction: required idea present, original mistake gone */
+      const v = normalize(inp.value);
+      ok = v.split(' ').length >= 3 && inp.dataset.must.split(';;').every(rx=>new RegExp(rx).test(v)) && !(inp.dataset.not && new RegExp(inp.dataset.not).test(v));
+    } else {
+      const list = (inp.dataset.answerList || inp.dataset.answer).split('|').map(normalize);
+      ok = list.includes(normalize(inp.value));
+    }
+    inp.classList.toggle('is-correct', ok); inp.classList.toggle('is-wrong', !ok);
+    if(ok) correct++;
+    else wrongList.push(`${exTitle(inp)} — ${itemContext(inp)} → answered "${inp.value.trim()||'(blank)'}", correct "${inp.dataset.answer}"`);
+  });
+
+  document.querySelectorAll('.mcq[data-correct]').forEach(g=>{
+    total++;
+    const chosen = g.querySelector('.opt.chosen');
+    const isRight = chosen && chosen.dataset.val === g.dataset.correct;
+    g.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+    if(isRight){ correct++; chosen.classList.add('correct'); }
+    else {
+      const correctBtn = g.querySelector(`.opt[data-val="${g.dataset.correct}"]`);
+      const said = chosen ? chosen.textContent.trim() : '(not answered)';
+      if(chosen) chosen.classList.add('wrong');
+      wrongList.push(`${exTitle(g)} — ${itemContext(g)} → answered "${said}", correct "${correctBtn ? correctBtn.textContent.trim() : g.dataset.correct}"`);
+    }
+  });
+
+  const essay = (document.getElementById('essay')||{}).value || '';
+  const words = wordCount(essay);
+  const pct = total ? Math.round(correct/total*100) : 0;
+  document.getElementById('resultsPercent').textContent = pct + '%';
+  document.getElementById('resultsFraction').textContent = `${nameInput.value.trim()} — score: ${correct} / ${total}`;
+  document.getElementById('manualNote').textContent = 'Exercise 14 (3 points) and Writing (10 points) are marked by your teacher.';
+  // Mistake breakdown is not shown to the student — it goes to the teacher by email only.
+  document.getElementById('resultsPanel').classList.add('show');
+  renderResultSticker(pct);
+
+  const statusEl = document.getElementById('submitStatus');
+  const checkBtn = document.getElementById('checkBtn');
+  const studentName = nameInput.value.trim();
+  const scoreText = `${correct} / ${total} (${pct}%) auto-checked; Ex 14 (3) and Writing (10) marked by teacher`;
+  const reasons = (document.getElementById('reasons')||{}).value || '';
+  const writingStatus = (words ? `Ex 15 blog post written, ${words} words (task asks for 80-100) - to be marked out of 10` : 'Ex 15 blog post NOT written') + '; ' + (reasons.trim() ? 'Ex 14 reasons written - to be marked out of 3' : 'Ex 14 NOT written');
+  const mistakesText = wrongList.length ? wrongList.join('\n') : 'No mistakes — all auto-checked items correct.';
+  // Plain-text copy of the result: the fallback when the mail service cannot be reached.
+  const reportText = [document.title, 'Student: ' + studentName, 'Score: ' + scoreText, writingStatus, '', 'Ex 14 (reasons):', reasons.trim() || '(empty)', '', 'Ex 15 (blog post):', essay.trim() || '(empty)', '', 'Mistakes:', mistakesText].join('\n');
+  hideCopyResult();
+  statusEl.textContent = 'Sending…';
+  if (checkBtn) checkBtn.disabled = true;
+  let failure = '';
+  try{
+    const fd = new FormData();
+    fd.append('access_key', WEB3FORMS_ACCESS_KEY);
+    fd.append('course', COURSE_NAME);
+    fd.append('subject', (document.title) + ' — ' + studentName);
+    fd.append('lesson', document.title);
+    fd.append('student', studentName);
+    fd.append('score', scoreText);
+    fd.append('result_tier', getResultTier(pct).label);
+    fd.append('writing_status', writingStatus);
+    fd.append('ex14_reasons', reasons.trim() || '(empty)');
+    fd.append('writing', essay.trim() || '(empty)');
+    fd.append('mistakes', mistakesText);
+    fd.append('timestamp', new Date().toISOString());
+    const controller = ('AbortController' in window) ? new AbortController() : null;
+    const timer = controller ? setTimeout(()=>controller.abort(), 30000) : null;
+    let response;
+    try{
+      response = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Accept':'application/json'}, body: fd, signal: controller ? controller.signal : undefined });
+    } catch(e){
+      failure = (e && e.angleDelivery === 'server') ? 'server:' + e.angleStatus : 'network';
+    } finally { if (timer) clearTimeout(timer); }
+    if (!failure){
+      let delivery = null;
+      try{ delivery = await response.json(); } catch(_){ /* not JSON: e.g. a block or error page */ }
+      if (!response.ok || !delivery || delivery.success !== true) failure = 'server:' + response.status;
+    }
+    if (!failure){
+      statusEl.textContent = 'Sent to your teacher ✓';
+    }
+  } catch(e){
+    failure = failure || 'page';
+  }
+  if (checkBtn) checkBtn.disabled = false;
+  if (failure){
+    statusEl.textContent = failure === 'network'
+      ? 'Not sent: this browser could not reach the result service. Your answers are saved on this device. Try again on Wi-Fi or in another browser, or copy your result and send it to your teacher in Telegram.'
+      : 'Not sent: the result service did not accept it (' + failure.replace('server:','code ') + '). Your answers are saved on this device. Try again later, or copy your result and send it to your teacher in Telegram.';
+    showCopyResult(reportText);
+  }
+  scheduleSave();
+}
+
+// ---------- copy result when sending fails ----------
+function hideCopyResult(){ const b=document.getElementById('copyResultBtn'); if(b) b.hidden=true; }
+function showCopyResult(text){
+  let b=document.getElementById('copyResultBtn');
+  if(!b){
+    b=document.createElement('button'); b.type='button'; b.id='copyResultBtn'; b.className='btn'; b.style.marginTop='8px';
+    document.getElementById('submitStatus').insertAdjacentElement('afterend', b);
+  }
+  b.textContent='📋 Copy my result'; b.hidden=false;
+  b.onclick=async ()=>{
+    let ok=false;
+    try{ await navigator.clipboard.writeText(text); ok=true; }catch(_){
+      const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+      try{ ok=document.execCommand('copy'); }catch(__){} ta.remove();
+    }
+    b.textContent = ok ? '✓ Copied — paste it in Telegram' : 'Copy did not work — please take a screenshot';
+  };
+}
+
+// ---------- progress persistence ----------
+const PROGRESS_KEY = 'angle_progress::gwb1-unit2-test';
+let isRestoring = false;
+let saveTimer = null;
+function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveProgress, 400); }
+function updateWc(){ const e=document.getElementById('essay'), w=document.getElementById('wc'); if(e&&w) w.textContent = wordCount(e.value)+' words'; }
+
+function saveProgress(){
+  if(isRestoring) return;
+  try{
+    const state = { savedAt: new Date().toISOString(), page: current };
+    state.name = document.getElementById('studentName')?.value || '';
+    state.fib = [...document.querySelectorAll('.fib')].map(el=>el.value);
+    state.mcq = [...document.querySelectorAll('.mcq')].map(g=>{
+      const chosen = g.querySelector('.opt.chosen');
+      return chosen ? chosen.dataset.val : null;
+    });
+    state.essay = document.getElementById('essay')?.value || '';
+    state.reasons = document.getElementById('reasons')?.value || '';
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(state));
+    showSavedIndicator();
+  } catch(e){ /* localStorage unavailable */ }
+}
+function showSavedIndicator(){
+  const el = document.getElementById('saveIndicator');
+  if(!el) return;
+  el.textContent = '✓ Saved ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  el.classList.add('show');
+  clearTimeout(showSavedIndicator._t);
+  showSavedIndicator._t = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+function restoreProgress(){
+  let raw; try{ raw = localStorage.getItem(PROGRESS_KEY); } catch(e){ return; }
+  if(!raw) return;
+  let state; try{ state = JSON.parse(raw); } catch(e){ return; }
+  isRestoring = true;
+
+  if(state.name){ const ni = document.getElementById('studentName'); if(ni) ni.value = state.name; }
+  const fibs = document.querySelectorAll('.fib');
+  (state.fib||[]).forEach((v,i)=>{ if(fibs[i] && v) fibs[i].value = v; });
+  const mcqGroups = document.querySelectorAll('.mcq');
+  (state.mcq||[]).forEach((val,i)=>{
+    if(val==null) return;
+    const g = mcqGroups[i]; if(!g) return;
+    const btn = g.querySelector(`.opt[data-val="${val}"]`);
+    if(btn){ g.querySelectorAll('.opt').forEach(o=>o.classList.remove('chosen')); btn.classList.add('chosen'); }
+  });
+  if(state.essay){ const e=document.getElementById('essay'); if(e) e.value = state.essay; updateWc(); }
+  if(state.reasons){ const e=document.getElementById('reasons'); if(e) e.value = state.reasons; }
+
+  const hasContent = state.fib?.some(v=>v) || state.mcq?.some(v=>v!=null) || state.essay || state.reasons;
+  if(hasContent){
+    const note = document.getElementById('restoreNote');
+    if(note){
+      const when = state.savedAt ? new Date(state.savedAt).toLocaleString() : '';
+      document.getElementById('restoreNoteText').textContent = `We found saved answers from ${when || 'an earlier session'} — they've been filled back in.`;
+      note.hidden = false;
+    }
+  }
+  if(typeof state.page === 'number') showPage(state.page);
+  isRestoring = false;
+}
+function clearProgress(){
+  if(!confirm('This will erase all your saved answers on this device. Continue?')) return;
+  try{ localStorage.removeItem(PROGRESS_KEY); }catch(e){}
+  location.reload();
+}
+document.addEventListener('input', e=>{ if(e.target.matches('input.fib, #studentName, #essay, #reasons')){ if(e.target.id==='essay') updateWc(); scheduleSave(); } });
+
+buildDots();
+showPage(0);
+restoreProgress();
+
+</script>
+</body>
+</html>
