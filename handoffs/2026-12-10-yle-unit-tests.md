@@ -14,8 +14,8 @@
 
 **Фоны** — из `C:\Users\vikto\Downloads\фото обложки`: headphones.jpg (AS2), aedrian-salazar (кроссовки, AS3), alyona-chipchikova (ч/б старая улица, AS5).
 
-**Назначение (assignWorksheet, kind classwork, дата = срок):** Starters st1–st2 на 24.12; Movers mo1–mo2 и Flyers fl1–fl5 на 15.12. requestId `test-as2-u3-2026-12-24`, `test-as3-u9-2026-12-15`, `test-as5-u2-2026-12-15`; записи найдены в трекере.
+**Назначение (assignWorksheet):** тест пишут дома (уточнение Виктории 10.12) — kind homework, дата урока 10.12; срок Starters st1–st2 — 24.12, Movers mo1–mo2 и Flyers fl1–fl5 — 15.12. Сначала было назначено как classwork, исправлено через updateExtra (kind, date) и сверено в трекере. requestId `test-as2-u3-2026-12-24`, `test-as3-u9-2026-12-15`, `test-as5-u2-2026-12-15`; записи найдены в трекере.
 
 **QA:** Playwright — все верные 27/27, 68/68, 65/65; одна ошибка попадает в mistakes; шапка 124 px (380) / 94 px (1100); без горизонтальной прокрутки; фон 0.5. Аудио на слух не сверялось.
 
-**Не сделано:** локальные копии в папках юнитов на компьютере — доступ к `Courses/Academy Stars` не выдан в этой сессии.
+**Локально:** `Courses/Academy Stars/AS2/unit 3/test/`, `AS3/unit 9/test/`, `AS5/unit 2/test/` — index.html, img/, audio/, source/ (PDF теста; для AS5 и ключ — не публиковать).
