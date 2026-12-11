@@ -34,7 +34,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/pages-media-cache
-          key: pages-media-${{ runner.os }}-${{ hashFiles('.github/scripts/optimize-pages-media.mjs', '.github/workflows/pages.yml') }}-${{ hashFiles('_site/**/*.mp3', '_site/**/*.mp4', '_site/assets/brand/**/*.png', '_site/assets/brand/**/*.svg') }}
+          key: pages-media-${{ runner.os }}-${{ hashFiles('.github/scripts/optimize-pages-media.mjs', '.github/workflows/pages.yml') }}-${{ hashFiles('_site/**/*.mp3', '_site/**/*.mp4', '_site/**/*.jpg', '_site/**/*.jpeg', '_site/assets/brand/**/*.png', '_site/assets/brand/**/*.svg') }}
           restore-keys: pages-media-${{ runner.os }}-${{ hashFiles('.github/scripts/optimize-pages-media.mjs', '.github/workflows/pages.yml') }}-
 
       - name: Подготовить медиа для GitHub Pages

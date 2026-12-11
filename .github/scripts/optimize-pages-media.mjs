@@ -112,6 +112,31 @@ async function shrinkSticker({ file, size }) {
   }
 }
 
+async function shrinkBackground({ file, size }) {
+  const original = (await probe(file)).streams[0];
+  if (!original?.width || !original.height) return 0;
+  const output = file + '.pages-temp.jpg';
+  try {
+    await exec('ffmpeg', [
+      '-nostdin', '-v', 'error', '-y', '-i', file, '-frames:v', '1',
+      '-vf', "scale=w='min(iw,1920)':h='min(ih,1920)':force_original_aspect_ratio=decrease:flags=lanczos",
+      '-q:v', '3', '-threads', '1', '-update', '1', output,
+    ]);
+    const result = await fs.stat(output);
+    if (result.size >= size * 0.9) return 0;
+    const image = (await probe(output)).streams[0];
+    if (Math.abs(image.width / image.height - original.width / original.height) > 0.01) return 0;
+    await fs.rename(output, file);
+    console.log(`Saved ${size - result.size} bytes: ${path.relative(root, file)}`);
+    return size - result.size;
+  } catch (error) {
+    console.warn(`Keeping original ${path.relative(root, file)}: ${error.message}`);
+    return 0;
+  } finally {
+    await fs.rm(output, { force: true });
+  }
+}
+
 async function optimizeCached(entry, optimize) {
   if (!cache) return optimize(entry);
   const { file, size } = entry;
@@ -181,7 +206,10 @@ const artwork = files.filter(({ file, size }) => {
 }).sort((a, b) => b.size - a.size);
 const media = files.filter(({ file, size }) => size >= minCandidate && formats.has(path.extname(file).toLowerCase()))
   .sort((a, b) => b.size - a.size);
-for (const [candidates, optimize] of [[artwork, shrinkSticker], [media, shrink]]) {
+const backgrounds = files.filter(({ file, size }) =>
+  size >= 300_000 && /^(bg(?:-photo)?|background)\.jpe?g$/i.test(path.basename(file))
+).sort((a, b) => b.size - a.size);
+for (const [candidates, optimize] of [[backgrounds, shrinkBackground], [artwork, shrinkSticker], [media, shrink]]) {
   for (let index = 0; index < candidates.length && remaining > target; index += 4) {
     const savings = await Promise.all(candidates.slice(index, index + 4).map(entry => optimizeCached(entry, optimize)));
     remaining -= savings.reduce((total, bytes) => total + bytes, 0);
