@@ -1,3 +1,8 @@
+/* Compat for older phones (iOS < 16, old Android WebView): AbortSignal.timeout, crypto.randomUUID, Array.prototype.at. */
+(()=>{try{if(window.AbortController&&window.AbortSignal&&typeof AbortSignal.timeout!=='function'){AbortSignal.timeout=ms=>{const c=new AbortController();setTimeout(()=>{try{c.abort();}catch(_){}},ms);return c.signal;};}}catch(_){}
+try{const C=window.crypto;if(C&&typeof C.randomUUID!=='function'){C.randomUUID=()=>{const b=new Uint8Array(16);if(C.getRandomValues)C.getRandomValues(b);else for(let i=0;i<16;i++)b[i]=Math.random()*256|0;b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>(x+256).toString(16).slice(1));return h.slice(0,4).join('')+'-'+h.slice(4,6).join('')+'-'+h.slice(6,8).join('')+'-'+h.slice(8,10).join('')+'-'+h.slice(10).join('');};}}catch(_){}
+if(!Array.prototype.at){Object.defineProperty(Array.prototype,'at',{value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return this[n];},configurable:true,writable:true});}
+if(!String.prototype.at){Object.defineProperty(String.prototype,'at',{value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return this[n];},configurable:true,writable:true});}})();
 /* Homework cards: stable parts, personal links, partial submission and teacher review. */
 (()=>{'use strict';
 const API='https://script.google.com/macros/s/AKfycbxL4zwd1hopnl_97A_vknNYZJeMhzDa2_wIojqTjAcIiZsgbKVDRWzPXT8xqyv61U30Rg/exec';

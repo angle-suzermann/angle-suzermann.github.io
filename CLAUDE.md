@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Карточки ДЗ 11.12: [не отправлялись со старых телефонов — `crypto.randomUUID`/`AbortSignal.timeout` без поддержки в Safari < 15.4/16; совместимость добавлена в homework-submit (review15), homework-photos (v=3), student-picker (v=4); Flyers 10.12 назначена верно, dryRun OK для всех](handoffs/2026-12-11-homework-old-phones.md).
+
 Карточки ДЗ 15–22.12 (11.12): [Movers 17.12 (Unit 10 WB p.102 + Phonics schwa), Flyers 15.12 (Review 1 PB pp.32–33 + голосовое) и 17.12 (Unit 3 WB p.28 + голосовое, ссылка на Unit 2 Test); в Movers 15.12 — Unit 9 Test и Wordwall, в Starters 17.12 — Wordwall; назначены, dryRun OK](handoffs/2026-12-11-yle-homework-cards-15-22-dec.md).
 
 ЕГЭ, индивидуальная ученица (10.12): [домашка 04–10.12 принята с комментариями, личный фидбек 10.12 опубликован, «Работа над ошибками · 10.12» (gerund/infinitive, conditionals 0–2, эссе 38) опубликована и назначена (срок 17.12)](handoffs/2026-12-10-ege-individual-feedback-1012.md). Продолжает заметку 03.12.
