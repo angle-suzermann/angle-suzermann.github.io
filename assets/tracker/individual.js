@@ -183,12 +183,8 @@ async function flush(){
   if(flushing)return;flushing=true;setSync('busy','Saving…');
   try{while(pending.length){
     const op=pending[0];
-    // Week labels are calculated from dates; legacy queued labels must not block saves.
-    if(op.a==='setTask'&&op.field==='week'){
-      const key=QK+'.obsoleteWeeks',archive=LS.get(key,[]);
-      archive.push({at:new Date().toISOString(),op});
-      localStorage.setItem(key,JSON.stringify(archive)); // fail closed if backup cannot be saved
-    }else await writeQueuedTask(op);
+    // Week labels are derived from dates. Old label writes need no server write or local archive.
+    if(!(op.a==='setTask'&&op.field==='week'))await writeQueuedTask(op);
     pending.shift();LS.set(QK,pending)
   }saveError='';setSync('ok','Saved');scheduleIndividualRewards();$('#sync').removeAttribute('title')}
   catch(e){saveError=e.message||String(e);setSync('err','Не сохранено ('+pending.length+') ⓘ');$('#sync').title=saveError;$('#sync').style.cursor='pointer';toast('Не удалось сохранить: '+saveError);setTimeout(flush,8000)}
