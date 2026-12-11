@@ -29,13 +29,30 @@ jobs:
       - name: Собрать сайт
         run: node build.mjs
 
+      - name: Восстановить кэш медиа
+        id: media-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/pages-media-cache
+          key: pages-media-${{ runner.os }}-${{ hashFiles('.github/scripts/optimize-pages-media.mjs', '.github/workflows/pages.yml') }}-${{ hashFiles('_site/**/*.mp3', '_site/**/*.mp4', '_site/assets/brand/**/*.png', '_site/assets/brand/**/*.svg') }}
+          restore-keys: pages-media-${{ runner.os }}-${{ hashFiles('.github/scripts/optimize-pages-media.mjs', '.github/workflows/pages.yml') }}-
+
       - name: Подготовить медиа для GitHub Pages
+        env:
+          PAGES_MEDIA_CACHE: ${{ runner.temp }}/pages-media-cache
         run: |
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
             sudo apt-get update
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
           node .github/scripts/optimize-pages-media.mjs
+
+      - name: Сохранить кэш медиа
+        if: steps.media-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/pages-media-cache
+          key: ${{ steps.media-cache.outputs.cache-primary-key }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -51,4 +68,4 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
         with:
-          timeout: 1200000
+          timeout: 600000

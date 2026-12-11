@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,6 +8,8 @@ import { promisify } from 'node:util';
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL('../../_site/', import.meta.url));
 const budget = 940_000_000;
+const target = 800_000_000;
+const cache = process.env.PAGES_MEDIA_CACHE;
 const minCandidate = 500_000;
 const formats = new Set(['.mp4', '.mp3']);
 const stickers = new Set(['worksheet-stickers', 'rewards', 'eggdog-rings']);
@@ -109,6 +112,63 @@ async function shrinkSticker({ file, size }) {
   }
 }
 
+async function optimizeCached(entry, optimize) {
+  if (!cache) return optimize(entry);
+  const { file, size } = entry;
+  const ext = path.extname(file).toLowerCase();
+  const svg = ext === '.png' ? file.replace(/\.png$/i, '.svg') : null;
+  const wrapper = svg && await fs.readFile(svg).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return null;
+  });
+  const digest = createHash('sha256').update(cacheVersion).update(ext);
+  const fileDigest = createHash('sha256');
+  for await (const chunk of (await fs.open(file)).createReadStream()) fileDigest.update(chunk);
+  digest.update(fileDigest.digest());
+  if (wrapper) digest.update(wrapper);
+  const key = path.join(cache, digest.digest('hex'));
+  const cached = await fs.readdir(key).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return null;
+  });
+  if (cached) {
+    const optimized = path.join(key, 'media');
+    let savings = size - (await fs.stat(optimized)).size;
+    await fs.copyFile(optimized, file);
+    if (wrapper && cached.includes('wrapper.svg')) {
+      const updated = await fs.readFile(path.join(key, 'wrapper.svg'));
+      await fs.writeFile(svg, updated);
+      savings += wrapper.length - updated.length;
+    }
+    cacheHits++;
+    return savings;
+  }
+  const savings = await optimize(entry);
+  if (savings > 0) {
+    const temporary = await fs.mkdtemp(path.join(cache, '.tmp-'));
+    try {
+      await fs.copyFile(file, path.join(temporary, 'media'));
+      if (wrapper) {
+        const updated = await fs.readFile(svg);
+        if (!wrapper.equals(updated)) await fs.writeFile(path.join(temporary, 'wrapper.svg'), updated);
+      }
+      await fs.rename(temporary, key).catch(error => {
+        if (!['EEXIST', 'ENOTEMPTY'].includes(error.code)) throw error;
+      });
+    } finally {
+      await fs.rm(temporary, { recursive: true, force: true });
+    }
+  }
+  return savings;
+}
+
+let cacheHits = 0;
+const cacheVersion = cache && createHash('sha256')
+  .update(await fs.readFile(fileURLToPath(import.meta.url)))
+  .update((await exec('ffmpeg', ['-version'])).stdout)
+  .digest();
+if (cache) await fs.mkdir(cache, { recursive: true });
+
 const files = await listFiles(root);
 const before = files.reduce((total, entry) => total + entry.size, 0);
 let remaining = before;
@@ -120,8 +180,8 @@ const artwork = files.filter(({ file, size }) => {
 const media = files.filter(({ file, size }) => size >= minCandidate && formats.has(path.extname(file).toLowerCase()))
   .sort((a, b) => b.size - a.size);
 for (const [candidates, optimize] of [[artwork, shrinkSticker], [media, shrink]]) {
-  for (let index = 0; index < candidates.length && remaining > budget; index += 4) {
-    const savings = await Promise.all(candidates.slice(index, index + 4).map(optimize));
+  for (let index = 0; index < candidates.length && remaining > target; index += 4) {
+    const savings = await Promise.all(candidates.slice(index, index + 4).map(entry => optimizeCached(entry, optimize)));
     remaining -= savings.reduce((total, bytes) => total + bytes, 0);
   }
 }
@@ -133,4 +193,5 @@ if (JSON.stringify(beforePaths) !== JSON.stringify(afterPaths)) {
   throw new Error('Media optimization changed the published file paths');
 }
 console.log('GitHub Pages size: ' + before + ' → ' + finalSize + ' bytes (' + final.length + ' files, budget ' + budget + ')');
+console.log('Optimized media restored from cache: ' + cacheHits);
 if (finalSize > budget) throw new Error('GitHub Pages build exceeds its size budget');
