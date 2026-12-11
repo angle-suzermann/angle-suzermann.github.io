@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+ЕГЭ, индивидуальная ученица (11.12): [неделя 07–11.12 — урок 11.12 не состоялся; «Работа над ошибками · 11.12» опубликована и назначена (n=49, срок 16.12), личный фидбек и отчёт для родителей опубликованы (Reports 82–83); из отчёта убрана фраза о созвоне; скачивание через трекер ещё не проверено](handoffs/2026-12-11-ege-individual-week-07-11-12.md). Продолжает заметку 04.12.
+
 Карточки ДЗ 11.12: [не отправлялись со старых телефонов — `crypto.randomUUID`/`AbortSignal.timeout` без поддержки в Safari < 15.4/16; совместимость добавлена в homework-submit (review15), homework-photos (v=3), student-picker (v=4); Flyers 10.12 назначена верно, dryRun OK для всех](handoffs/2026-12-11-homework-old-phones.md).
 
 Карточки ДЗ 15–22.12 (11.12): [Movers 17.12 (Unit 10 WB p.102 + Phonics schwa), Flyers 15.12 (Review 1 PB pp.32–33 + голосовое) и 17.12 (Unit 3 WB p.28 + голосовое, ссылка на Unit 2 Test); в Movers 15.12 — Unit 9 Test и Wordwall, в Starters 17.12 — Wordwall; назначены, dryRun OK](handoffs/2026-12-11-yle-homework-cards-15-22-dec.md).
