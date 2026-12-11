@@ -583,6 +583,23 @@ function render(){
 /* ---------- events ---------- */
 const find=s=>{const [bi,n]=s.split('|');const b=P().blocks[+bi];return{b,t:b.tasks.find(x=>x.n===+n)}};
 const setF=(b,t,field,value)=>{const identity={task:t.task,link:t.link};t[field]=value;if(field!=='week')send({a:'setTask',plan:P().id,block:b.name,n:t.n,field,value,identity})};
+function moveTaskDates(block,tasks,date){
+  if(!D.moveTaskDates){
+    tasks.forEach(task=>{if((task.date||'')!==date)setF(block,task,'date',date)});
+    return true;
+  }
+  const dates=dateParts(date).map(trackerDateISO);
+  if(dates.some(value=>!value)){toast('Укажите даты в календаре.');return false}
+  const next=dates.join(' · ');
+  const targets=tasks.filter(task=>(task.date||'')!==next);
+  if(targets.length){
+    send({a:'moveTaskDates',requestId:crypto.randomUUID(),plan:P().id,block:block.name,date:next,
+      targets:targets.map(task=>({n:Number(task.n),uid:task.uid||'',task:task.task||'',link:task.link||'',date:task.date||''}))});
+    targets.forEach(task=>{task.date=next});
+  }
+  return true;
+}
+
 function mkTask(b,o){const t={n:(b.tasks.reduce((m,x)=>Math.max(m,x.n),0)||0)+1,week:autoWeek(o.date)||o.week||'',date:o.date||'',when:'',unit:'',task:cleanTaskTitle(o.task),mode:'',link:o.link||'',points:o.points==null?5:o.points,status:'',note:'',kind:o.kind||'homework',suggested:''};
   b.tasks.push(t);send({a:'addTask',plan:P().id,block:b.name,task:t});return t}
 document.addEventListener('click',e=>{
@@ -610,8 +627,8 @@ document.addEventListener('click',e=>{
   if(blockSave&&!STUDENT){
     const box=blockSave.closest('[data-block-form]'),b=P().blocks[Number(blockSave.dataset.blockSave)];if(!b)return;
     const date=readDates(box,'block-new-date');if(!date){toast('Укажите новую дату блока.');return}
-    b.tasks.forEach(task=>{if((task.date||'')!==date)setF(b,task,'date',date)});
-    ui.blockEdit=null;ui.gedit=null;render();toast('Даты изменены у всех заданий блока.');return;
+    if(!moveTaskDates(b,b.tasks,date))return;
+    ui.blockEdit=null;ui.gedit=null;render();toast(live?'Сохраняем даты заданий…':'Даты изменены у всех заданий блока.');return;
   }
   const blockDelete=e.target.closest('[data-block-delete]');
   if(blockDelete&&!STUDENT){
@@ -665,11 +682,11 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-gcancel]')){ui.gedit=null;render();return}
   const gs=e.target.closest('[data-gsave]');
   if(gs){const box=gs.closest('[data-ge]'),[bi,k]=box.dataset.ge.split('|'),b=P().blocks[+bi],key=decodeURIComponent(k);
-    const date=readDates(box,'gd'),week=autoWeek(date);
+    const date=readDates(box,'gd');
     const targets=b.tasks.filter(t=>gKey(t)===key);
     if(targets.length>1&&targets.some(t=>(t.date||'')!==date)&&!confirm('Изменить даты всех '+targets.length+' заданий этой группы? Для одного задания нажмите «Task date» в его строке.'))return;
-    targets.forEach(t=>{if((t.week||'')!==week)setF(b,t,'week',week);if((t.date||'')!==date)setF(b,t,'date',date)});
-    ui.gedit=null;toast('Saved');render();return}
+    if(!moveTaskDates(b,targets,date))return;
+    ui.gedit=null;toast(live?'Сохраняем даты заданий…':'Даты обновлены');render();return}
   const gd=e.target.closest('[data-gdel]');
   if(gd){const [bi,k]=gd.closest('[data-ge]').dataset.ge.split('|'),b=P().blocks[+bi],key=decodeURIComponent(k),del=b.tasks.filter(t=>gKey(t)===key);
     if(!confirm('Delete all '+del.length+' tasks of this block? This cannot be undone.'))return;
@@ -735,12 +752,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[d
       if(!live&&!STUDENT)d=await initialRequest;
       else{
         const {loadWithPreview}=await import('/assets/tracker/loading.js?v=2');
-        d=await loadWithPreview({identity:['individual',STUDENT?'student':'teacher',STUDENT?QP.get('a'):cfg.url,STUDENT?QP.get('p'):cfg.token,WANT,INDIVIDUAL_CORE_PILOT?'core':'full',PARENT?'parent':'student'],load:()=>initialRequest,preview:data=>{D={reportsDeferred:data.reportsDeferred===true,reports:data.reports||[],plans:newestFirst((data.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};render();}});
+        d=await loadWithPreview({identity:['individual',STUDENT?'student':'teacher',STUDENT?QP.get('a'):cfg.url,STUDENT?QP.get('p'):cfg.token,WANT,INDIVIDUAL_CORE_PILOT?'core':'full',PARENT?'parent':'student'],load:()=>initialRequest,preview:data=>{D={moveTaskDates:data.moveTaskDates===true,reportsDeferred:data.reportsDeferred===true,reports:data.reports||[],plans:newestFirst((data.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};render();}});
       }
     }finally{clearTimeout(slow)}
     d.plans=d.plans||[];
     if(live&&!STUDENT)for(const np of (window.TRACKER_NEW_PLANS||[]))if(!d.plans.some(p=>p.id===np.id)){d.plans.push({id:np.id,student:np.student,title:np.title,key:'',blocks:[]});send({a:'addPlan',id:np.id,student:np.student,title:np.title,folder:np.folder||''})}
-    D={reportsDeferred:d.reportsDeferred===true,reports:d.reports||[],plans:newestFirst((d.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};
+    D={moveTaskDates:d.moveTaskDates===true,reportsDeferred:d.reportsDeferred===true,reports:d.reports||[],plans:newestFirst((d.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};
     setSync(live||STUDENT?'ok':'','');$('#syncTxt').textContent=live||STUDENT?'Synced':'Demo';
     if(!PARENT&&(live||STUDENT)){queueReady=true;flush()}
   }catch(e){if(e.previewShown){setSync('err','Offline · saved copy');if(!PARENT){queueReady=true;flush()}return}$('#view').innerHTML=`<div class="card empty"><b>Could not load data.</b><br>${esc(e.message)}${STUDENT?'':'<br><br>Check the URL and token in ⚙.'}${retryBtn}</div>`;setSync('err','Offline');return}
