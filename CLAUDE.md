@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Карточки ДЗ 15–22.12 (11.12): [Movers 17.12 (Unit 10 WB p.102 + Phonics schwa), Flyers 15.12 (Review 1 PB pp.32–33 + голосовое) и 17.12 (Unit 3 WB p.28 + голосовое, ссылка на Unit 2 Test); в Movers 15.12 — Unit 9 Test и Wordwall, в Starters 17.12 — Wordwall; назначены, dryRun OK](handoffs/2026-12-11-yle-homework-cards-15-22-dec.md).
+
 ЕГЭ, индивидуальная ученица (10.12): [домашка 04–10.12 принята с комментариями, личный фидбек 10.12 опубликован, «Работа над ошибками · 10.12» (gerund/infinitive, conditionals 0–2, эссе 38) опубликована и назначена (срок 17.12)](handoffs/2026-12-10-ege-individual-feedback-1012.md). Продолжает заметку 03.12.
 
 ЕГЭ 10.12: [essay-38 («Путешествие», задание 38, classwork) приведён к формату прототипа — Apercu, карточки с тенью, eyebrow и h2 вместо плашек и h1, колонка 980; задания и сохранение не менялись; локальная копия обновлена](handoffs/2026-12-10-ege-essay38-prototype-format.md).
