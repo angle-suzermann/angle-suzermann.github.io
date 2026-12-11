@@ -11,10 +11,10 @@ permissions:
   pages: write
   id-token: write
 
-# Если запушили дважды подряд — публикуем последнее, предыдущее отменяем.
+# Завершаем текущую публикацию, из ожидающих GitHub оставляет последнюю.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
