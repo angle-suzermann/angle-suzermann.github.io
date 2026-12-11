@@ -37,10 +37,11 @@ const st=await (await fetch(STRUCTURE_URL)).json();
   async write(op){LS.set('angleTracker.demo',{courses:Object.fromEntries(Object.entries(D.courses).map(([c,v])=>[c,{phonics:v.phonics,extras:v.extras,units:v.units}])),progress:D.progress,act:D.act||[],mee:D.mee||[],reports:D.reports||[]})}
 };
 const Sheets={
-  async load(){
+  async load(view){
     const url=new URL(cfg.url);
     url.searchParams.set('token',cfg.token);
     if(LOCK)url.searchParams.set('course',LOCK);
+    if(view)url.searchParams.set('view',view);
     const r=await fetchT(url.href);
     const j=await r.json(); if(!j.ok) throw new Error(j.error||'load failed'); return j.data;
   },
@@ -73,9 +74,9 @@ const ParentStore={
 const baseStore=PARENT?ParentStore:(live?Sheets:Demo);
 let lastGroupReadAt=null,initialGroupReadPending=true;
 const Store={
-  async load(){
+  async load(view){
     if(baseStore===Demo)return b1DevelopingStructure(await baseStore.load());
-    const [data,structure]=await Promise.all([baseStore.load(),fetchT(STRUCTURE_URL).then(r=>{if(!r.ok)throw new Error('Could not load course structure');return r.json()})]);
+    const [data,structure]=await Promise.all([baseStore.load(view),fetchT(STRUCTURE_URL).then(r=>{if(!r.ok)throw new Error('Could not load course structure');return r.json()})]);
     // Keep an offline/failed deletion hidden on reload until its queued write succeeds.
     for(const op of PARENT?[]:pending){
       if(op.a!=='updateExtra'||op.field!=='purpose'||!String(op.value||'').startsWith(EXTRA_DELETED_PREFIX))continue;
@@ -105,6 +106,26 @@ const Store={
   },
   write(op){return baseStore.write(op)}
 };
+let groupDetailsRequest=null;
+function ensureGroupDetails(){
+  if(!D.groupCore)return Promise.resolve(true);
+  if(!groupDetailsRequest){
+    groupDetailsRequest=Sheets.load('groupDetails').then(details=>{
+      if(!D.groupCore)return true;
+      if(!Array.isArray(details.homework))throw new Error('Invalid group details');
+      Object.assign(D,details,{groupCore:false});
+      return true;
+    }).catch(()=>false).finally(()=>{groupDetailsRequest=null;});
+  }
+  return groupDetailsRequest;
+}
+function openWithGroupDetails(action){
+  if(!D.groupCore){action();return;}
+  ensureGroupDetails().then(ok=>{
+    if(ok){if(!extraDrafts.size)render();action();}
+    else toast('Подробности не загрузились. Нажмите ещё раз.');
+  });
+}
 let pending=LS.get('angleTracker.queue',[]);
 const groupQueueKey='angleTracker.queue';
 const groupWriteField=op=>({setStatus:'status',setUnitActive:'active',setPhonicsDate:'date',updateExtra:'value'})[op.a];
@@ -614,7 +635,7 @@ function renderParent(){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const reportButton=e.target.closest('[data-show-report]');
-  if(reportButton){openReport(reportButton.dataset.showReport);return}
+  if(reportButton){openWithGroupDetails(()=>openReport(reportButton.dataset.showReport));return}
   if(e.target.closest('[data-hidett]')){const t=$('#ttools');if(t)t.style.display='none';toast('Tools hidden. Close and reopen the card to show them again');return}
   const pb=e.target.closest('[data-photo]');
   if(pb){const box=pb.closest('[data-photofor]'),st4=C().students.find(x=>x.id===box.dataset.photofor),hw=box.querySelector('[data-phw]').value.trim(),pc=box.querySelector('[data-ppct]').value;
@@ -655,7 +676,7 @@ document.addEventListener('click',e=>{
     ui.student=sd.dataset.stud;render();
     document.querySelectorAll('#view .matrix,#view .sel').forEach((el,i)=>{if(scrollers[i]){el.scrollLeft=scrollers[i].left;el.scrollTop=scrollers[i].top;}});
     window.scrollTo(x,y);return}
-  const cd=e.target.closest('[data-card]');if(cd){openCard(cd.dataset.card);return}
+  const cd=e.target.closest('[data-card]');if(cd){openWithGroupDetails(()=>openCard(cd.dataset.card));return}
   const extraDelete=e.target.closest('[data-extra-delete]');
   if(extraDelete){
     if(PARENT)return;
@@ -699,11 +720,11 @@ document.addEventListener('change',e=>{
   else if(!live)$('#banner').innerHTML='<div class="banner">Demo data. Nothing is saved to Google Sheets. Open ⚙ to connect your sheet.</div>';
   try{
     $('#view').innerHTML='<div class="card tracker-loading" role="status"><b>Загружаем задания…</b><p>Подключаемся к таблице. Сохранённые данные появятся сразу, если они есть на этом устройстве.</p></div>';setSync('busy','Loading…');const slow=setTimeout(()=>setSync('busy','Still loading…'),6000);try{
-      const initialRequest=Store.load();initialRequest.catch(()=>{});
+      const initialRequest=Store.load(live&&!PARENT&&LOCK?'groupCore':undefined);initialRequest.catch(()=>{});
       if(!live&&!PARENT)D=await initialRequest;
       else{
-        const {loadWithPreview}=await import('/assets/tracker/loading.js?v=2');
-        D=await loadWithPreview({identity:['group',PARENT?'parent':'teacher',PARENT?QP.get('a'):cfg.url,PARENT?QP.get('p'):cfg.token,LOCK],load:()=>initialRequest,preview:d=>{D=d;if(PARENT)renderParent();else render();}});
+        const {loadWithPreview}=await import('/assets/tracker/loading.js?v=3');
+        D=await loadWithPreview({identity:['group',PARENT?'parent':'teacher',PARENT?QP.get('a'):cfg.url,PARENT?QP.get('p'):cfg.token,LOCK],indexedCache:!PARENT&&!!LOCK,load:()=>initialRequest,preview:d=>{D=d;if(PARENT)renderParent();else render();}});
       }
     }finally{initialGroupReadPending=false;clearTimeout(slow)}
     setSync(live?'ok':'','' );$('#syncTxt').textContent=live?'Synced':'Demo';
@@ -712,7 +733,18 @@ document.addEventListener('change',e=>{
     if(e.previewShown){setSync('err','Offline · saved copy');return}
     $('#view').innerHTML=`<div class="card empty"><b>Could not load data.</b><br>${esc(e.message)}${PARENT?"":"<br><br>Check the URL and token in ⚙."}${retryBtn}</div>`;setSync('err','Offline');return}
   if(PARENT)renderParent();else render();
+  if(D.groupCore)queueGroupDetails();
 })();
+
+function queueGroupDetails(){
+  setTimeout(async()=>{
+    if(!D.groupCore)return;
+    if(extraDrafts.size||flushing||document.querySelector('dialog[open]')){queueGroupDetails();return;}
+    if(await ensureGroupDetails()){
+      if(!extraDrafts.size&&!document.querySelector('dialog[open]'))render();
+    }else if(D.groupCore)setTimeout(queueGroupDetails,15000);
+  },1000);
+}
 
 document.addEventListener('input',e=>{const f=e.target.closest('[data-xf]');if(!f)return;const draft=extraDrafts.get(extraDraftKey(f.closest('[data-x]').dataset.x));if(draft)draft[f.dataset.xf]=f.dataset.xf==='points'?(+f.value||0):f.value});
 
