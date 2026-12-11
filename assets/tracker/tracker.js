@@ -46,7 +46,7 @@ const Sheets={
   },
   async write(op){
     const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...op,token:cfg.token})});
-    const j=await r.json(); if(!j.ok) throw new Error(j.error||'save failed');
+    const j=await r.json(); if(!j.ok) throw Object.assign(new Error(j.error||'save failed'),{response:j});
   }
 };
 const QP=new URLSearchParams(location.search);
@@ -106,18 +106,106 @@ const Store={
   write(op){return baseStore.write(op)}
 };
 let pending=LS.get('angleTracker.queue',[]);
+const groupQueueKey='angleTracker.queue';
+const groupWriteField=op=>({setStatus:'status',setUnitActive:'active',setPhonicsDate:'date',updateExtra:'value'})[op.a];
+const groupWriteValue=op=>op.a==='setUnitActive'?(op.active?'yes':''):String(op[groupWriteField(op)]??'');
+function groupWriteTarget(op){
+  if(op.a==='setStatus')return op.scope==='ex'?[op.course,'extra',op.item]:[op.course,op.student,op.scope,op.course==='B1'&&['sec4','sec6'].includes(op.item)?'sec4/sec6':op.item];
+  if(op.a==='updateExtra'||op.a==='addExtra')return [op.course,'extra',op.id||op.extra.id];
+  if(groupWriteField(op))return [op.course,op.a,op.unit??op.id];
+  return null;
+}
+const groupWriteKey=op=>JSON.stringify(groupWriteTarget(op));
+function groupQueueUi(){
+  const conflicts=pending.filter(op=>op.groupConflict).length;
+  const sync=$('#sync');
+  sync.querySelector('[data-group-conflict]')?.remove();
+  if(!conflicts)return;
+  setSync('err','Конфликты: '+conflicts);
+  const button=document.createElement('button');
+  button.type='button';button.className='btn ghost';button.dataset.groupConflict='';
+  button.textContent='Разрешить конфликт';
+  button.onclick=resolveGroupConflict;
+  sync.append(button);
+}
+async function groupConflictChoice(mine,server,details,allowMine=true){
+  return new Promise(resolve=>{
+    const dialog=document.createElement('dialog');
+    dialog.className='sheet';
+    const title=document.createElement('h2');title.textContent='Разрешить конфликт';
+    title.id='group-conflict-title';dialog.setAttribute('aria-labelledby',title.id);
+    const body=document.createElement('p');body.style.whiteSpace='pre-wrap';
+    body.textContent=details+'\nМоя версия: '+mine+'\nНа сервере: '+server;
+    dialog.append(title,body);
+    const action=(label,value)=>{
+      const button=document.createElement('button');
+      button.type='button';button.className='btn ghost';button.textContent=label;
+      button.onclick=()=>dialog.close(value);
+      dialog.append(button);
+      return button;
+    };
+    action('Применить мою версию','mine').disabled=!allowMine;
+    action('Оставить версию с сервера','server');
+    action('Закрыть','');
+    dialog.onclose=()=>{const value=dialog.returnValue;dialog.remove();resolve(value);};
+    document.body.append(dialog);dialog.showModal();
+  });
+}
+let resolvingGroupConflict=false,refreshResolvedGroup=false;
+async function resolveGroupConflict(){
+  if(resolvingGroupConflict||flushing||homeworkReviewSaving)return;
+  const op=pending.find(op=>op.groupConflict);
+  if(!op)return;
+  resolvingGroupConflict=true;
+  try{
+    const conflict=op.groupConflict;
+    const choice=await groupConflictChoice(groupWriteValue(op)||'—',conflict.missing?'Запись отсутствует':conflict.current||'—',groupWriteTarget(op).join(' · '),!conflict.missing);
+    if(!choice||!pending.includes(op))return;
+    const index=pending.indexOf(op);
+    if(choice==='mine'){
+      op.expectedGroupValue=conflict.current;
+      delete op.groupConflict;
+    }else{
+      pending.splice(index,1);
+      const next=pending.slice(index).find(item=>groupWriteKey(item)===groupWriteKey(op)&&item.a===op.a&&item.item===op.item&&item.field===op.field);
+      if(next&&!conflict.missing&&String(next.expectedGroupValue)===groupWriteValue(op))next.expectedGroupValue=conflict.current;
+    }
+    LS.set(groupQueueKey,pending);
+    refreshResolvedGroup=true;
+  }finally{resolvingGroupConflict=false;}
+  await flush();
+}
 async function send(op){
   if(!live){await Demo.write(op);return}
-  pending.push(op);LS.set('angleTracker.queue',pending);flush();
+  pending.push(op);LS.set(groupQueueKey,pending);flush();
 }
 let flushing=false;
 async function flush(){
-  if(flushing)return;flushing=true;setSync('busy','Saving…');
+  if(flushing||resolvingGroupConflict||homeworkReviewSaving)return;
+  flushing=true;setSync('busy','Saving…');
   try{
-    while(pending.length){await Sheets.write(pending[0]);pending.shift();LS.set('angleTracker.queue',pending)}
-    setSync('ok','Saved');scheduleRewardRefresh();
+    const blocked=new Set();
+    for(let i=0;i<pending.length;){
+      const op=pending[i],key=groupWriteKey(op);
+      if(op.groupConflict){blocked.add(key);i++;continue;}
+      if(blocked.has(key)){i++;continue;}
+      try{
+        await Sheets.write(op);
+        pending.splice(i,1);
+      }catch(error){
+        if(error.response?.code!=='groupConflict')throw error;
+        op.groupConflict=error.response;blocked.add(key);i++;
+      }
+      LS.set(groupQueueKey,pending);
+    }
+    if(!pending.length){
+      setSync('ok','Saved');scheduleRewardRefresh();
+      if(refreshResolvedGroup){
+        try{const fresh=await Store.load();if(!pending.length&&!extraDrafts.size){D=fresh;render();refreshResolvedGroup=false;}}catch{}
+      }
+    }
   }catch(e){setSync('err','Not saved ('+pending.length+')');toast('Could not save: '+e.message+'. Will retry.');setTimeout(flush,8000)}
-  flushing=false;
+  finally{flushing=false;groupQueueUi();}
 }
 
 /* ---------- scoring (same rules as the Excel workbooks) ---------- */
@@ -556,7 +644,7 @@ document.addEventListener('click',e=>{
   if(pt){parentTab=pt.dataset.ptab;renderParent();return}
   const d=e.target.closest('.dot[data-t]');
   if(d){const [c,sid,scope,item,kind]=d.dataset.t.split('\u0001');const k=pk(c,sid,scope,item);const current=st(c,sid,scope,item),nv=next(current,kind);
-    for(const t of b1DevelopingTargets(c,{scope,item})){const key=pk(c,sid,t.scope,t.item);if(current!=='N/A'&&st(c,sid,t.scope,t.item)==='N/A')continue;if(nv)D.progress[key]=nv;else delete D.progress[key];send({a:'setStatus',course:c,student:sid,...t,status:nv});}
+    for(const t of b1DevelopingTargets(c,{scope,item})){const key=pk(c,sid,t.scope,t.item),expectedGroupValue=D.progress[key]||'';if(current!=='N/A'&&expectedGroupValue==='N/A')continue;if(nv)D.progress[key]=nv;else delete D.progress[key];send({a:'setStatus',course:c,student:sid,...t,status:nv,expectedGroupValue});}
     const y=window.scrollY,tx=$('.matrix')?.scrollLeft,ty=$('.matrix')?.scrollTop;render();window.scrollTo(0,y);const m=$('.matrix');if(m){m.scrollLeft=tx;m.scrollTop=ty}
     return}
   const co=e.target.closest('[data-course]');if(co){ui.course=co.dataset.course;ui.tab='u1';ui.student=null;render();return}
@@ -573,16 +661,17 @@ document.addEventListener('click',e=>{
     if(PARENT)return;
     const x=C().extras.find(x=>x.id===extraDelete.dataset.extraDelete);if(!x||extraDeleted(x))return;
     if(!confirm('Удалить задание «'+(x.topic||x.link||'Без названия')+'»? Оно исчезнет из списка и расчёта баллов.'))return;
-    x.purpose=EXTRA_DELETED_PREFIX+(x.purpose||'');
+    const expectedGroupValue=x.purpose||'';
+    x.purpose=EXTRA_DELETED_PREFIX+expectedGroupValue;
     extraDrafts.delete(extraDraftKey(x.id));
-    send({a:'updateExtra',course:ui.course,id:x.id,field:'purpose',value:x.purpose});
+    send({a:'updateExtra',course:ui.course,id:x.id,field:'purpose',value:x.purpose,expectedGroupValue});
     render();toast('Задание удалено');return;
   }
   const extraEdit=e.target.closest('[data-extra-edit]');
   if(extraEdit){const x=C().extras.find(x=>x.id===extraEdit.dataset.extraEdit);if(x){extraDrafts.set(extraDraftKey(x.id),{...x});render()}return}
   const extraSave=e.target.closest('[data-extra-save]');
   if(extraSave){const box=extraSave.closest('[data-x]'),x=C().extras.find(x=>x.id===box.dataset.x);if(!x)return;
-    box.querySelectorAll('[data-xf]').forEach(inp=>{const field=inp.dataset.xf,value=field==='points'?Math.max(0,+inp.value||0):inp.value;if(String(x[field]??'')!==String(value)){x[field]=value;send({a:'updateExtra',course:ui.course,id:x.id,field,value})}});
+    box.querySelectorAll('[data-xf]').forEach(inp=>{const field=inp.dataset.xf,value=field==='points'?Math.max(0,+inp.value||0):inp.value,expectedGroupValue=x[field]??'';if(String(expectedGroupValue)!==String(value)){x[field]=value;send({a:'updateExtra',course:ui.course,id:x.id,field,value,expectedGroupValue})}});
     extraDrafts.delete(extraDraftKey(x.id));render();return;
   }
   if(e.target.id==='addExtra'){
@@ -596,9 +685,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const a=e.target.closest('[data-active]');
-  if(a){const n=+a.dataset.active,u=C().units.find(x=>x.n===n);u.active=a.checked;send({a:'setUnitActive',course:ui.course,unit:n,active:a.checked});render();return}
+  if(a){const n=+a.dataset.active,u=C().units.find(x=>x.n===n),expectedGroupValue=u.active?'yes':'';u.active=a.checked;send({a:'setUnitActive',course:ui.course,unit:n,active:a.checked,expectedGroupValue});render();return}
   const p=e.target.closest('[data-pdate]');
-  if(p){const l=C().phonics.find(x=>x.id===p.dataset.pdate);l.date=p.value;send({a:'setPhonicsDate',course:ui.course,id:l.id,date:l.date});render();return}
+  if(p){const l=C().phonics.find(x=>x.id===p.dataset.pdate),expectedGroupValue=l.date||'';l.date=p.value;send({a:'setPhonicsDate',course:ui.course,id:l.id,date:l.date,expectedGroupValue});render();return}
   const f=e.target.closest('[data-xf]');
   if(f){const id=f.closest('[data-x]').dataset.x,x=C().extras.find(z=>z.id===id),fld=f.dataset.xf;
     const draft=extraDrafts.get(extraDraftKey(id));if(draft)draft[fld]=fld==='points'?(+f.value||0):f.value;}
@@ -739,7 +828,7 @@ async function reviewHomeworkClick(button){
  if(homeworkReviewSaving||pending.length||flushing){message.textContent='Дождитесь сохранения предыдущих изменений.';return;}
  const record=(D.homework||[]).find(r=>String(r.id)===box.dataset.homework);
  if(!record)return;
- const version=Number(box.dataset.hwVersion);
+ let version=Number(box.dataset.hwVersion);
  const decisions=[...box.querySelectorAll('[data-hw-part]')].flatMap(p=>{const select=p.querySelector('[data-hw-part-decision]'),note=p.querySelector('[data-hw-part-note]');const status=select.value||((note.value!==note.dataset.originalNote&&['confirmed','returned'].includes(p.dataset.hwOriginalStatus))?p.dataset.hwOriginalStatus:'');return status?[{partId:p.dataset.hwPart,status,note:note.value,targets:[...p.querySelector('[data-hw-targets]').selectedOptions].flatMap(o=>b1DevelopingTargets(record.course,JSON.parse(o.value)).filter(t=>st(record.course,String(record.studentId),t.scope,t.item)!=='N/A'))}]:[];});
  if(!decisions.length){message.textContent='Выберите решение хотя бы для одной части.';return;}if(decisions.some(d=>d.status==='confirmed'&&!d.targets.length)){message.textContent='Для принимаемых частей выберите пункты трекера.';return;}
  const buttons=box.querySelectorAll('button');
@@ -749,19 +838,35 @@ async function reviewHomeworkClick(button){
  message.textContent='Сохраняем…';
  try{
    let result;
-   try{
+   const writeReview=async()=>{
      const response=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'reviewHomework',token:cfg.token,id:record.id,expectedVersion:version,saveBindings:box.querySelector('[data-hw-save-bindings]').checked,includeReviewState:true,decisions}),signal:AbortSignal.timeout(45000)});
-     result=await response.json();
+     return response.json();
+   };
+   try{
+     result=await writeReview();
    }catch(_){
      message.textContent='Ответ задержался. Проверяем, сохранилось ли решение…';
      try{
        const review=await readHomeworkReview(record.id);
        if(matchesHomeworkReview(review.homework,version,decisions))result={ok:true,review};
-       else if(Number(review.homework.version)>version){
-         applyHomeworkReview(review,record);updateHomeworkReviewItem(box,record.id);toast('Карточка изменилась. Проверьте сохранённые решения.');return;
-       }
+       else if(Number(review.homework.version)>version)result={ok:false,code:'homeworkReviewConflict',review};
      }catch(_){}
      if(!result){message.textContent='Сохранение не подтверждено. Нажмите «Обновить» и проверьте статус перед повтором.';return;}
+   }
+   while(result.code==='homeworkReviewConflict'&&result.review){
+     const review=result.review;
+     const parts=homeworkPartsOf(review.homework);
+     const statuses={confirmed:'Принято',returned:'На доработку',pending:'Ждёт проверки',not_sent:'Не отправлено'};
+     const describe=part=>part.partId+' · '+(statuses[part.status]||part.status)+(part.note?' · '+part.note:'');
+     const serverParts=decisions.map(decision=>parts.find(part=>part.partId===decision.partId));
+     const choice=await groupConflictChoice(decisions.map(describe).join('\n'),serverParts.map(part=>part?describe(part):'Часть отсутствует').join('\n'),record.title,serverParts.every(Boolean));
+     if(!choice){message.textContent='Выбор отменён. Изменения ожидают проверки.';return;}
+     if(choice==='server'){
+       applyHomeworkReview(review,record);updateHomeworkReviewItem(box,record.id);toast('Загружена версия с сервера.');return;
+     }
+     version=Number(review.homework.version)||1;
+     message.textContent='Сохраняем выбранную версию…';
+     result=await writeReview();
    }
    if(!result.ok){message.textContent=result.error||'Не удалось сохранить проверку.';return;}
    if(!result.review){message.textContent='Проверка сохранена. Нажмите «Обновить», чтобы увидеть новые статусы.';return;}
@@ -771,7 +876,7 @@ async function reviewHomeworkClick(button){
    const saved=seconds?'Проверка сохранена за '+seconds+' с.':'Проверка сохранена.';
    toast(result.rewardError?saved+' '+result.rewardError:saved);
  }catch(_){message.textContent='Обновите список, чтобы проверить статус заявки.';}
- finally{homeworkReviewSaving=false;buttons.forEach(b=>b.disabled=false);}
+ finally{homeworkReviewSaving=false;buttons.forEach(b=>b.disabled=false);if(pending.length)flush();}
 }
 function homeworkAssignmentsFor(s){return (D.homeworkAssignments||[]).filter(a=>a.course===ui.course&&String(a.studentId)===String(s.id));}
 function homeworkLinkFor(x,s){return homeworkAssignmentsFor(s).find(a=>homeworkCanonical(a.url)===homeworkCanonical(x.link))?.accessUrl||x.link;}
