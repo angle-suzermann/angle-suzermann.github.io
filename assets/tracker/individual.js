@@ -206,6 +206,7 @@ document.addEventListener('click',e=>{
 });
 // Narrow repair for the verified Safari queue from 3 November; never infer arbitrary rows.
 async function writeQueuedTask(op){
+  if(op.a==='setTask'&&op.uid)return Store.write(op);
   if(!STUDENT&&op.a==='setTask'&&op.field==='n')return writeQueuedOrder(op);
   const legacyStatus=op.a==='setTask'&&op.plan==='ege-ulyana'&&op.block==='Block 3'&&Number(op.n)===17.75&&op.field==='status'&&['','In progress'].includes(op.value);
   if(!STUDENT&&op.a==='setTask'&&(op.identity||legacyStatus))return writeQueuedField(op,legacyStatus);
@@ -582,7 +583,8 @@ function render(){
 
 /* ---------- events ---------- */
 const find=s=>{const [bi,n]=s.split('|');const b=P().blocks[+bi];return{b,t:b.tasks.find(x=>x.n===+n)}};
-const setF=(b,t,field,value)=>{const identity={task:t.task,link:t.link};t[field]=value;if(field!=='week')send({a:'setTask',plan:P().id,block:b.name,n:t.n,field,value,identity})};
+const taskUid=t=>(D.stableTaskIds||STUDENT)?t.uid||'':'';
+const setF=(b,t,field,value)=>{const identity={task:t.task,link:t.link};t[field]=value;if(field!=='week')send({a:'setTask',plan:P().id,block:b.name,n:t.n,uid:taskUid(t),field,value,identity})};
 function moveTaskDates(block,tasks,date){
   if(!D.moveTaskDates){
     tasks.forEach(task=>{if((task.date||'')!==date)setF(block,task,'date',date)});
@@ -600,7 +602,7 @@ function moveTaskDates(block,tasks,date){
   return true;
 }
 
-function mkTask(b,o){const t={n:(b.tasks.reduce((m,x)=>Math.max(m,x.n),0)||0)+1,week:autoWeek(o.date)||o.week||'',date:o.date||'',when:'',unit:'',task:cleanTaskTitle(o.task),mode:'',link:o.link||'',points:o.points==null?5:o.points,status:'',note:'',kind:o.kind||'homework',suggested:''};
+function mkTask(b,o){const t={uid:D.stableTaskIds?'task-'+crypto.randomUUID():'',n:(b.tasks.reduce((m,x)=>Math.max(m,x.n),0)||0)+1,week:autoWeek(o.date)||o.week||'',date:o.date||'',when:'',unit:'',task:cleanTaskTitle(o.task),mode:'',link:o.link||'',points:o.points==null?5:o.points,status:'',note:'',kind:o.kind||'homework',suggested:''};
   b.tasks.push(t);send({a:'addTask',plan:P().id,block:b.name,task:t});return t}
 document.addEventListener('click',e=>{
   if(e.target.closest('button[data-plan-assessment]')){openPlanAssessment(P());return}
@@ -635,7 +637,7 @@ document.addEventListener('click',e=>{
     const pl=P(),b=pl.blocks[Number(blockDelete.dataset.blockDelete)];if(!b)return;
     if(!confirm('Удалить весь блок «'+b.name+'» и все '+b.tasks.length+' заданий? Отменить удаление в трекере нельзя.'))return;
     pl.blocks=pl.blocks.filter(x=>x!==b);ui.blockEdit=null;ui.gedit=null;ui.tab=null;
-    b.tasks.forEach(task=>send({a:'deleteTask',plan:pl.id,block:b.name,n:task.n}));render();toast('Блок заданий удалён.');return;
+    b.tasks.forEach(task=>send({a:'deleteTask',plan:pl.id,block:b.name,n:task.n,uid:taskUid(task)}));render();toast('Блок заданий удалён.');return;
   }
   const pn=e.target.closest('[data-plan]');if(pn){ui.plan=pn.dataset.plan;ui.tab=null;ui.review=false;render();return}
   if(e.target.closest('[data-review]')){ui.review=!ui.review;render();return}
@@ -645,7 +647,7 @@ document.addEventListener('click',e=>{
     if(STUDENT){
       if(t.status==='✓'||t.status==='N/A')return;
       const v=t.suggested?'':today();t.suggested=v;
-      send({a:'suggest',plan:P().id,block:b.name,n:t.n,value:v});
+      send({a:'suggest',plan:P().id,block:b.name,n:t.n,uid:taskUid(t),value:v});
       toast(v?'Sent to your teacher for checking':'Suggestion removed');render();return}
     if(t.suggested&&t.status!=='✓'){setF(b,t,'status','✓');setF(b,t,'suggested','');render();return}   // confirm
     const cycle=t.kind==='classwork'?['','In progress','✓','N/A']:['','✓','N/A'];const nx=cycle[(cycle.indexOf(t.status||'')+1)%cycle.length];setF(b,t,'status',nx);if(nx==='✓'&&t.suggested)setF(b,t,'suggested','');render();return}
@@ -674,7 +676,7 @@ document.addEventListener('click',e=>{
     ui.tedit=null;toast('Saved');render();return}
   const td=e.target.closest('[data-tdel]');
   if(td){const {b,t}=find(td.closest('[data-te]').dataset.te);if(!confirm('Delete this task? This cannot be undone.'))return;
-    b.tasks=b.tasks.filter(x=>x!==t);send({a:'deleteTask',plan:P().id,block:b.name,n:t.n});
+    b.tasks=b.tasks.filter(x=>x!==t);send({a:'deleteTask',plan:P().id,block:b.name,n:t.n,uid:taskUid(t)});
     if(!b.tasks.length){P().blocks=P().blocks.filter(x=>x!==b);ui.tab=null}
     ui.tedit=null;toast('Task deleted');render();return}
   const ge=e.target.closest('[data-gedit]');
@@ -690,7 +692,7 @@ document.addEventListener('click',e=>{
   const gd=e.target.closest('[data-gdel]');
   if(gd){const [bi,k]=gd.closest('[data-ge]').dataset.ge.split('|'),b=P().blocks[+bi],key=decodeURIComponent(k),del=b.tasks.filter(t=>gKey(t)===key);
     if(!confirm('Delete all '+del.length+' tasks of this block? This cannot be undone.'))return;
-    del.forEach(t=>send({a:'deleteTask',plan:P().id,block:b.name,n:t.n}));b.tasks=b.tasks.filter(t=>gKey(t)!==key);
+    del.forEach(t=>send({a:'deleteTask',plan:P().id,block:b.name,n:t.n,uid:taskUid(t)}));b.tasks=b.tasks.filter(t=>gKey(t)!==key);
     if(!b.tasks.length){P().blocks=P().blocks.filter(x=>x!==b);ui.tab=null}
     ui.gedit=null;toast('Deleted');render();return}
   if(e.target.closest('[data-addopen]')){ui.addOpen=!ui.addOpen;render();const i=$('#ntTask');if(i)i.focus();return}
@@ -752,12 +754,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[d
       if(!live&&!STUDENT)d=await initialRequest;
       else{
         const {loadWithPreview}=await import('/assets/tracker/loading.js?v=2');
-        d=await loadWithPreview({identity:['individual',STUDENT?'student':'teacher',STUDENT?QP.get('a'):cfg.url,STUDENT?QP.get('p'):cfg.token,WANT,INDIVIDUAL_CORE_PILOT?'core':'full',PARENT?'parent':'student'],load:()=>initialRequest,preview:data=>{D={moveTaskDates:data.moveTaskDates===true,reportsDeferred:data.reportsDeferred===true,reports:data.reports||[],plans:newestFirst((data.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};render();}});
+        d=await loadWithPreview({identity:['individual',STUDENT?'student':'teacher',STUDENT?QP.get('a'):cfg.url,STUDENT?QP.get('p'):cfg.token,WANT,INDIVIDUAL_CORE_PILOT?'core':'full',PARENT?'parent':'student'],load:()=>initialRequest,preview:data=>{D={stableTaskIds:data.stableTaskIds===true,moveTaskDates:data.moveTaskDates===true,reportsDeferred:data.reportsDeferred===true,reports:data.reports||[],plans:newestFirst((data.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};render();}});
       }
     }finally{clearTimeout(slow)}
     d.plans=d.plans||[];
     if(live&&!STUDENT)for(const np of (window.TRACKER_NEW_PLANS||[]))if(!d.plans.some(p=>p.id===np.id)){d.plans.push({id:np.id,student:np.student,title:np.title,key:'',blocks:[]});send({a:'addPlan',id:np.id,student:np.student,title:np.title,folder:np.folder||''})}
-    D={moveTaskDates:d.moveTaskDates===true,reportsDeferred:d.reportsDeferred===true,reports:d.reports||[],plans:newestFirst((d.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};
+    D={stableTaskIds:d.stableTaskIds===true,moveTaskDates:d.moveTaskDates===true,reportsDeferred:d.reportsDeferred===true,reports:d.reports||[],plans:newestFirst((d.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};
     setSync(live||STUDENT?'ok':'','');$('#syncTxt').textContent=live||STUDENT?'Synced':'Demo';
     if(!PARENT&&(live||STUDENT)){queueReady=true;flush()}
   }catch(e){if(e.previewShown){setSync('err','Offline · saved copy');if(!PARENT){queueReady=true;flush()}return}$('#view').innerHTML=`<div class="card empty"><b>Could not load data.</b><br>${esc(e.message)}${STUDENT?'':'<br><br>Check the URL and token in ⚙.'}${retryBtn}</div>`;setSync('err','Offline');return}
@@ -799,7 +801,7 @@ function moveTrackerTask(sourceKey,targetKey,after){
   while(b.tasks.some(x=>x.n===rank)&&rank>low&&rank<high)rank=low+(rank-low)/2;
   if(!(rank>low&&rank<high)){toast('Не удалось изменить порядок: обновите страницу.');return}
   const old=t.n;t.n=rank;b.tasks.sort((a,c)=>a.n-c.n);ui.tedit=null;
-  send({a:'setTask',plan:P().id,block:b.name,n:old,field:'n',value:rank,identity:{task:t.task,link:t.link}});
+  send({a:'setTask',plan:P().id,block:b.name,n:old,uid:taskUid(t),field:'n',value:rank,identity:{task:t.task,link:t.link}});
   render();toast('Порядок заданий сохранён');
   document.querySelector(`[data-task-drag="${sourceKey.split('|')[0]}|${rank}"]`)?.focus({preventScroll:true});
 }
