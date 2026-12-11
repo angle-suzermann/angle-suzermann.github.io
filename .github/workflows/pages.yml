@@ -29,6 +29,14 @@ jobs:
       - name: Собрать сайт
         run: node build.mjs
 
+      - name: Подготовить медиа для GitHub Pages
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          node .github/scripts/optimize-pages-media.mjs
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
