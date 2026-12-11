@@ -152,8 +152,10 @@ async function optimizeCached(entry, optimize) {
         const updated = await fs.readFile(svg);
         if (!wrapper.equals(updated)) await fs.writeFile(path.join(temporary, 'wrapper.svg'), updated);
       }
-      await fs.rename(temporary, key).catch(error => {
-        if (!['EEXIST', 'ENOTEMPTY'].includes(error.code)) throw error;
+      await fs.rename(temporary, key).catch(async error => {
+        if (!['EEXIST', 'ENOTEMPTY', 'EPERM'].includes(error.code)) throw error;
+        // Two published paths can refer to the same media and SVG contents.
+        await fs.access(path.join(key, 'media')).catch(() => { throw error; });
       });
     } finally {
       await fs.rm(temporary, { recursive: true, force: true });
