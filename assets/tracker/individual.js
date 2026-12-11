@@ -108,16 +108,101 @@ const StudentStore={
 };
 const Store=STUDENT?StudentStore:(live?Sheets:Demo);
 const QK=STUDENT?'angleTracker.iqueueS':'angleTracker.iqueue';
-let pending=LS.get(QK,[]);
+let queueDb;
+let pending=[];
+let unstored=[];
+let flushing=false;
+let retryTimer;
+let saveError='';
+let queueReady=false;
+let persisting;
+
+function openQueue(){
+  if(!queueDb)queueDb=new Promise((resolve,reject)=>{
+    const request=indexedDB.open('angleTracker.individualWrites',1);
+    request.onupgradeneeded=()=>{
+      const db=request.result;
+      db.createObjectStore('writes',{autoIncrement:true}).createIndex('queue','queue');
+      db.createObjectStore('migrations');
+    };
+    request.onsuccess=()=>{
+      const db=request.result;
+      db.onversionchange=()=>{db.close();queueDb=null};
+      resolve(db);
+    };
+    request.onerror=()=>reject(request.error);
+    request.onblocked=()=>reject(new Error('Хранилище правок занято другой вкладкой.'));
+  }).catch(error=>{queueDb=null;throw error});
+  return queueDb;
+}
+
+async function queueTransaction(names,mode,run){
+  const db=await openQueue();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(names,mode);
+    let result;
+    tx.oncomplete=()=>resolve(result);
+    tx.onabort=()=>reject(tx.error||new Error('Локальная запись прервана.'));
+    run(tx,value=>{result=value});
+  });
+}
+
+async function migrateQueue(){
+  let legacy=null;
+  try{legacy=localStorage.getItem(QK)}catch{}
+  if(!legacy)return;
+  const ops=JSON.parse(legacy);
+  if(!Array.isArray(ops))throw new Error('Старую очередь правок не удалось прочитать.');
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(legacy));
+  const fingerprint=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+  await queueTransaction(['writes','migrations'],'readwrite',tx=>{
+    const migrations=tx.objectStore('migrations');
+    const previous=migrations.get(QK);
+    previous.onsuccess=()=>{
+      if(previous.result===fingerprint)return;
+      const writes=tx.objectStore('writes');
+      for(const op of ops)writes.add({queue:QK,op});
+      migrations.put(fingerprint,QK);
+    };
+  });
+  // Remove only the legacy copy that was committed to IndexedDB.
+  try{if(localStorage.getItem(QK)===legacy)localStorage.removeItem(QK)}catch{}
+}
+
+function readQueue(){
+  return queueTransaction(['writes'],'readonly',(tx,done)=>{
+    const entries=[];
+    const request=tx.objectStore('writes').index('queue').openCursor(QK);
+    request.onsuccess=()=>{
+      const cursor=request.result;
+      if(!cursor){done(entries);return}
+      entries.push({id:cursor.primaryKey,op:cursor.value.op});
+      cursor.continue();
+    };
+  });
+}
+
 async function send(op){
   if(!live&&!STUDENT){await Demo.write();return}
-  pending.push(op);LS.set(QK,pending);flush();
+  // The form can mutate its task again before the transaction completes.
+  unstored.push(JSON.parse(JSON.stringify(op)));
+  setSync('busy','Saving…');
+  persistQueue().catch(()=>{});
+  if(queueReady)flush();
 }
-let flushing=false;
-let saveError='';
+
+function hasQueuedWrites(){return pending.length||unstored.length||flushing}
+window.addEventListener('beforeunload',event=>{
+  if(!unstored.length)return;
+  event.preventDefault();
+  event.returnValue='';
+});
+window.addEventListener('online',()=>{if(queueReady)flush()});
 document.addEventListener('click',e=>{
-  if(!e.target.closest('#sync')||!pending.length)return;
-  alert('Ожидают сохранения: '+pending.length+' изменений.\n\n'+(saveError||'Отправка ещё выполняется.')+'\n\nИзменения: '+JSON.stringify(pending.map(op=>Object.fromEntries(Object.entries(op).filter(([k])=>['a','plan','block','n','field','value'].includes(k)))))+'\n\nИзменения остаются в очереди на этом устройстве. Не очищайте данные браузера.');
+  if(!e.target.closest('#sync')||(!saveError&&!hasQueuedWrites()))return;
+  const queued=[...pending.map(entry=>entry.op),...unstored];
+  alert('Ожидают сохранения: '+queued.length+' изменений.\n\n'+(saveError||'Отправка ещё выполняется.')+'\n\nИзменения: '+JSON.stringify(queued.map(op=>Object.fromEntries(Object.entries(op).filter(([k])=>['a','plan','block','n','field','value'].includes(k)))))+
+    (unstored.length?'\n\nЧасть правок пока только в этой вкладке. Оставьте её открытой.':'\n\nНе очищайте данные браузера.'));
 });
 // Narrow repair for the verified Safari queue from 3 November; never infer arbitrary rows.
 async function writeQueuedTask(op){
@@ -130,11 +215,7 @@ async function writeQueuedTask(op){
     const data=await Store.load(),tasks=data.plans.find(p=>p.id===op.plan)?.blocks.find(b=>b.name===op.block)?.tasks||[];
     const matches=tasks.filter(t=>t.n===Number(op.n)+0.5&&t.task===names[op.n]);
     if(tasks.some(t=>t.n===Number(op.n))||matches.length!==1)throw error;
-    const key=QK+'.repairedDates',archive=LS.get(key,[]);
-    archive.push({at:new Date().toISOString(),original:{...op},resolvedN:matches[0].n});
-    localStorage.setItem(key,JSON.stringify(archive));
-    op.n=matches[0].n;localStorage.setItem(QK,JSON.stringify(pending));
-    return await Store.write(op);
+    return await Store.write({...op,n:matches[0].n});
   }
 }
 // Status/date/text edits must follow the task when another device changes its order.
@@ -149,15 +230,9 @@ async function writeQueuedField(op,legacyStatus){
   }
   if(matches.length!==1)throw Error('Не удалось однозначно найти задание. Изменение сохранено в очереди.');
   const target=matches[0];
-  if(Number(target.n)!==Number(op.n)){
-    const key=QK+'.repairedFields',archive=LS.get(key,[]);
-    archive.push({at:new Date().toISOString(),original:{...op},resolvedN:target.n});
-    localStorage.setItem(key,JSON.stringify(archive));
-    op.n=target.n;op.identity={...identity};localStorage.setItem(QK,JSON.stringify(pending));
-  }
   // Also make retries of a completed text/link edit safe after a lost reply.
   if(String(target[op.field]??'')===String(op.value??''))return;
-  return Store.write(op);
+  return Store.write({...op,n:target.n});
 }
 // Order is mutable: verify the task identity against fresh rows before writing a rank.
 async function writeQueuedOrder(op){
@@ -170,25 +245,63 @@ async function writeQueuedOrder(op){
   const target=matches[0];
   if(tasks.some(t=>t!==target&&Number(t.n)===Number(op.value)))throw Error('Место задания уже занято. Изменение сохранено в очереди.');
   if(Number(target.n)===Number(op.value))return; // previous request succeeded; its reply was lost
-  if(Number(target.n)!==Number(op.n)){
-    const key=QK+'.repairedOrder',archive=LS.get(key,[]);
-    archive.push({at:new Date().toISOString(),original:{...op},resolvedN:target.n});
-    localStorage.setItem(key,JSON.stringify(archive));
-    op.n=target.n;op.identity={task:target.task,link:target.link};
-    localStorage.setItem(QK,JSON.stringify(pending));
-  }
-  return Store.write(op);
+  return Store.write({...op,n:target.n});
 }
-async function flush(){
-  if(flushing)return;flushing=true;setSync('busy','Saving…');
-  try{while(pending.length){
-    const op=pending[0];
-    // Week labels are derived from dates. Old label writes need no server write or local archive.
+function persistQueue(){
+  if(!persisting)persisting=(async()=>{
+    await migrateQueue();
+    while(unstored.length){
+      const batch=unstored.slice();
+      await queueTransaction(['writes'],'readwrite',tx=>{
+        const writes=tx.objectStore('writes');
+        for(const op of batch)writes.add({queue:QK,op});
+      });
+      unstored.splice(0,batch.length);
+    }
+  })().finally(()=>{persisting=null});
+  return persisting;
+}
+
+async function drainQueue(){
+  let processed=false;
+  for(;;){
+    await persistQueue();
+    pending=await readQueue();
+    if(unstored.length)continue;
+    if(!pending.length)return processed;
+    setSync('busy','Saving…');
+    const {id,op}=pending[0];
+    // Week labels are derived from dates.
     if(!(op.a==='setTask'&&op.field==='week'))await writeQueuedTask(op);
-    pending.shift();LS.set(QK,pending)
-  }saveError='';setSync('ok','Saved');scheduleIndividualRewards();$('#sync').removeAttribute('title')}
-  catch(e){saveError=e.message||String(e);setSync('err','Не сохранено ('+pending.length+') ⓘ');$('#sync').title=saveError;$('#sync').style.cursor='pointer';toast('Не удалось сохранить: '+saveError);setTimeout(flush,8000)}
-  flushing=false;
+    await queueTransaction(['writes'],'readwrite',tx=>tx.objectStore('writes').delete(id));
+    pending.shift();
+    processed=true;
+  }
+}
+
+async function flush(){
+  if(flushing)return;
+  clearTimeout(retryTimer);
+  flushing=true;
+  let succeeded=false;
+  try{
+    const processed=navigator.locks?await navigator.locks.request(QK,drainQueue):await drainQueue();
+    if(processed||saveError)setSync('ok','Saved');
+    saveError='';
+    $('#sync').removeAttribute('title');
+    if(processed)scheduleIndividualRewards();
+    succeeded=true;
+  }catch(error){
+    saveError=(unstored.length?'Не удалось сохранить правки на этом устройстве. ':'')+(error.message||String(error));
+    setSync('err','Не сохранено ('+(pending.length+unstored.length)+') ⓘ');
+    $('#sync').title=saveError;
+    $('#sync').style.cursor='pointer';
+    toast(saveError);
+    retryTimer=setTimeout(flush,8000);
+  }finally{
+    flushing=false;
+    if(succeeded&&unstored.length)flush();
+  }
 }
 
 /* ---------- scoring: only teacher-confirmed ✓ counts ---------- */
@@ -469,7 +582,7 @@ function render(){
 
 /* ---------- events ---------- */
 const find=s=>{const [bi,n]=s.split('|');const b=P().blocks[+bi];return{b,t:b.tasks.find(x=>x.n===+n)}};
-const setF=(b,t,field,value)=>{const identity={task:t.task,link:t.link};t[field]=value;send({a:'setTask',plan:P().id,block:b.name,n:t.n,field,value,identity})};
+const setF=(b,t,field,value)=>{const identity={task:t.task,link:t.link};t[field]=value;if(field!=='week')send({a:'setTask',plan:P().id,block:b.name,n:t.n,field,value,identity})};
 function mkTask(b,o){const t={n:(b.tasks.reduce((m,x)=>Math.max(m,x.n),0)||0)+1,week:autoWeek(o.date)||o.week||'',date:o.date||'',when:'',unit:'',task:cleanTaskTitle(o.task),mode:'',link:o.link||'',points:o.points==null?5:o.points,status:'',note:'',kind:o.kind||'homework',suggested:''};
   b.tasks.push(t);send({a:'addTask',plan:P().id,block:b.name,task:t});return t}
 document.addEventListener('click',e=>{
@@ -629,8 +742,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[d
     if(live&&!STUDENT)for(const np of (window.TRACKER_NEW_PLANS||[]))if(!d.plans.some(p=>p.id===np.id)){d.plans.push({id:np.id,student:np.student,title:np.title,key:'',blocks:[]});send({a:'addPlan',id:np.id,student:np.student,title:np.title,folder:np.folder||''})}
     D={reportsDeferred:d.reportsDeferred===true,reports:d.reports||[],plans:newestFirst((d.plans||[]).filter(p=>STUDENT||!WANT.length||WANT.includes(p.id)))};
     setSync(live||STUDENT?'ok':'','');$('#syncTxt').textContent=live||STUDENT?'Synced':'Demo';
-    if(!PARENT&&(live||STUDENT)&&pending.length)flush();
-  }catch(e){if(e.previewShown){setSync('err','Offline · saved copy');return}$('#view').innerHTML=`<div class="card empty"><b>Could not load data.</b><br>${esc(e.message)}${STUDENT?'':'<br><br>Check the URL and token in ⚙.'}${retryBtn}</div>`;setSync('err','Offline');return}
+    if(!PARENT&&(live||STUDENT)){queueReady=true;flush()}
+  }catch(e){if(e.previewShown){setSync('err','Offline · saved copy');if(!PARENT){queueReady=true;flush()}return}$('#view').innerHTML=`<div class="card empty"><b>Could not load data.</b><br>${esc(e.message)}${STUDENT?'':'<br><br>Check the URL and token in ⚙.'}${retryBtn}</div>`;setSync('err','Offline');return}
   render();
 document.addEventListener('click',e=>{if(!e.target.closest('[data-reward-manual]')||!live||STUDENT)return;const pl=P();window.AngleManualReward?.open({students:[{id:pl.id,name:pl.student}],course:'plan',url:cfg.url,token:cfg.token,onSaved:scheduleIndividualRewards});});
 })();
@@ -733,12 +846,12 @@ document.addEventListener('click',async e=>{
 });
 
 let individualRewardTimer;
-function scheduleIndividualRewards(){if(!live||!P()?.rewards)return;clearTimeout(individualRewardTimer);individualRewardTimer=setTimeout(async()=>{if(pending.length||flushing){scheduleIndividualRewards();return;}try{const fresh=await Store.load();for(const plan of D.plans){const server=fresh.plans.find(p=>p.id===plan.id);if(server?.rewards){plan.rewards=server.rewards;window.AngleRewards?.refresh(plan.rewards);}}}catch{}},700);}
+function scheduleIndividualRewards(){if(!live||!P()?.rewards)return;clearTimeout(individualRewardTimer);individualRewardTimer=setTimeout(async()=>{if(hasQueuedWrites()){scheduleIndividualRewards();return;}try{const fresh=await Store.load();for(const plan of D.plans){const server=fresh.plans.find(p=>p.id===plan.id);if(server?.rewards){plan.rewards=server.rewards;window.AngleRewards?.refresh(plan.rewards);}}}catch{}},700);}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-reward-sync]');if(!b||!live||STUDENT||b.disabled)return;
  let status=document.querySelector('[data-reward-sync-status]');
  if(!status){status=document.createElement('p');status.dataset.rewardSyncStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');b.parentElement.insertAdjacentElement('afterend',status);}
- if(pending.length||flushing){status.textContent='Дождитесь сохранения изменений и нажмите ещё раз.';return;}
+ if(hasQueuedWrites()){status.textContent='Дождитесь сохранения изменений и нажмите ещё раз.';return;}
  const label=b.textContent;b.disabled=true;b.textContent='Обновляем…';b.setAttribute('aria-busy','true');
  status.textContent='Обновляем награды. Сервер может отвечать около минуты…';
  let synced=false;
