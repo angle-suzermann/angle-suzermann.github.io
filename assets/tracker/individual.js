@@ -97,7 +97,7 @@ async function fetchT(url,opts,ms){ms=ms||90000;let err;
     catch(e){clearTimeout(t);err=e.name==='AbortError'?new Error('The server did not answer in time.'):new Error('No connection to the server.')}}
   throw err}
 const retryBtn='<p style="margin-top:12px"><button class="btn" onclick="location.reload()">Try again</button></p>';
-const post=async body=>{const r=await fetch(cfg.url||QP.get('a'),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'save failed')};
+const post=async body=>{const r=await fetchT(cfg.url||QP.get('a'),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error('Сервер временно недоступен (HTTP '+r.status+').');if(!j.ok)throw new Error(j.error||'save failed')};
 const Sheets={
   async load(){const r=await fetchT(cfg.url+'?token='+encodeURIComponent(cfg.token)+'&view=plans');const j=await r.json();if(!j.ok)throw new Error(j.error||'load failed');return j.data},
   async write(op){await post({...op,token:cfg.token})}
@@ -116,6 +116,8 @@ let retryTimer;
 let saveError='';
 let queueReady=false;
 let persisting;
+let queueRevision=0;
+let retryConflicts=false;
 
 function openQueue(){
   if(!queueDb)queueDb=new Promise((resolve,reject)=>{
@@ -176,7 +178,7 @@ function readQueue(){
     request.onsuccess=()=>{
       const cursor=request.result;
       if(!cursor){done(entries);return}
-      entries.push({id:cursor.primaryKey,op:cursor.value.op});
+      entries.push({id:cursor.primaryKey,op:cursor.value.op,conflict:cursor.value.conflict});
       cursor.continue();
     };
   });
@@ -186,6 +188,7 @@ async function send(op){
   if(!live&&!STUDENT){await Demo.write();return}
   // The form can mutate its task again before the transaction completes.
   unstored.push(JSON.parse(JSON.stringify(op)));
+  queueRevision++;
   setSync('busy','Saving…');
   persistQueue().catch(()=>{});
   if(queueReady)flush();
@@ -198,11 +201,64 @@ window.addEventListener('beforeunload',event=>{
   event.returnValue='';
 });
 window.addEventListener('online',()=>{if(queueReady)flush()});
+function isWriteConflict(error){
+  const message=(error.message||String(error)).replace(/^(?:(?:Error|Exception):\s*)+/,'');
+  return /^(?:Row not found(?: in Tasks)?$|Duplicate task ID$|Task IDs are immutable$|Invalid task (?:rank|ID)$|Date move request ID already used$|Место задания уже занято\.|Задания изменились\.|Дата уже изменена в другой вкладке\.|Не удалось однозначно найти задание)/.test(message);
+}
+
+function writeScope(op){
+  if(op.a==='addPlan')return {plan:op.id};
+  if(!['addTask','setTask','deleteTask','suggest','moveTaskDates'].includes(op.a))return {};
+  const scope={plan:op.plan,block:op.block};
+  const targets=op.a==='moveTaskDates'?op.targets:[op.a==='addTask'?op.task:op];
+  if(!targets?.length||targets.some(target=>!target?.uid))return scope;
+  scope.ids=new Set(targets.map(target=>target.uid));
+  if(op.a==='addTask'||op.a==='deleteTask')scope.ranks=new Set([Number(targets[0].n)]);
+  if(op.a==='setTask'&&op.field==='n')scope.ranks=new Set([Number(op.n),Number(op.value)]);
+  return scope;
+}
+
+function writesOverlap(a,b){
+  if(!a.plan||!b.plan)return true;
+  if(a.plan!==b.plan)return false;
+  if(!a.block||!b.block)return true;
+  if(a.block!==b.block)return false;
+  if(!a.ids||!b.ids)return true;
+  return [...a.ids].some(id=>b.ids.has(id))||
+    !!(a.ranks&&b.ranks&&[...a.ranks].some(rank=>b.ranks.has(rank)));
+}
+
+function parkedWrites(entries){
+  const barriers=[];
+  return entries.filter(entry=>{
+    const scope=writeScope(entry.op);
+    if(!entry.conflict&&!barriers.some(other=>writesOverlap(scope,other)))return false;
+    barriers.push(scope);
+    return true;
+  });
+}
+
+function describeWrite(op){
+  if(op.a==='addPlan')return op.title||op.id;
+  const block=D.plans.find(plan=>plan.id===op.plan)?.blocks.find(item=>item.name===op.block);
+  const title=op.identity?.task||op.task?.task||block?.tasks.find(task=>op.uid?task.uid===op.uid:Number(task.n)===Number(op.n))?.task;
+  const action={addTask:'создание',deleteTask:'удаление',suggest:'отметка',moveTaskDates:'перенос дат'}[op.a]||op.field||op.a;
+  return [op.plan,op.block,title||(op.targets?op.targets.map(target=>target.task).join(', '):op.n),action].filter(Boolean).join(' · ');
+}
+
 document.addEventListener('click',e=>{
   if(!e.target.closest('#sync')||(!saveError&&!hasQueuedWrites()))return;
-  const queued=[...pending.map(entry=>entry.op),...unstored];
-  alert('Ожидают сохранения: '+queued.length+' изменений.\n\n'+(saveError||'Отправка ещё выполняется.')+'\n\nИзменения: '+JSON.stringify(queued.map(op=>Object.fromEntries(Object.entries(op).filter(([k])=>['a','plan','block','n','field','value'].includes(k)))))+
-    (unstored.length?'\n\nЧасть правок пока только в этой вкладке. Оставьте её открытой.':'\n\nНе очищайте данные браузера.'));
+  const parked=new Set(parkedWrites(pending).map(entry=>entry.id));
+  const queued=[...pending,...unstored.map(op=>({op}))];
+  const lines=queued.map(entry=>(entry.conflict?'Конфликт: ':parked.has(entry.id)?'Ждёт связанную правку: ':'В очереди: ')+
+    describeWrite(entry.op)+(entry.conflict?'\n'+entry.conflict:''));
+  const info='Ожидают сохранения: '+queued.length+' изменений.\n\n'+(saveError?saveError+'\n\n':'')+lines.join('\n\n')+
+    (unstored.length?'\n\nЧасть правок пока только в этой вкладке. Оставьте её открытой.':'\n\nНе очищайте данные браузера.');
+  if(!pending.some(entry=>entry.conflict)){alert(info);return}
+  if(!confirm(info+'\n\nПовторить отправку правок с конфликтом?'))return;
+  retryConflicts=true;
+  queueRevision++;
+  flush();
 });
 // Narrow repair for the verified Safari queue from 3 November; never infer arbitrary rows.
 async function writeQueuedTask(op){
@@ -265,33 +321,70 @@ function persistQueue(){
 
 async function drainQueue(){
   let processed=false;
-  for(;;){
+  let revision;
+  do{
+    revision=queueRevision;
     await persistQueue();
     pending=await readQueue();
-    if(unstored.length)continue;
-    if(!pending.length)return processed;
-    setSync('busy','Saving…');
-    const {id,op}=pending[0];
-    // Week labels are derived from dates.
-    if(!(op.a==='setTask'&&op.field==='week'))await writeQueuedTask(op);
-    await queueTransaction(['writes'],'readwrite',tx=>tx.objectStore('writes').delete(id));
-    pending.shift();
-    processed=true;
-  }
+    if(retryConflicts){
+      retryConflicts=false;
+      const conflicts=pending.filter(entry=>entry.conflict);
+      if(conflicts.length){
+        await queueTransaction(['writes'],'readwrite',tx=>{
+          const writes=tx.objectStore('writes');
+          for(const {id,op} of conflicts)writes.put({queue:QK,op},id);
+        });
+        conflicts.forEach(entry=>{delete entry.conflict});
+      }
+    }
+    const barriers=[];
+    for(const entry of pending.slice()){
+      const {id,op}=entry,scope=writeScope(op);
+      // Week labels are derived from dates and carry no dependency.
+      const obsolete=op.a==='setTask'&&op.field==='week';
+      if(!obsolete&&(entry.conflict||barriers.some(other=>writesOverlap(scope,other)))){
+        barriers.push(scope);
+        continue;
+      }
+      setSync('busy','Saving…');
+      try{
+        if(!obsolete)await writeQueuedTask(op);
+      }catch(error){
+        if(!isWriteConflict(error))throw error;
+        const conflict=error.message||String(error);
+        await queueTransaction(['writes'],'readwrite',tx=>tx.objectStore('writes').put({queue:QK,op,conflict},id));
+        entry.conflict=conflict;
+        barriers.push(scope);
+        continue;
+      }
+      await queueTransaction(['writes'],'readwrite',tx=>tx.objectStore('writes').delete(id));
+      pending=pending.filter(entry=>entry.id!==id);
+      processed=true;
+    }
+  }while(revision!==queueRevision||unstored.length);
+  return {processed,revision};
 }
 
 async function flush(){
   if(flushing)return;
   clearTimeout(retryTimer);
   flushing=true;
-  let succeeded=false;
+  let completed;
   try{
-    const processed=navigator.locks?await navigator.locks.request(QK,drainQueue):await drainQueue();
-    if(processed||saveError)setSync('ok','Saved');
+    completed=navigator.locks?await navigator.locks.request(QK,drainQueue):await drainQueue();
+    const conflicts=pending.filter(entry=>entry.conflict).length;
+    if(conflicts){
+      const waiting=pending.length-conflicts;
+      setSync('err','Конфликты: '+conflicts+(waiting?' · ждут: '+waiting:'')+' ⓘ');
+      $('#sync').title='Нажмите, чтобы посмотреть конфликтующие и ожидающие правки.';
+      $('#sync').style.cursor='pointer';
+    }else{
+      if(completed.processed||saveError)setSync('ok','Saved');
+      $('#sync').removeAttribute('title');
+      $('#sync').style.cursor='';
+    }
     saveError='';
-    $('#sync').removeAttribute('title');
-    if(processed)scheduleIndividualRewards();
-    succeeded=true;
+    if(completed.processed)scheduleIndividualRewards();
   }catch(error){
     saveError=(unstored.length?'Не удалось сохранить правки на этом устройстве. ':'')+(error.message||String(error));
     setSync('err','Не сохранено ('+(pending.length+unstored.length)+') ⓘ');
@@ -301,7 +394,7 @@ async function flush(){
     retryTimer=setTimeout(flush,8000);
   }finally{
     flushing=false;
-    if(succeeded&&unstored.length)flush();
+    if(completed&&(completed.revision!==queueRevision||unstored.length))flush();
   }
 }
 
@@ -865,7 +958,7 @@ document.addEventListener('click',async e=>{
 });
 
 let individualRewardTimer;
-function scheduleIndividualRewards(){if(!live||!P()?.rewards)return;clearTimeout(individualRewardTimer);individualRewardTimer=setTimeout(async()=>{if(hasQueuedWrites()){scheduleIndividualRewards();return;}try{const fresh=await Store.load();for(const plan of D.plans){const server=fresh.plans.find(p=>p.id===plan.id);if(server?.rewards){plan.rewards=server.rewards;window.AngleRewards?.refresh(plan.rewards);}}}catch{}},700);}
+function scheduleIndividualRewards(){if(!live||!P()?.rewards)return;clearTimeout(individualRewardTimer);individualRewardTimer=setTimeout(async()=>{if(flushing||unstored.length){scheduleIndividualRewards();return;}try{const fresh=await Store.load();for(const plan of D.plans){const server=fresh.plans.find(p=>p.id===plan.id);if(server?.rewards){plan.rewards=server.rewards;window.AngleRewards?.refresh(plan.rewards);}}}catch{}},700);}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-reward-sync]');if(!b||!live||STUDENT||b.disabled)return;
  let status=document.querySelector('[data-reward-sync-status]');
