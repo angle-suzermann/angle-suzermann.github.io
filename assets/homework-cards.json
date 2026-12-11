@@ -909,5 +909,92 @@
         "photo": false
       }
     ]
+  },
+  {
+    "id": "5bd8ae48-f8a5-5132-bb18-78571b4b056b",
+    "path": "/as3/Unit 10/homework-2026-12-17/",
+    "courseId": "as3",
+    "course": "Movers",
+    "lesson": "2026-12-17",
+    "due": "2026-12-22",
+    "title": "01. Homework 17 Dec — Let’s celebrate! (WB p.102 + Phonics schwa)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 102",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3",
+          "wb4"
+        ]
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Workbook page 27",
+        "taskIds": [
+          "ph1",
+          "ph2",
+          "ph3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "24194e02-a41f-5e51-90c7-eed9e67c753b",
+    "path": "/as5/Unit 2/homework-2026-12-15/",
+    "courseId": "as5",
+    "course": "Flyers",
+    "lesson": "2026-12-15",
+    "due": "2026-12-17",
+    "title": "11. Homework 15 Dec — Review 1 (Pupil’s Book pp.32–33)",
+    "parts": [
+      {
+        "id": "review",
+        "label": "Pupil’s Book · pages 32–33 · Review 1",
+        "taskIds": [
+          "rv1",
+          "rv2",
+          "rv3",
+          "rv4"
+        ]
+      },
+      {
+        "id": "reading-voice",
+        "label": "Pupil’s Book p.33 · story · voice message",
+        "taskIds": [
+          "read1"
+        ],
+        "photo": false
+      }
+    ]
+  },
+  {
+    "id": "ecd9fc3c-a454-5bfd-bc33-f484d6570545",
+    "path": "/as5/Unit 3/homework-2026-12-17/",
+    "courseId": "as5",
+    "course": "Flyers",
+    "lesson": "2026-12-17",
+    "due": "2026-12-22",
+    "title": "01. Homework 17 Dec — Adventure time (WB p.28 + reading aloud)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 28",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3"
+        ]
+      },
+      {
+        "id": "reading-voice",
+        "label": "Pupil’s Book p.35 · voice message",
+        "taskIds": [
+          "read1"
+        ],
+        "photo": false
+      }
+    ]
   }
 ]
