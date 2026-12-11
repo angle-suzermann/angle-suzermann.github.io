@@ -117,7 +117,7 @@ let saveError='';
 let queueReady=false;
 let persisting;
 let queueRevision=0;
-let retryConflicts=false;
+let requestedResolution;
 
 function openQueue(){
   if(!queueDb)queueDb=new Promise((resolve,reject)=>{
@@ -246,19 +246,212 @@ function describeWrite(op){
   return [op.plan,op.block,title||(op.targets?op.targets.map(target=>target.task).join(', '):op.n),action].filter(Boolean).join(' · ');
 }
 
+function conflictRows(op,data){
+  return data.plans.find(plan=>plan.id===(op.plan||op.id))?.blocks.find(block=>block.name===op.block)?.tasks||[];
+}
+
+function findConflictTask(rows,target){
+  const identity=target.identity||target;
+  const matches=rows.filter(row=>target.uid?row.uid===target.uid:
+    typeof identity.task==='string'&&typeof identity.link==='string'&&row.task===identity.task&&row.link===identity.link);
+  return matches.length===1?matches[0]:null;
+}
+
+function requestUuid(){
+  if(crypto.randomUUID)return crypto.randomUUID();
+  const hex=Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join('');
+  return hex.slice(0,8)+'-'+hex.slice(8,12)+'-4'+hex.slice(13,16)+'-8'+hex.slice(17,20)+'-'+hex.slice(20);
+}
+
+function reviewConflict(op,data){
+  const rows=conflictRows(op,data);
+  const items=op.a==='moveTaskDates'?op.targets:[op.a==='addTask'?op.task:op];
+  const matches=items.map(target=>({target,row:findConflictTask(rows,target)}));
+  const field=op.a==='moveTaskDates'?'date':op.a==='suggest'?'suggested':op.field;
+  const display=matches.map(({target,row})=>{
+    const title=row?.task||target.identity?.task||target.task||('Задание '+target.n);
+    let server=row?(field?(row[field]||'—'):'Задание существует'):'Задание не найдено';
+    if(op.a==='addTask'||op.field==='n'){
+      const rank=Number(op.a==='addTask'?target.n:op.value);
+      const occupant=rows.find(item=>item!==row&&Number(item.n)===rank);
+      if(occupant)server+=' · позиция '+rank+' занята заданием «'+occupant.task+'»';
+    }
+    const mine=op.a==='deleteTask'?'Удалить задание':op.a==='addTask'?'Создать на позиции '+target.n:
+      op.a==='moveTaskDates'?op.date||'Убрать дату':op.a==='suggest'?(op.value?'Отметить сдачу':'Снять отметку'):String(op.value??'—');
+    return {title,server:String(server),mine:String(mine)};
+  });
+  const missing=matches.filter(({target,row})=>target.uid&&!row&&!rows.some(task=>task.uid===target.uid)&&op.a!=='addTask').map(({target})=>target.uid);
+  const row=matches[0]?.row;
+  let next;
+  if(op.a==='moveTaskDates'&&matches.every(item=>item.row)){
+    const targets=matches.map(({row:task})=>({n:Number(task.n),uid:task.uid||'',task:task.task||'',link:task.link||'',date:task.date||''}));
+    const changed=targets.some((target,i)=>['n','uid','task','link','date'].some(key=>String(target[key]??'')!==String(op.targets[i][key]??'')));
+    next={...op,targets,requestId:changed?requestUuid():op.requestId};
+  }else if(op.a==='addTask'){
+    if(row||!rows.some(task=>Number(task.n)===Number(op.task.n)))next=op;
+  }else if(row&&['setTask','deleteTask','suggest'].includes(op.a)){
+    if(op.field!=='n'||!rows.some(task=>task!==row&&Number(task.n)===Number(op.value))){
+      next={...op,n:row.n,uid:row.uid||'',identity:{task:row.task,link:row.link}};
+    }
+  }
+  return {display,next,missing,rows,signature:JSON.stringify(display)};
+}
+
+function hasEarlierConflict(entry,entries){
+  const scope=writeScope(entry.op);
+  return parkedWrites(entries.filter(other=>other.id<entry.id))
+    .some(other=>writesOverlap(scope,writeScope(other.op)));
+}
+
+function conflictDependents(entry,entries){
+  const barriers=[writeScope(entry.op)];
+  return entries.filter(other=>{
+    if(other.id<=entry.id)return false;
+    const scope=writeScope(other.op);
+    if(!barriers.some(otherScope=>writesOverlap(scope,otherScope)))return false;
+    barriers.push(scope);
+    return true;
+  });
+}
+
+// When a date edit is abandoned, rebase only the exact optimistic date carried by a later batch.
+function rebaseAfterServerChoice(entry,entries,review,removed){
+  const op=entry.op;
+  const oldDate=op.a==='moveTaskDates'?op.date:op.a==='setTask'&&op.field==='date'?op.value:undefined;
+  if(oldDate===undefined)return [];
+  const selected=new Set(op.a==='moveTaskDates'?op.targets.map(target=>target.uid):[op.uid]);
+  const basis=new Map(review.rows.filter(row=>row.uid&&selected.has(row.uid)).map(row=>[row.uid,row.date||'']));
+  const changes=[];
+  for(const other of entries){
+    if(other.id<=entry.id||removed.has(other.id)||other.op.plan!==op.plan||other.op.block!==op.block)continue;
+    if(other.op.a==='moveTaskDates'){
+      const targets=other.op.targets.map(target=>{
+        if(!basis.has(target.uid))return target;
+        const date=basis.get(target.uid);
+        basis.delete(target.uid);
+        return target.date===oldDate&&target.date!==date?{...target,date}:target;
+      });
+      if(targets.some((target,i)=>target!==other.op.targets[i])){
+        changes.push({...other,op:{...other.op,targets,requestId:requestUuid()}});
+      }
+    }else if(other.op.a==='deleteTask'||other.op.field==='date'||!writeScope(other.op).ids){
+      if(other.op.uid)basis.delete(other.op.uid);
+      else basis.clear();
+    }
+  }
+  return changes;
+}
+
+async function applyConflictChoice(choice){
+  const entry=pending.find(item=>item.id===choice.id&&item.conflict);
+  if(!entry||JSON.stringify(entry.op)!==choice.original){toast('Очередь уже изменилась. Откройте конфликт заново.');return false}
+  if(hasEarlierConflict(entry,pending)){toast('Сначала разрешите предыдущий связанный конфликт.');return false}
+  const review=reviewConflict(entry.op,await Store.load());
+  if(review.signature!==choice.signature){toast('Данные на сервере изменились. Откройте конфликт заново.');return false}
+  if(choice.useMine&&!review.next){toast('Эту правку нельзя безопасно применить.');return false}
+  const removed=new Set([entry.id]);
+  if(!choice.useMine&&choice.removeIds?.length){
+    const requested=new Set(choice.removeIds);
+    const missing=new Set(review.missing);
+    const dependents=conflictDependents(entry,pending);
+    for(const other of dependents){
+      if(requested.has(other.id)&&other.op.plan===entry.op.plan&&other.op.block===entry.op.block&&missing.has(other.op.uid)&&
+          ['setTask','deleteTask','suggest'].includes(other.op.a))removed.add(other.id);
+    }
+  }
+  const rebased=choice.useMine?[]:rebaseAfterServerChoice(entry,pending,review,removed);
+  await queueTransaction(['writes'],'readwrite',tx=>{
+    const writes=tx.objectStore('writes');
+    if(choice.useMine)writes.put({queue:QK,op:review.next},entry.id);
+    else for(const id of removed)writes.delete(id);
+    for(const {id,op,conflict} of rebased)writes.put({queue:QK,op,conflict},id);
+  });
+  return true;
+}
+
+async function openConflictDialog(){
+  const dialog=document.createElement('dialog');
+  dialog.className='sheet';
+  dialog.setAttribute('aria-label','Разрешить конфликт');
+  dialog.style.width='min(44rem, calc(100vw - 24px))';
+  dialog.style.whiteSpace='pre-wrap';
+  const heading=document.createElement('h2');heading.textContent='Разрешить конфликт';
+  const picker=document.createElement('select');picker.setAttribute('aria-label','Конфликтующая правка');
+  const body=document.createElement('div');body.setAttribute('aria-live','polite');
+  const note=document.createElement('p');
+  const removeMissing=document.createElement('input');removeMissing.type='checkbox';
+  const removeLabel=document.createElement('label');
+  removeLabel.append(removeMissing,' Снять перечисленные правки для удалённых заданий');
+  const buttons=document.createElement('p');
+  const action=(title,fn)=>{
+    const button=document.createElement('button');button.type='button';button.className='btn ghost';button.textContent=title;
+    button.addEventListener('click',fn);
+    buttons.append(button,' ');
+    return button;
+  };
+  let entries=[],current,revision=0;
+  const choose=useMine=>{
+    if(!current)return;
+    const {removable,...selection}=current;
+    requestedResolution={...selection,useMine,removeIds:!useMine&&removeMissing.checked?removable:[]};
+    queueRevision++;
+    dialog.close();
+    flush();
+  };
+  const mine=action('Применить мою версию',()=>choose(true));
+  const server=action('Оставить версию с сервера',()=>choose(false));
+  action('Закрыть',()=>dialog.close());
+  function loading(message){
+    current=null;mine.disabled=true;server.disabled=true;removeLabel.hidden=true;removeMissing.checked=false;
+    body.textContent=message;note.textContent='';
+  }
+  async function show(){
+    const attempt=++revision;
+    const entry=entries.find(item=>String(item.id)===picker.value);
+    loading('Читаю актуальные данные сервера…');
+    if(hasEarlierConflict(entry,entries)){loading('Сначала разрешите предыдущий связанный конфликт.');return}
+    try{
+      const data=await Store.load();
+      if(attempt!==revision||!dialog.open)return;
+      const review=reviewConflict(entry.op,data);
+      const related=conflictDependents(entry,entries);
+      body.textContent=review.display.map(item=>item.title+'\nМоя версия: '+item.mine+'\nНа сервере: '+item.server).join('\n\n');
+      note.textContent=entry.conflict+(entry.op.a==='moveTaskDates'?'\nРешение касается всего пакета дат.':'')+
+        (related.length?'\nСвязанные правки ('+related.length+') будут проверены по порядку.':'');
+      const removable=related.filter(item=>item.op.plan===entry.op.plan&&item.op.block===entry.op.block&&
+        review.missing.includes(item.op.uid)&&['setTask','deleteTask','suggest'].includes(item.op.a));
+      if(removable.length){
+        removeLabel.hidden=false;
+        note.textContent+='\nПравки для отсутствующих заданий: '+removable.map(item=>describeWrite(item.op)).join('; ');
+      }
+      if(!review.next)note.textContent+='\nМою версию сейчас нельзя применить безопасно.';
+      current={id:entry.id,original:JSON.stringify(entry.op),signature:review.signature,removable:removable.map(item=>item.id)};
+      mine.disabled=!review.next;server.disabled=false;
+    }catch(error){if(attempt===revision)loading(error.message||String(error))}
+  }
+  picker.addEventListener('change',show);
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  dialog.append(heading,picker,body,note,removeLabel,buttons);
+  loading('Загружаю очередь…');
+  document.body.append(dialog);dialog.showModal();
+  try{
+    entries=await readQueue();
+    for(const entry of entries.filter(item=>item.conflict)){
+      const option=document.createElement('option');
+      option.value=String(entry.id);option.textContent=describeWrite(entry.op);picker.append(option);
+    }
+    if(!picker.options.length){loading('Подтверждённых конфликтов больше нет.');return}
+    await show();
+  }catch(error){loading(error.message||String(error))}
+}
+
 document.addEventListener('click',e=>{
   if(!e.target.closest('#sync')||(!saveError&&!hasQueuedWrites()))return;
-  const parked=new Set(parkedWrites(pending).map(entry=>entry.id));
-  const queued=[...pending,...unstored.map(op=>({op}))];
-  const lines=queued.map(entry=>(entry.conflict?'Конфликт: ':parked.has(entry.id)?'Ждёт связанную правку: ':'В очереди: ')+
-    describeWrite(entry.op)+(entry.conflict?'\n'+entry.conflict:''));
-  const info='Ожидают сохранения: '+queued.length+' изменений.\n\n'+(saveError?saveError+'\n\n':'')+lines.join('\n\n')+
-    (unstored.length?'\n\nЧасть правок пока только в этой вкладке. Оставьте её открытой.':'\n\nНе очищайте данные браузера.');
-  if(!pending.some(entry=>entry.conflict)){alert(info);return}
-  if(!confirm(info+'\n\nПовторить отправку правок с конфликтом?'))return;
-  retryConflicts=true;
-  queueRevision++;
-  flush();
+  if(pending.some(entry=>entry.conflict)){openConflictDialog();return}
+  const waiting=[...pending.map(entry=>entry.op),...unstored];
+  alert('Ожидают сохранения: '+waiting.length+' изменений.\n\n'+(saveError||'Отправка ещё выполняется.')+
+    '\n\n'+waiting.map(describeWrite).join('\n')+
+    (unstored.length?'\n\nЧасть правок пока только в этой вкладке. Оставьте её открытой.':'\n\nНе очищайте данные браузера.'));
 });
 // Narrow repair for the verified Safari queue from 3 November; never infer arbitrary rows.
 async function writeQueuedTask(op){
@@ -321,20 +514,18 @@ function persistQueue(){
 
 async function drainQueue(){
   let processed=false;
+  let resolved=false;
   let revision;
   do{
     revision=queueRevision;
     await persistQueue();
     pending=await readQueue();
-    if(retryConflicts){
-      retryConflicts=false;
-      const conflicts=pending.filter(entry=>entry.conflict);
-      if(conflicts.length){
-        await queueTransaction(['writes'],'readwrite',tx=>{
-          const writes=tx.objectStore('writes');
-          for(const {id,op} of conflicts)writes.put({queue:QK,op},id);
-        });
-        conflicts.forEach(entry=>{delete entry.conflict});
+    if(requestedResolution){
+      const choice=requestedResolution;
+      requestedResolution=null;
+      if(await applyConflictChoice(choice)){
+        resolved=true;
+        pending=await readQueue();
       }
     }
     const barriers=[];
@@ -362,7 +553,16 @@ async function drainQueue(){
       processed=true;
     }
   }while(revision!==queueRevision||unstored.length);
-  return {processed,revision};
+  return {processed,resolved,revision};
+}
+
+async function refreshAfterConflict(revision){
+  try{
+    const data=await Store.load();
+    if(queueRevision!==revision||unstored.length)return;
+    D.plans=newestFirst((data.plans||[]).filter(plan=>STUDENT||!WANT.length||WANT.includes(plan.id)));
+    render();
+  }catch(error){toast('Решение сохранено. Обновите страницу для сверки с сервером.')}
 }
 
 async function flush(){
@@ -379,12 +579,13 @@ async function flush(){
       $('#sync').title='Нажмите, чтобы посмотреть конфликтующие и ожидающие правки.';
       $('#sync').style.cursor='pointer';
     }else{
-      if(completed.processed||saveError)setSync('ok','Saved');
+      if(completed.processed||completed.resolved||saveError)setSync('ok','Saved');
       $('#sync').removeAttribute('title');
       $('#sync').style.cursor='';
     }
     saveError='';
     if(completed.processed)scheduleIndividualRewards();
+    if(completed.resolved)refreshAfterConflict(completed.revision);
   }catch(error){
     saveError=(unstored.length?'Не удалось сохранить правки на этом устройстве. ':'')+(error.message||String(error));
     setSync('err','Не сохранено ('+(pending.length+unstored.length)+') ⓘ');
