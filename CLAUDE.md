@@ -31,7 +31,7 @@ Gateway B1 08.12: [Unit 2 «A blog post» — classwork по SB p.27 (блог �
 
 ЕГЭ 05.12: [правки по анализу ошибок ФИПИ 2026 — концовка голосового в карточке 07, «chosen» вместо «mentioned» в шаблонах 38, плашка о mention и аудитории опроса в шести материалах 38; новый тренажёр «Тренажеры/Тренажер ФИПИ 2026» (аудирование, чтение 10, 25–36, устная часть 1–4, 38)](handoffs/2026-12-05-ege-fipi-2026-errors.md).
 
-Empower B1+ 13.12: [эссе Полины проверено (абзац 4 не доказывает тезис; affects/stops/as food), классная работа «11. Unit 5D — Your essay: second draft» к уроку 14.12 опубликована (recall, Explain your words, reverse outline, новый абзац 4, дебаты; второй вариант дома в комнате emp-polina-5d-essay-v2); назначение в трекер не выполнено](handoffs/2026-12-13-empower-b1-essay-second-draft.md). Продолжает заметку 07.12.
+Empower B1+ 13.12: [эссе Полины проверено (абзац 4 не доказывает тезис; affects/stops/as food), классная работа «11. Unit 5D — Your essay: second draft» к уроку 14.12 опубликована (recall, Explain your words, reverse outline, новый абзац 4, дебаты; второй вариант дома в комнате emp-polina-5d-essay-v2); назначено Викторией, копия в папке урока 14.12](handoffs/2026-12-13-empower-b1-essay-second-draft.md). Продолжает заметку 07.12.
 
 Empower B1+ 07.12: [домашка после 02.12 принята (n=15, 98% оставлено, комментарий в трекере), фидбек по домашке и уроку 07.12 (have something done, affect, Firstly/At first) опубликован и скачивание проверено; доп. домашки нет — эссе к 14.12](handoffs/2026-12-07-empower-b1-feedback-0712.md). Продолжает заметку 05.12.
 
