@@ -283,6 +283,7 @@ function injectHead(dir) {
     let cleaned = src
       .replace(/(\/assets\/rewards\.js)(?:\?v=[^"']*)?/g, '$1?v=13')
       .replace(/(\/assets\/(?:confetti|homework-submit|test-engine|sticker-logic|tracker\/submission-hook)\.js)(?:\?v=[^"']*)?/g, '$1?v=celebrate9')
+      .replace(/(\/assets\/tracker\/submission-hook\.js)(?:\?v=[^"']*)?/g, '$1?v=mail-subject-v1')
       .replace(/(\/assets\/student-picker\.js)(?:\?v=[^"']*)?/g, '$1?v=4')
       .replace(/(\/assets\/ws-tools\.js)(?:\?v=[^"']*)?/g, `$1?v=${WT_VERSION}`)
       .replace(/(\/assets\/ws-extras\.js)(?:\?v=[^"']*)?/g, `$1?v=${WX_VERSION}`)
@@ -318,7 +319,7 @@ function injectHead(dir) {
       ? `<link rel="stylesheet" href="${BASE}/assets/worksheet-ui.css?v=3">\n<script src="${BASE}/assets/worksheet-ui.js?v=2" defer></script>\n` : '';
     const scopeTag=isMaterial&&!isTracker?`<script src="${BASE}/assets/assignment-parts.js?v=1" defer></script>\n`:'';
     const submissionTag = isMaterial && !isTracker && !/<script\b[^>]*submission-hook\.js/i.test(cleaned)
-      ? `<script src="${BASE}/assets/tracker/submission-hook.js?v=celebrate9"></script>\n` : '';
+      ? `<script src="${BASE}/assets/tracker/submission-hook.js?v=mail-subject-v1"></script>\n` : '';
     const photoTag=isMaterial&&!isTracker&&!/<script\b[^>]*homework-photos\.js/i.test(cleaned)&&/<meta\b[^>]*name=["']ws:course-id["'][^>]*content=["'](?:ege-2027|a2-key-for-schools)["']/i.test(cleaned)?`<script src="${BASE}/assets/homework-photos.js?v=3" defer></script>\n`:'';
     const pickerTag=isMaterial&&!isTracker&&!/<script\b[^>]*student-picker\.js/i.test(cleaned)?`<script src="${BASE}/assets/student-picker.js?v=4" defer></script>\n`:'';
     const rewardTag=/assets\/(?:tracker\/(?:tracker|individual)|homework-submit)\.js/.test(src)&&!src.includes('/assets/rewards.js')?`<script src="${BASE}/assets/rewards.js?v=13" defer></script>\n`:'';

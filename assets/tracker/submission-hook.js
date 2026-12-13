@@ -11,6 +11,29 @@
   const MAIL = /^https:\/\/(?:api\.web3forms\.com\/submit|formspree\.io\/f\/)/;
   const original = window.fetch;
   const meta = key => document.querySelector('meta[name="ws:' + key + '"]')?.content || '';
+  // One subject format for worksheet, test, collaborative text and recording mail.
+  const SUBJECT_MAIL = /^https:\/\/(?:api\.web3forms\.com\/submit|formspree\.io\/f\/|usebasin\.com\/f\/)/;
+  function mailBody(body) {
+    const data = toData(body);
+    if (!data) return body;
+    const who = String(data.student_name || data.student || data.name || document.querySelector('#studentName,#nameInput,input[name="student"]')?.value || '').trim();
+    let course = (meta('course') || data.course || '').trim();
+    if (/^(?:B1\+ Empower|Empower B1\+)$/i.test(course)) course = 'Empower B1+';
+    let topic = (meta('email-title') || meta('title') || data.lesson || data.test || document.title || '').trim();
+    topic = topic.replace(/^\s*\d+[.)]\s*/, '');
+    for (const prefix of [course, 'B1+ Empower']) {
+      if (prefix && topic.toLowerCase().startsWith(prefix.toLowerCase())) topic = topic.slice(prefix.length).replace(/^\s*[—–·:|-]\s*/, '');
+    }
+    topic = topic.replace(/\s*[—–·|]\s*(?:classwork|homework|worksheet)\s*$/i, '').replace(/^(Unit\s+[\w.]+)\s*[—–]\s*/i, '$1 · ');
+    if (!course || !topic || !who) return body;
+    const subject = [course, topic, who].join(' — ');
+    if (typeof body === 'string') {
+      try { const copy = JSON.parse(body); copy.subject = subject; if ('_subject' in copy) copy._subject = subject; return JSON.stringify(copy); }
+      catch (_) { const copy = new URLSearchParams(body); copy.set('subject', subject); if (copy.has('_subject')) copy.set('_subject', subject); return copy.toString(); }
+    }
+    if (body && typeof body.set === 'function') { body.set('subject', subject); if (body.has('_subject')) body.set('_subject', subject); }
+    return body;
+  }
   const queueKey = 'angle.pendingSubmissions.v1', rejectedKey = 'angle.rejectedSubmissions.v1', firstKey = 'angle.firstSubmissionScores.v1';
   const MAX_REJECTIONS = 5;
   const mem = {}, load = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || (mem[k] !== undefined ? mem[k] : d); } catch (_) { return mem[k] !== undefined ? mem[k] : d; } };
@@ -195,12 +218,13 @@
 
   window.fetch = function (url, options) {
     const target = String(url && url.url || url);
+    if (SUBJECT_MAIL.test(target) && options && options.body) options = Object.assign({}, options, { body: mailBody(options.body) });
     // Older pages send result before/after mail, without reliable delivery or partial scope.
     // The successful-mail path below is now the only automatic writer on these pages.
     if (target === endpoint && toData(options && options.body)?.a === 'result') {
       return Promise.resolve(new Response(JSON.stringify({ok:true,deferred:true}),{status:200,headers:{'Content-Type':'application/json'}}));
     }
-    if (!MAIL.test(target)) return original.apply(this, arguments);
+    if (!MAIL.test(target)) return original.call(this, url, options);
     const body = options && options.body;
     // v5 (23.11.2026): a send that never reaches the mail service, or that the service does not accept, must not look sent.
     // The page gets a rejected promise (its own "not sent" branch runs) and the student gets a way to copy the result.
@@ -267,13 +291,14 @@
     const open = XMLHttpRequest.prototype.open, send = XMLHttpRequest.prototype.send;
     XMLHttpRequest.prototype.open = function (method, url) { this.__angleUrl = String(url); return open.apply(this, arguments); };
     XMLHttpRequest.prototype.send = function (body) {
+      if (SUBJECT_MAIL.test(this.__angleUrl || '')) body = mailBody(body);
       if (MAIL.test(this.__angleUrl || '')) this.addEventListener('load', () => { if (this.status >= 200 && this.status < 300 && !/"(?:success|ok)"\s*:\s*false|"error"/.test(String(this.responseText || ''))) delivered(body); });
-      return send.apply(this, arguments);
+      return send.call(this, body);
     };
   }
   if (navigator.sendBeacon) {
     const beacon = navigator.sendBeacon.bind(navigator);
-    navigator.sendBeacon = function (url, body) { const ok = beacon(url, body); if (ok && MAIL.test(String(url))) delivered(body); return ok; };
+    navigator.sendBeacon = function (url, body) { if (SUBJECT_MAIL.test(String(url))) body = mailBody(body); const ok = beacon(url, body); if (ok && MAIL.test(String(url))) delivered(body); return ok; };
   }
   window.addEventListener('online', flush);
   setInterval(flush, 30000);
