@@ -929,6 +929,8 @@ async function sendToTeacher(){
     fd.append('reading', document.getElementById('scoreReading').textContent);
     fd.append('grammar_vocab', document.getElementById('scoreGrammar').textContent);
     fd.append('total', document.getElementById('totalScore').textContent);
+    /* 14.12.2026: поля, по которым общий hook пишет процент в трекер */
+    try{ const _t=document.getElementById('totalScore').textContent.match(/(\d+)\s*\/\s*(\d+)/); if(_t){ fd.append('score_fraction', _t[1]+'/'+_t[2]); fd.append('score_percent', Math.round(_t[1]/_t[2]*100)+'%'); } }catch(e){}
     try{ fd.append('result_tier', getResultTier(Math.round(parseInt(document.getElementById('totalScore').textContent)/42*100)).label); }catch(e){}
     fd.append('mistakes', wrongList.length ? wrongList.join('\n') : 'Ошибок нет — все задания выполнены верно.');
     const res = await fetch('https://api.web3forms.com/submit', { method:'POST', body:fd, headers:{'Accept':'application/json'} });
