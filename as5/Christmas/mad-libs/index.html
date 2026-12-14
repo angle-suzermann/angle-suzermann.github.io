@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Christmas Mad Libs — Parts of Speech | Flyers</title>
+<meta name="ws:type"      content="worksheet">
+<meta name="ws:kind"      content="classwork">
+<meta name="ws:course"    content="Academy Stars 5">
+<meta name="ws:course-id" content="as5">
+<meta name="ws:unit"      content="Christmas">
+<meta name="ws:title"     content="01. Christmas Mad Libs — Parts of Speech">
+<meta name="ws:emoji"     content="🎄">
+<meta name="ws:date"      content="2026-12-14">
+<meta name="ws:status"    content="published">
+<meta name="ws:formspree" content="mlgqeayn">
+<meta name="ws:tags"      content="christmas, new year, mad libs, parts of speech, game, speaking">
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:'Apercu Pro';src:url('/assets/fonts/apercu-pro-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Apercu Pro';src:url('/assets/fonts/apercu-pro-700.woff2') format('woff2');font-weight:700 900;font-style:normal;font-display:swap;}
+:root{
+  --purple:#5E4877; --purple-dark:#453458; --black:#2D2926; --yellow:#FED500;
+  --red:#C8263B; --green:#1F6E4A; --gold:#E9B824; --snow:#F7F4FB;
+  --card:#ffffff; --card-tint:#f6f2fa; --text:#2D2926; --border:#e2dbea; --muted:#7a7288;
+  --c-noun:#2F6FDE; --c-verb:#D6503F; --c-adjective:#2E9E5B; --c-adverb:#8A4FD1; --c-preposition:#D97F00; --c-exclamation:#D93C78; --c-number:#12908E;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;margin:0;}
+body{font-family:'Apercu Pro','Helvetica Neue',Arial,sans-serif;color:var(--text);-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+.app-shell{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#1a1426;}
+.bg-night{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 20% 0%,#5E4877 0%,transparent 55%),radial-gradient(ellipse at 90% 100%,#1F6E4A 0%,transparent 50%),linear-gradient(180deg,#2a1d3b,#16211c);}
+#snow{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.scroll-area{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;position:relative;z-index:2;}
+.topbar{position:relative;flex:0 0 auto;z-index:60;background:linear-gradient(180deg,#453458 env(safe-area-inset-top,0px),rgba(255,255,255,.92) env(safe-area-inset-top,0px));border-bottom:3px solid var(--red);}
+.topbar-inner{max-width:920px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) 18px 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.lesson-title{display:inline-block;background:var(--yellow);color:var(--purple-dark);font-weight:900;font-size:14px;padding:4px 12px;transform:skewX(-10deg);}
+.lesson-title span{display:inline-block;transform:skewX(10deg);}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;}
+.tab{border:1.5px solid var(--purple);background:#fff;color:var(--purple);border-radius:999px;padding:5px 12px;font:700 13px 'Apercu Pro',sans-serif;cursor:pointer;}
+.tab.on{background:var(--purple);color:#fff;}
+.page-wrap{max-width:920px;margin:0 auto;padding:22px 18px 140px;}
+.page{display:none;}.page.active{display:block;}
+.card{position:relative;background:var(--card);border-radius:16px;padding:26px 24px 22px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;}
+.card::before{content:'';position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(90deg,var(--red) 0 18px,var(--gold) 18px 36px,var(--green) 36px 54px);}
+.garland{display:flex;justify-content:space-between;margin:-14px -6px 6px;}
+.garland i{width:16px;height:16px;border-radius:50%;display:block;box-shadow:inset -3px -3px 0 rgba(0,0,0,.15);}
+.garland i:nth-child(3n+1){background:var(--red);} .garland i:nth-child(3n+2){background:var(--gold);margin-top:6px;} .garland i:nth-child(3n){background:var(--green);margin-top:2px;}
+h1{font-size:30px;line-height:1.15;margin:4px 0 6px;color:var(--purple-dark);font-weight:900;}
+h2{font-size:21px;margin:0 0 10px;color:var(--purple-dark);font-weight:900;padding-bottom:6px;border-bottom:3px solid var(--yellow);display:inline-block;}
+.lead{color:var(--muted);margin:0 0 12px;line-height:1.5;}
+.outcome{background:#fffbe6;border:1px solid #f0dd8a;border-radius:12px;padding:12px 14px;line-height:1.5;margin:12px 0 0;}
+.ru{color:var(--muted);font-size:.92em;}
+.pos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:8px;}
+.pos-card{border-radius:12px;padding:12px 14px;color:#fff;line-height:1.4;}
+.pos-card b{font-size:17px;display:block;}
+.pos-card .ru2{opacity:.9;font-size:13px;}
+.pos-card .ex{font-size:13px;margin-top:4px;background:rgba(255,255,255,.18);border-radius:8px;padding:4px 8px;}
+.steps{counter-reset:s;padding:0;margin:8px 0 0;list-style:none;}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 38px;line-height:1.45;}
+.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.btn{border:0;border-radius:999px;padding:10px 18px;font:700 15px 'Apercu Pro',sans-serif;cursor:pointer;background:var(--purple);color:#fff;}
+.btn.yellow{background:var(--yellow);color:var(--purple-dark);} .btn.red{background:var(--red);} .btn.ghost{background:#fff;color:var(--purple);border:1.5px solid var(--purple);}
+.btn:disabled{opacity:.45;cursor:default;}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;}
+.chip{border:2px solid var(--border);background:#fff;border-radius:10px;padding:7px 12px;font:700 15px 'Apercu Pro',sans-serif;cursor:pointer;color:var(--purple-dark);}
+.chip.sel{border-color:var(--purple);box-shadow:0 0 0 3px rgba(94,72,119,.2);}
+.chip.done{color:#fff;cursor:default;}
+.bins{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;}
+.bin{border:2px dashed;border-radius:12px;padding:8px;min-height:74px;cursor:pointer;background:#fff;}
+.bin .bt{font-weight:900;font-size:14px;} .bin .br{font-size:12px;color:var(--muted);}
+.bin .in{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.bin .in span{color:#fff;border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;}
+.msg{min-height:22px;font-weight:700;margin-top:8px;}
+.msg.ok{color:var(--c-adjective);} .msg.no{color:var(--red);}
+/* players */
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0;}
+.kid{border:2px solid var(--border);background:#fff;border-radius:12px;padding:10px;font:700 15px 'Apercu Pro',sans-serif;cursor:pointer;color:var(--purple-dark);text-align:left;}
+.kid.on{border-color:var(--red);background:#fff3f4;}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
+.game{border:2px solid var(--border);border-radius:12px;padding:12px;background:#fff;cursor:pointer;text-align:left;font:700 16px 'Apercu Pro',sans-serif;color:var(--purple-dark);}
+.game small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:2px;}
+.game.on{border-color:var(--green);background:#f0faf4;}
+@media (max-width:560px){.games{grid-template-columns:1fr;}}
+.secret{background:#1F6E4A;color:#fff;border-radius:12px;padding:10px 14px;margin:6px 0 14px;font-weight:700;}
+.wlist{display:flex;flex-direction:column;gap:10px;}
+.w{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;}
+.w .n{width:30px;height:30px;border-radius:50%;background:var(--card-tint);color:var(--purple-dark);display:flex;align-items:center;justify-content:center;font-weight:900;}
+.w .lab{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;}
+.tag{color:#fff;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;}
+.w .hint{font-size:13px;color:var(--muted);}
+.w input{width:100%;max-width:340px;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font:400 16px 'Apercu Pro',sans-serif;}
+.w input:focus{outline:none;border-color:var(--purple);}
+.warn{font-size:13px;color:#a05a00;margin-top:3px;min-height:0;}
+.story{font-size:19px;line-height:1.9;background:var(--snow);border-radius:14px;padding:18px 20px;margin-top:8px;}
+.story .fill{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.15;margin:0 1px;}
+.story .fill b{color:#fff;border-radius:6px;padding:1px 7px;font-weight:900;}
+.story .fill small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-top:2px;}
+.story .det{border-bottom:3px dotted var(--purple);font-weight:700;}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;}
+.dq{border-top:1px solid var(--border);padding:10px 0;}
+.dq .word{font-weight:900;font-size:18px;color:var(--purple-dark);margin-right:8px;}
+.opts{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.opt{border:1.5px solid var(--border);background:#fff;border-radius:8px;padding:5px 10px;font:700 14px 'Apercu Pro',sans-serif;cursor:pointer;}
+.opt.right{color:#fff;border-color:transparent;} .opt.wrong{background:#fde8e6;border-color:var(--red);color:var(--red);}
+.score{font-weight:900;font-size:18px;color:var(--green);margin-top:8px;}
+@media (hover:none) and (pointer:coarse){ input,select,textarea{font-size:16px !important;} }
+.angle-badge{position:fixed;left:18px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;opacity:.9;color:var(--yellow);}
+.angle-badge .wordmark{width:100px;height:auto;display:block;}
+.angle-badge .credit{margin-top:3px;margin-left:2px;font-size:10px;}
+@media (max-width:480px){.angle-badge .wordmark{width:74px;}.angle-badge{left:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));}.angle-badge .credit{font-size:9px;}}
+@media (prefers-reduced-motion: reduce){#snow{display:none;}}
+.as-sticker{position:fixed;right:16px;bottom:14px;z-index:9999;pointer-events:none;width:80px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));}
+.as-sticker img{width:100%;height:auto;display:block;}
+@media (max-width:480px){.as-sticker{width:62px;right:10px;bottom:10px;}}
+.pos-card .emo{font-size:26px;float:right;line-height:1;}
+.tag .emo{margin-right:3px;}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+<div class="bg-night"></div>
+<canvas id="snow"></canvas>
+<header class="topbar"><div class="topbar-inner">
+  <span class="lesson-title"><span>🎄 Christmas Mad Libs · Flyers</span></span>
+  <nav class="tabs">
+    <button class="tab on" data-go="0">1 · Parts of speech</button>
+    <button class="tab" data-go="1">2 · Warm-up</button>
+    <button class="tab" data-go="2">3 · Mad Libs</button>
+  </nav>
+</div></header>
+<div class="scroll-area" id="scrollArea"><div class="page-wrap">
+
+<section class="page active" data-page="0">
+  <div class="card"><div class="garland"></div>
+    <h1>Christmas Mad Libs</h1>
+    <p class="lead">A New Year game about parts of speech · Flyers · Academy Stars 5</p>
+    <div class="outcome">By the end of the lesson you will be able to <b>recognise and name the parts of speech</b> — nouns, verbs, adjectives, adverbs, prepositions, exclamations and numbers — choose the right form (<i>-ing, past simple, plural, comparative, -ly</i>) and use them to build a funny New Year story. <span class="ru">Повторяем части речи и смеёмся от души.</span></div>
+  </div>
+  <div class="card"><h2>Parts of speech · Части речи</h2>
+    <p class="lead">Every word in a sentence has a job. Learn the colours: you will see them in the game.</p>
+    <div class="pos-grid" id="posGrid"></div>
+    <p class="lead" style="margin-top:14px"><b>Forms we need in the game:</b> plural noun (<i>cats</i>), verb + -ing (<i>singing</i>), past simple (<i>jumped, ate</i>), comparative (<i>bigger, more beautiful</i>), adverb (<i>quickly</i>).</p>
+  </div>
+  <div class="card"><h2>How to play · Как играть</h2>
+    <ol class="steps">
+      <li>Work in pairs (or in a group of three). Choose your name and one of your two games. <span class="ru">Работаем в парах (если нас нечётно — втроём). Выбери своё имя и одну из двух игр.</span></li>
+      <li>Player A looks at the screen and asks: <i>“Give me an adjective!”</i> Player B does <b>not</b> see the story. <span class="ru">Игрок А спрашивает, игрок Б не видит историю.</span></li>
+      <li>Player B says any word of that type. The sillier, the better! <span class="ru">Чем смешнее слово, тем лучше.</span></li>
+      <li>Player A types the word. Check the colour and the hint: is it really a verb + -ing? <span class="ru">Проверь, та ли это часть речи и форма.</span></li>
+      <li>Press <b>Reveal the story</b> and read it aloud together. 😂 <span class="ru">Откройте историю и прочитайте вслух.</span></li>
+      <li>Be a detective: name the parts of speech of the underlined words. Then swap roles! <span class="ru">Определи части речи и поменяйтесь ролями.</span></li>
+    </ol>
+    <div class="row" style="margin-top:12px"><button class="btn yellow" data-go="1">Warm-up →</button></div>
+  </div>
+</section>
+
+<section class="page" data-page="1">
+  <div class="card"><div class="garland"></div><h2>Warm-up · Sort the words</h2>
+    <p class="lead">Tap a word, then tap its part of speech. <span class="ru">Нажми на слово, затем на часть речи.</span></p>
+    <div class="chips" id="sortChips"></div>
+    <div class="bins" id="sortBins"></div>
+    <div class="msg" id="sortMsg"></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="sortReset">Start again</button><button class="btn yellow" data-go="2">Play Mad Libs →</button></div>
+  </div>
+</section>
+
+<section class="page" data-page="2">
+  <div class="card"><div class="garland"></div><h2>1 · Who is playing?</h2>
+    <div class="kids" id="kids"></div>
+    <div id="gamePick" hidden><h2 style="margin-top:10px">2 · Choose a game</h2><div class="games" id="games"></div></div>
+  </div>
+  <div class="card" id="collect" hidden><h2>3 · Collect the words</h2>
+    <div class="secret">🤫 Player A: don't show the story! Ask your partner for each word. <span style="font-weight:400">Не показывай историю партнёру.</span></div>
+    <div class="wlist" id="wlist"></div>
+    <div class="msg no" id="collectMsg"></div>
+    <div class="row" style="margin-top:14px"><button class="btn red" id="reveal">🎁 Reveal the story</button><button class="btn ghost" id="clearWords">Clear words</button></div>
+  </div>
+  <div class="card" id="storyCard" hidden><h2 id="storyTitle"></h2>
+    <p class="lead">Read it aloud together. <span class="ru">Прочитайте вслух — по очереди, по предложению.</span></p>
+    <div class="story" id="story"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="card" id="detCard" hidden><h2>4 · Part-of-speech detective 🔍</h2>
+    <p class="lead">What part of speech is each word in the story? <span class="ru">Какая это часть речи? Слова подчёркнуты в истории.</span></p>
+    <div id="det"></div><div class="score" id="detScore"></div>
+    <div class="row" style="margin-top:12px"><button class="btn yellow" id="otherGame">Swap roles → the other game</button><button class="btn ghost" id="again">Play this one again</button></div>
+  </div>
+</section>
+
+</div></div>
+</div>
+<div class="angle-badge">
+  <svg class="wordmark" viewBox="0 0 2190 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANGLE">
+    <g transform="translate(0.000000,640.000000) scale(0.100000,-0.100000)" fill="currentColor">
+<path d="M4253 6000 c-18 -4 -49 -20 -69 -36 -39 -30 -101 -79 -230 -179 -43 -33 -94 -73 -115 -90 -41 -33 -162 -127 -243 -190 -96 -73 -200 -154 -267 -208 -68 -54 -406 -318 -508 -397 -32 -25 -96 -74 -141 -110 -46 -36 -106 -83 -135 -105 -50 -38 -81 -62 -225 -176 -36 -28 -96 -75 -135 -105 -38 -30 -101 -79 -140 -109 -38 -30 -101 -79 -140 -109 -38 -30 -99 -77 -135 -106 -128 -101 -148 -116 -221 -172 -41 -31 -103 -80 -139 -108 -36 -28 -96 -75 -135 -105 -38 -30 -99 -77 -135 -106 -36 -28 -89 -70 -119 -92 -188 -146 -276 -215 -391 -307 -41 -33 -100 -78 -131 -99 -57 -40 -119 -104 -119 -122 0 -42 21 -51 190 -79 36 -6 110 -24 165 -39 55 -16 164 -41 241 -56 165 -31 177 -29 290 61 34 27 92 73 130 102 69 53 110 84 239 186 101 80 111 80 364 18 113 -28 246 -58 294 -67 48 -9 113 -25 144 -36 30 -10 128 -32 217 -49 88 -17 204 -43 256 -59 52 -16 165 -42 250 -59 85 -17 200 -43 255 -57 55 -14 120 -30 145 -35 83 -19 104 -67 75 -165 -8 -27 -23 -92 -31 -145 -9 -52 -25 -121 -35 -153 -25 -79 -11 -117 52 -140 89 -32 218 -66 356 -93 192 -38 210 -29 238 122 9 43 26 112 39 154 13 41 31 118 40 170 9 52 37 173 61 269 25 96 45 184 45 196 0 12 13 69 30 126 16 57 45 183 64 279 20 96 45 204 56 240 11 35 32 127 46 205 15 77 37 174 49 215 13 41 35 136 49 211 15 75 39 183 56 240 16 57 34 136 40 174 7 39 29 140 51 225 21 85 50 209 63 275 14 66 32 139 40 163 9 24 25 91 36 150 11 59 28 137 36 173 32 134 0 165 -211 203 -77 14 -176 37 -220 50 -71 22 -182 46 -270 59 -16 2 -45 1 -62 -3z m-65 -974 c2 -15 -10 -70 -27 -124 -16 -53 -44 -168 -61 -255 -17 -87 -40 -186 -50 -220 -11 -34 -29 -111 -41 -172 -11 -60 -38 -177 -59 -260 -22 -82 -46 -189 -54 -237 -18 -108 -50 -213 -76 -256 -32 -52 -57 -58 -147 -34 -43 11 -123 28 -178 38 -55 9 -145 29 -200 45 -55 15 -143 35 -195 44 -52 9 -153 31 -225 50 -127 33 -202 48 -298 60 -124 16 -110 95 32 196 63 44 120 88 201 154 58 48 132 105 250 195 40 30 118 91 174 135 168 133 226 178 276 215 26 19 84 64 129 100 45 36 95 75 111 86 44 33 147 114 199 159 159 135 230 159 239 81z M5488 5700 c-39 -30 -54 -72 -82 -230 -15 -80 -40 -194 -57 -253 -17 -60 -34 -134 -39 -165 -8 -51 -61 -280 -135 -582 -14 -58 -43 -189 -64 -291 -22 -103 -49 -216 -60 -253 -11 -36 -34 -141 -51 -232 -17 -91 -40 -191 -51 -222 -11 -31 -29 -106 -41 -167 -11 -60 -33 -162 -50 -225 -16 -63 -40 -167 -53 -231 -13 -64 -35 -156 -49 -205 -13 -49 -39 -161 -56 -248 -17 -88 -40 -185 -52 -215 -69 -190 -35 -234 216 -276 50 -9 137 -29 194 -46 170 -51 195 -30 243 204 16 79 35 163 44 186 8 23 28 113 45 199 17 86 44 204 59 262 16 58 42 170 57 250 15 80 37 175 50 212 12 36 27 99 33 140 6 40 31 154 56 253 24 99 49 209 55 245 7 36 23 103 36 150 14 47 38 153 55 235 16 83 38 179 48 215 11 36 25 94 31 130 16 90 33 120 70 120 34 0 56 -27 90 -115 13 -33 45 -103 71 -155 26 -52 86 -174 134 -270 47 -96 95 -191 106 -210 11 -19 33 -64 49 -100 17 -36 39 -81 51 -100 11 -19 32 -60 45 -90 50 -109 125 -266 144 -302 47 -89 69 -133 258 -518 110 -223 308 -623 440 -890 132 -267 252 -510 265 -541 43 -97 90 -122 317 -163 78 -15 195 -42 259 -60 190 -56 266 -59 296 -12 8 12 26 80 40 151 13 70 33 156 44 189 11 34 36 140 56 237 19 96 41 195 50 218 8 23 22 82 30 129 14 79 58 266 146 627 17 72 46 203 65 293 18 90 42 193 53 230 12 37 34 139 51 227 16 88 39 187 50 220 12 33 30 107 41 165 10 58 33 159 50 225 16 66 43 184 60 262 16 79 34 154 39 168 5 14 23 86 40 161 46 207 34 234 -116 260 -49 8 -147 31 -219 51 -273 75 -273 76 -350 -340 -9 -49 -27 -125 -41 -169 -13 -44 -33 -131 -44 -192 -30 -163 -39 -203 -65 -286 -14 -41 -31 -118 -40 -170 -9 -52 -34 -162 -55 -245 -21 -82 -41 -170 -45 -195 -4 -25 -24 -112 -45 -195 -21 -82 -51 -210 -65 -284 -14 -74 -32 -149 -40 -167 -7 -18 -30 -117 -50 -220 -46 -238 -68 -309 -101 -330 -33 -22 -69 -6 -88 38 -55 126 -316 674 -357 748 -46 84 -340 681 -359 731 -12 29 -35 76 -51 103 -17 26 -39 71 -50 100 -11 28 -34 73 -50 100 -17 26 -39 71 -50 100 -11 28 -34 73 -50 100 -17 26 -38 69 -49 95 -10 25 -36 77 -59 116 -23 38 -41 74 -41 79 0 5 -23 57 -51 115 -71 145 -295 598 -319 641 -10 19 -48 96 -85 170 -94 188 -81 178 -277 215 -73 13 -160 34 -193 45 -33 11 -96 27 -140 35 -44 7 -93 19 -108 24 -46 18 -111 13 -139 -9z M11020 4450 c-189 -30 -353 -70 -430 -104 -41 -19 -93 -39 -115 -46 -117 -36 -405 -219 -550 -350 -233 -210 -442 -499 -526 -728 -17 -48 -42 -108 -55 -133 -22 -45 -83 -327 -102 -479 -31 -234 26 -703 107 -888 16 -37 40 -94 52 -127 81 -217 315 -548 503 -710 142 -123 334 -256 412 -287 24 -10 62 -29 85 -43 22 -15 86 -42 142 -62 56 -19 113 -41 127 -48 83 -42 468 -95 660 -91 165 4 425 44 530 80 98 35 229 93 270 120 20 13 58 35 85 49 28 14 84 52 125 86 95 76 123 88 151 60 24 -24 21 -60 -17 -204 -13 -49 -36 -135 -50 -189 -49 -185 -31 -201 285 -255 115 -20 175 -46 186 -81 5 -15 15 -20 43 -20 62 1 118 109 158 310 18 85 46 208 63 272 16 64 37 159 46 210 9 51 27 127 40 168 13 42 33 130 45 195 11 66 34 167 50 225 16 58 45 182 64 276 19 94 41 187 50 208 57 137 3 179 -299 236 -88 16 -187 39 -220 50 -33 11 -112 30 -175 41 -63 12 -164 34 -225 50 -60 16 -164 40 -230 53 -66 14 -183 41 -260 62 -288 78 -302 71 -345 -167 -11 -64 -34 -156 -50 -205 -65 -192 -39 -219 275 -279 355 -68 379 -103 207 -305 -233 -276 -562 -418 -912 -394 -143 9 -438 86 -516 134 -19 12 -61 35 -94 51 -168 81 -437 345 -520 509 -13 24 -33 61 -46 80 -43 65 -121 297 -139 415 -44 277 16 642 139 845 19 30 43 73 54 95 70 139 331 399 472 470 19 10 54 31 77 46 49 34 268 114 368 135 198 41 537 23 674 -35 37 -16 94 -36 126 -46 124 -36 349 -189 481 -326 68 -72 156 -184 203 -262 43 -70 83 -78 226 -48 50 10 161 27 249 36 135 15 162 21 184 40 40 35 35 87 -17 173 -22 37 -41 73 -41 79 0 38 -210 322 -330 446 -178 186 -494 402 -665 457 -22 7 -74 28 -116 46 -226 99 -692 149 -969 104z M21320 3909 c-74 -4 -840 -7 -1701 -8 -1527 -1 -1567 -1 -1590 -20 -24 -19 -24 -19 -29 -1863 -5 -1800 -5 -1845 14 -1931 20 -87 20 -87 1786 -87 1765 0 1765 0 1778 65 16 84 16 519 1 565 -23 64 61 61 -1459 60 -865 -1 -1386 3 -1397 9 -48 25 -55 44 -63 188 -15 238 -16 665 -2 690 31 57 -46 54 1428 54 1472 -1 1402 -3 1440 54 15 24 17 56 17 293 0 266 0 266 -27 289 -15 13 -37 23 -49 23 -12 0 -636 2 -1387 3 -1307 2 -1366 3 -1392 20 -40 27 -39 23 -40 456 0 431 0 428 55 461 31 19 63 20 1420 20 1527 0 1433 -4 1456 61 15 44 15 519 0 553 -21 46 -70 54 -259 45z M14548 3809 c-27 -15 -35 -37 -58 -150 -12 -57 -30 -135 -42 -174 -11 -38 -33 -131 -49 -205 -16 -74 -40 -178 -54 -230 -14 -52 -34 -142 -46 -200 -11 -58 -31 -139 -44 -180 -12 -41 -37 -148 -55 -238 -17 -90 -40 -189 -51 -220 -11 -31 -29 -104 -40 -162 -10 -58 -30 -148 -44 -200 -14 -52 -34 -138 -46 -190 -12 -52 -41 -174 -64 -270 -24 -96 -50 -214 -59 -261 -9 -47 -25 -112 -36 -143 -11 -32 -35 -135 -54 -229 -19 -95 -42 -192 -51 -217 -9 -25 -27 -99 -40 -165 -13 -66 -31 -151 -39 -190 -9 -38 -16 -96 -16 -128 0 -57 0 -57 1947 -55 1946 3 1946 3 1965 68 20 74 27 515 8 565 -22 58 52 56 -1533 55 -799 0 -1462 0 -1474 0 -68 1 -79 72 -34 219 16 53 43 166 60 251 17 86 39 181 50 213 11 32 32 118 46 192 14 73 39 180 55 237 17 57 37 142 45 190 9 48 24 116 35 150 23 78 53 206 74 319 9 47 25 112 36 143 10 31 35 138 55 237 19 99 44 202 55 228 10 27 28 100 40 162 29 154 55 260 81 333 25 71 21 108 -15 131 -30 20 -206 70 -277 80 -30 4 -96 16 -148 26 -103 21 -157 23 -183 8z"/>
+    </g>
+  </svg>
+  <div class="credit">by Viktoria Syuzyova</div>
+</div>
+<div class="as-sticker"><img src="img/as5-sticker.png" alt="Academy Stars 5"></div>
+<script>
+const D = {"T": {"N": ["noun", "noun", "существительное", "box, hat, sock", ""], "NP": ["noun", "plural noun", "существительное во мн. ч.", "cats, cookies, boxes", ""], "FOOD": ["noun", "noun — food", "существительное: еда", "pizza, carrot", ""], "ANIMAL": ["noun", "noun — animal", "существительное: животное", "penguin, cow", ""], "BODY": ["noun", "noun — part of the body", "существительное: часть тела", "nose, foot", ""], "CLOTH": ["noun", "noun — clothes", "существительное: одежда", "scarf, boots", ""], "V": ["verb", "verb", "глагол (начальная форма)", "dance, jump, eat", ""], "VING": ["verb", "verb + -ing", "глагол с окончанием -ing", "singing, running", ""], "VPAST": ["verb", "verb — past simple", "глагол в Past Simple", "jumped, ate, went", ""], "ADJ": ["adjective", "adjective", "прилагательное", "funny, cold, huge", ""], "COMP": ["adjective", "comparative adjective", "сравнительная степень", "bigger, more beautiful", ""], "ADV": ["adverb", "adverb", "наречие (как?)", "quickly, loudly", ""], "PREP": ["preposition", "preposition of place", "предлог места", "under, on, behind, next to", ""], "EXCL": ["exclamation", "exclamation", "восклицание", "Wow! Oops! Yuck!", ""], "NUM": ["number", "number", "числительное", "seven, 100", ""]}, "CORE": {"noun": ["Noun", "существительное", "предмет, человек, животное, место: <i>a tree, snow, Santa</i>", ""], "verb": ["Verb", "глагол", "действие: <i>run, eat, sing, was</i>", ""], "adjective": ["Adjective", "прилагательное", "какой? <i>cold, red, funny, bigger</i>", ""], "adverb": ["Adverb", "наречие", "как? <i>quickly, loudly, happily</i>", ""], "preposition": ["Preposition", "предлог", "где? <i>under, on, behind, next to</i>", ""], "exclamation": ["Exclamation", "восклицание", "эмоция: <i>Wow! Oops! Hooray!</i>", ""], "number": ["Number", "числительное", "сколько? <i>three, twenty, 100</i>", ""]}, "KIDS": [["ksyusha", "Ксюша Б.", "✈️"], ["semyon", "Семён К.", "✈️"], ["anton", "Антон Л.", "✈️"], ["nastya", "Настя С.", "✈️"], ["dinar", "Динар Ш.", "✈️"]], "S": {"ksyusha": [{"title": "The Snowman Who Came to School", "text": "On the last day before the holidays, a snowman walked into our classroom. He was very {ADJ} and had a {N} on his head. “{EXCL}” said our teacher. The snowman sat {PREP} the window and started {VING}. Then he {VPAST} {ADV} and ate {NUM} {NP} from our lunch boxes. “I'm {COMP} than your teacher!” he said. We all laughed together. He wanted to {V} with us all day, but the room was too warm, and he turned into a puddle!", "det": [["walked", "verb"], ["classroom", "noun"], ["warm", "adjective"], ["together", "adverb"], ["into", "preposition"]]}, {"title": "Grandma's Winter Holiday", "text": "This winter my grandma decided to go on holiday to the North Pole. She packed a {ADJ} suitcase with {NUM} {NP} and her favourite {CLOTH}. On the plane she was {VING} all the time. When she arrived, a polar bear {VPAST} {ADV} and said, “{EXCL} Welcome!” Grandma was {COMP} than the bear, so she wasn't afraid. They had hot {FOOD} together {PREP} a big igloo. Now Grandma wants to {V} there every year.", "det": [["packed", "verb"], ["plane", "noun"], ["afraid", "adjective"], ["together", "adverb"]]}], "semyon": [{"title": "The Ice Hockey Match", "text": "On Saturday our class played ice hockey against the teachers. The ice was {ADJ} and {COMP} than a mirror. Our goalkeeper wore {NUM} {NP} to keep warm. In the first minute I {VPAST} {ADV}, and the puck flew {PREP} the goal. “{EXCL}” shouted everybody. Then our head teacher fell on his {BODY} and started {VING}. After the match we drank hot chocolate and ate {FOOD}. The teachers were sad, but next year they want to {V} again.", "det": [["played", "verb"], ["goalkeeper", "noun"], ["sad", "adjective"], ["again", "adverb"]]}, {"title": "Father Frost's Broken Sleigh", "text": "On New Year's Eve Father Frost's sleigh stopped in the middle of our street. “{EXCL}” he cried. “My {ADJ} reindeer are tired!” My brother and I {VPAST} to help him. We pushed the sleigh {ADV}, but it was {COMP} than a bus. Then our dog came out and started {VING}. Father Frost laughed and gave us {NUM} {NP} and a big {N}. Then he put the dog {PREP} the sleigh and flew away. Now our dog can {V} in the sky!", "det": [["stopped", "verb"], ["street", "noun"], ["tired", "adjective"], ["away", "adverb"]]}], "anton": [{"title": "The Talking Christmas Tree", "text": "Last December we bought a Christmas tree at the market. At home we put {NUM} {NP} and some {ADJ} lights on it. Suddenly the tree opened its eyes and said, “{EXCL} I'm hungry!” My sister {VPAST} {ADV} into the kitchen and brought it some {FOOD}. The tree was very happy and started {VING}. It was {COMP} than our TV! At night it moved {PREP} the sofa because it wanted to {V} with us. Now we call it our {N} tree.", "det": [["bought", "verb"], ["market", "noun"], ["hungry", "adjective"], ["suddenly", "adverb"]]}, {"title": "A Very Strange Present", "text": "On Christmas morning I found a {ADJ} box {PREP} the tree. It was {COMP} than my bed! I opened it {ADV}, and inside there was a {ANIMAL} with {NUM} {NP}. “{EXCL}” I said. The animal looked at me and started {VING}. Mum and Dad {VPAST} when they saw it. We gave it some {FOOD} and a warm blanket. Now it lives in our garage, and every morning it wants to {V} with me before school.", "det": [["found", "verb"], ["garage", "noun"], ["warm", "adjective"], ["inside", "adverb"]]}], "nastya": [{"title": "The School New Year Concert", "text": "Every December our school has a New Year concert. This year I was a snowflake. My costume was {ADJ} and had {NUM} {NP} on it. Before the concert I {VPAST} for an hour because I was nervous. When the music started, I danced {ADV}. Suddenly a {ANIMAL} ran onto the stage and sat {PREP} the piano. “{EXCL}” said our music teacher. The children started {VING}, and the concert was {COMP} than last year. Now I want to {V} on a big stage!", "det": [["concert", "noun"], ["nervous", "adjective"], ["danced", "verb"], ["suddenly", "adverb"]]}, {"title": "Cookies for Father Frost", "text": "On New Year's Eve my mum and I decided to bake cookies for Father Frost. We needed flour, sugar and {NUM} {NP}. I mixed everything {ADV}, but then I dropped a {ADJ} {FOOD} into the bowl! “{EXCL}” said Mum. The cookies were {COMP} than usual. We put them {PREP} the Christmas tree and went to bed. In the morning the plate was empty, and there was a note: “Thank you! I {VPAST} all night. Now I want to {V}. Love, Father Frost.” Who was {VING} in our kitchen?", "det": [["decided", "verb"], ["bowl", "noun"], ["empty", "adjective"], ["then", "adverb"]]}], "dinar": [{"title": "The Penguin on the Bus", "text": "During the winter holidays I took a bus to the city centre. At the next stop a penguin got on! It was wearing a {ADJ} {CLOTH} and carrying {NUM} {NP}. “{EXCL}” said the driver. The penguin sat {PREP} me and started {VING}. Then it {VPAST} {ADV} and gave everybody some {FOOD}. It was {COMP} than any passenger on the bus. At the last stop it said, “I want to {V} in the park!” and jumped off.", "det": [["took", "verb"], ["driver", "noun"], ["last", "adjective"], ["then", "adverb"]]}, {"title": "The Big Snowball Fight", "text": "After school we had a big snowball fight in the park. There were {NUM} {NP} in my team. I made a {ADJ} snowball and threw it {ADV} at my friend. It hit his {BODY}! “{EXCL}” he shouted. Then everybody started {VING}. My friend was {COMP} than me, so he {VPAST} after me. I hid {PREP} a tree, but a dog found me. In the end we were cold and wet, so we went home to drink hot {FOOD} and {V}.", "det": [["threw", "verb"], ["team", "noun"], ["wet", "adjective"], ["then", "adverb"]]}]}};
+const SORT = [["snowman", "noun"], ["presents", "noun"], ["reindeer", "noun"], ["decorate", "verb"], ["sang", "verb"], ["wrapping", "verb"], ["bright", "adjective"], ["colder", "adjective"], ["sparkly", "adjective"], ["quickly", "adverb"], ["loudly", "adverb"], ["under", "preposition"], ["next to", "preposition"], ["Wow!", "exclamation"], ["Hooray!", "exclamation"], ["twelve", "number"]];
+const G = {"order": ["noun", "verb", "adjective", "adverb", "preposition", "exclamation", "number"], "det_opts": ["noun", "verb", "adjective", "adverb", "preposition"], "checks": ["VING", "VPAST", "NP", "COMP", "ADV"]};
+const ORDER = G.order;
+const col = p => getComputedStyle(document.documentElement).getPropertyValue('--c-'+p).trim();
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem('angle_madlibs::'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem('angle_madlibs::'+k, JSON.stringify(v)); }catch(e){} } };
+document.querySelectorAll('.garland').forEach(g=>{ g.innerHTML = '<i></i>'.repeat(18); });
+/* pages */
+function go(i){ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', +p.dataset.page===+i)); document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', +t.dataset.go===+i)); $('#scrollArea').scrollTop=0; }
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go); });
+/* POS cards */
+$('#posGrid').innerHTML = ORDER.map(p=>{ const c=D.CORE[p]; return `<div class="pos-card" style="background:${col(p)}">${c[3]?`<span class="emo">${c[3]}</span>`:''}<b>${c[0]}</b><span class="ru2">${c[1]}</span><div class="ex">${c[2]}</div></div>`; }).join('');
+/* warm-up sort */
+let sortSel=null;
+function buildSort(){
+  const done = store.get('sort',{});
+  $('#sortChips').innerHTML = SORT.map(([w,p],i)=>`<button type="button" class="chip${done[i]?' done':''}" data-i="${i}" ${done[i]?`style="background:${col(p)};border-color:${col(p)}"`:''}>${w}</button>`).join('');
+  $('#sortBins').innerHTML = ORDER.map(p=>`<div class="bin" data-p="${p}" style="border-color:${col(p)}"><div class="bt" style="color:${col(p)}">${D.CORE[p][0]}</div><div class="br">${D.CORE[p][1]}</div><div class="in">${SORT.map(([w,q],i)=>done[i]&&q===p?`<span style="background:${col(p)}">${w}</span>`:'').join('')}</div></div>`).join('');
+  const n=Object.keys(done).length; $('#sortMsg').className='msg ok'; $('#sortMsg').textContent = n===SORT.length ? '🎉 Brilliant! All '+n+' words sorted.' : (n? n+' / '+SORT.length+' sorted' : '');
+}
+$('#sortChips').addEventListener('click', e=>{ const c=e.target.closest('.chip'); if(!c||c.classList.contains('done')) return; document.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel')); c.classList.add('sel'); sortSel=+c.dataset.i; });
+$('#sortBins').addEventListener('click', e=>{ const b=e.target.closest('.bin'); if(!b) return; if(sortSel===null){ $('#sortMsg').className='msg no'; $('#sortMsg').textContent='First tap a word.'; return; }
+  const [w,p]=SORT[sortSel]; if(b.dataset.p===p){ const d=store.get('sort',{}); d[sortSel]=1; store.set('sort',d); sortSel=null; buildSort(); }
+  else { $('#sortMsg').className='msg no'; $('#sortMsg').textContent = '“'+w+'” is not '+(/^[aeiou]/i.test(b.dataset.p)?'an ':'a ')+b.dataset.p+'. Try again!'; } });
+$('#sortReset').onclick=()=>{ store.set('sort',{}); sortSel=null; buildSort(); };
+buildSort();
+/* mad libs */
+let kid=null, gi=null;
+$('#kids').innerHTML = D.KIDS.map(([id,name,g])=>`<button type="button" class="kid" data-k="${id}">${name} <span>${g}</span></button>`).join('');
+$('#kids').addEventListener('click', e=>{ const b=e.target.closest('.kid'); if(!b) return; kid=b.dataset.k; gi=null; document.querySelectorAll('.kid').forEach(x=>x.classList.toggle('on',x===b));
+  $('#gamePick').hidden=false; $('#games').innerHTML = D.S[kid].map((s,i)=>`<button type="button" class="game" data-g="${i}">Game ${i+1}<small>${s.title}</small></button>`).join('');
+  ['#collect','#storyCard','#detCard'].forEach(s=>$(s).hidden=true); });
+$('#games').addEventListener('click', e=>{ const b=e.target.closest('.game'); if(!b) return; openGame(+b.dataset.g); });
+function blanks(s){ return [...s.text.matchAll(/\{(\w+)\}/g)].map(m=>m[1]); }
+function openGame(i){
+  gi=i; document.querySelectorAll('.game').forEach(x=>x.classList.toggle('on',+x.dataset.g===i));
+  const s=D.S[kid][i], saved=store.get(kid+'/'+i,[]);
+  $('#wlist').innerHTML = blanks(s).map((t,n)=>{ const [core,en,ru,ex,emo]=D.T[t]; return `<div class="w"><span class="n">${n+1}</span><div><div class="lab"><span class="tag" style="background:${col(core)}">${emo?`<span class="emo">${emo}</span>`:''}${en}</span><span class="ru">${ru}</span></div><input type="text" data-n="${n}" data-t="${t}" value="${(saved[n]||'').replace(/"/g,'&quot;')}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. ${ex.split(',')[0].trim()}"><div class="hint">e.g. ${ex}</div><div class="warn"></div></div></div>`; }).join('');
+  $('#wlist').querySelectorAll('input').forEach(inp=>check(inp));
+  $('#collect').hidden=false; $('#storyCard').hidden=true; $('#detCard').hidden=true; $('#collectMsg').textContent='';
+  $('#collect').scrollIntoView({behavior:'smooth',block:'start'});
+}
+const IRR_PAST='went ate saw came ran took made gave found flew fell sat sang swam drank wrote got had did said told bought brought caught thought threw broke drove rode won lost left met put cut hit read slept kept felt heard knew became began built chose drew forgot froze hid held hurt let lay lit paid sold sent shook shot shut spent stood stole stuck taught tore understood woke wore'.split(' ');
+const IRR_PL='children people men women mice feet teeth geese sheep fish deer reindeer'.split(' ');
+const ADV_OK='fast well hard often never always soon together again here there now today tomorrow yesterday very too almost late early outside inside upstairs downstairs away back'.split(' ');
+const PREP_OK='in on under behind above below between next to near opposite in front of inside outside over into onto through across along around beside by at against among towards'.split(' ');
+function check(inp){
+  const v=inp.value.trim().toLowerCase(), t=inp.dataset.t, w=inp.parentNode.querySelector('.warn'); let m='';
+  const C=G.checks;
+  if(v){
+    const last=v.split(/\s+/).pop();
+    if(C.includes('VING') && t==='VING' && !/[a-z]{2,}ing$/.test(last)) m='A verb + -ing should end in -ing: dancing, swimming.';
+    else if(C.includes('VPAST') && t==='VPAST' && !/ed$/.test(last) && !IRR_PAST.includes(last)) m='Past simple: -ed (jumped) or irregular (went, ate). Are you sure?';
+    else if(C.includes('NP') && t==='NP' && !/s$/.test(last) && !IRR_PL.includes(last)) m='A plural noun usually ends in -s: cats, boxes. Irregular: mice, feet.';
+    else if(C.includes('COMP') && t==='COMP' && !/er$/.test(last) && !/^more |^less /.test(v) && !['better','worse','further','farther'].includes(last)) m='Comparative: -er (colder) or more + adjective (more beautiful).';
+    else if(C.includes('ADV') && t==='ADV' && !/ly$/.test(last) && !ADV_OK.includes(v)) m='Many adverbs end in -ly: quickly, loudly. Are you sure?';
+    else if(t==='PREP' && v==='between') m='“Between” needs two things. Choose another one: under, on, behind, next to…';
+  }
+  w.textContent = m ? '🤔 '+m : '';
+}
+$('#wlist').addEventListener('input', e=>{ if(!e.target.matches('input')) return; check(e.target); const arr=[...$('#wlist').querySelectorAll('input')].map(i=>i.value); store.set(kid+'/'+gi,arr); });
+$('#clearWords').onclick=()=>{ store.set(kid+'/'+gi,[]); openGame(gi); };
+function esc(s){ return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+$('#reveal').onclick=()=>{
+  const inps=[...$('#wlist').querySelectorAll('input')]; const empty=inps.filter(i=>!i.value.trim());
+  if(empty.length){ $('#collectMsg').textContent='Fill in all the words first ('+empty.length+' left).'; empty[0].focus(); return; }
+  $('#collectMsg').textContent='';
+  const s=D.S[kid][gi]; let n=0; const used=new Set();
+  let txt=s.text;
+  s.det.forEach(([w])=>{ txt = txt.replace(new RegExp('(^|[^\\w>])('+w.replace(/ /g,'\\s')+')(?=[^\\w]|$)','i'), (m,a,b)=>a+'⟦'+b+'⟧'); });
+  let out = txt.replace(/\{(\w+)\}/g,(m,t)=>{ const val=inps[n++].value.trim(); const core=D.T[t][0]; used.add(core);
+    return `<span class="fill"><b style="background:${col(core)}">${esc(val)}</b><small style="color:${col(core)}">${D.T[t][1]}</small></span>`; });
+  out = out.replace(/⟦(.+?)⟧/g,'<span class="det">$1</span>');
+  out = out.replace(/\b([Aa]) (<span class="fill"><b[^>]*>)([aeiouAEIOU])/g,(m,a,sp,v)=>(a==='A'?'An ':'an ')+sp+v);
+  $('#storyTitle').textContent = '🎄 '+s.title; $('#story').innerHTML = out;
+  $('#legend').innerHTML = ORDER.filter(p=>used.has(p)).map(p=>`<span class="tag" style="background:${col(p)}">${D.CORE[p][0]} · ${D.CORE[p][1]}</span>`).join('');
+  $('#det').innerHTML = s.det.map(([w,p],i)=>`<div class="dq" data-p="${p}"><span class="word">${w}</span><span class="opts">${G.det_opts.map(o=>`<button type="button" class="opt" data-o="${o}">${o}</button>`).join('')}</span></div>`).join('');
+  $('#detScore').textContent='';
+  $('#storyCard').hidden=false; $('#detCard').hidden=false; $('#storyCard').scrollIntoView({behavior:'smooth',block:'start'});
+  burst();
+};
+$('#det').addEventListener('click', e=>{ const o=e.target.closest('.opt'); if(!o) return; const q=o.closest('.dq'); if(q.dataset.done) return;
+  if(o.dataset.o===q.dataset.p){ o.classList.add('right'); o.style.background=col(q.dataset.p); q.dataset.done= q.dataset.tries ? 'late':'first'; }
+  else { o.classList.add('wrong'); q.dataset.tries=(+(q.dataset.tries||0)+1); }
+  const all=[...$('#det').querySelectorAll('.dq')]; if(all.every(x=>x.dataset.done)){ const f=all.filter(x=>x.dataset.done==='first').length; $('#detScore').textContent = '🔍 '+f+' / '+all.length+' on the first try!'+(f===all.length?' Super detective! 🌟':''); } });
+$('#otherGame').onclick=()=>openGame(gi===0?1:0);
+$('#again').onclick=()=>{ store.set(kid+'/'+gi,[]); openGame(gi); };
+/* snow */
+(function(){ const c=$('#snow'), x=c.getContext('2d'); let W,H,f=[]; function rs(){ W=c.width=innerWidth; H=c.height=innerHeight; } rs(); addEventListener('resize',rs);
+  for(let i=0;i<70;i++) f.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*.9,d:Math.random()*6});
+  let extra=[]; window.burst=()=>{ for(let i=0;i<60;i++) extra.push({x:Math.random()*W,y:-10-Math.random()*200,r:3+Math.random()*3,s:1.5+Math.random()*2,d:Math.random()*6,c:['#FED500','#C8263B','#2E9E5B','#fff'][i%4],life:400}); };
+  (function loop(){ x.clearRect(0,0,W,H); x.fillStyle='rgba(255,255,255,.85)';
+    f.forEach(p=>{ p.y+=p.s; p.x+=Math.sin((p.y+p.d*50)/40)*.4; if(p.y>H){p.y=-5;p.x=Math.random()*W;} x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill(); });
+    extra=extra.filter(p=>(p.life--)>0 && p.y<H+10); extra.forEach(p=>{ p.y+=p.s; p.x+=Math.sin((p.y+p.d*50)/30); x.fillStyle=p.c; x.fillRect(p.x,p.y,p.r,p.r*1.6); });
+    requestAnimationFrame(loop); })(); })();
+</script>
+</body>
+</html>
