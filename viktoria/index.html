@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Виктория Сюзёва — ANGLE</title>
-<meta name="claude:search" content="Страница-визитка учителя английского и основателя студии ANGLE: о преподавателе, опыте и квалификации, результатах учеников, учебной платформе, системе наград со стикерами, отзывах, стоимости занятий занятиях для детей, подростков и взрослых и связи в Telegram. Светлая сдержанная страница с портретом и фиолетовыми акцентами.">
+<meta name="claude:search" content="Страница-визитка учителя английского и основателя студии ANGLE: о преподавателе, опыте и квалификации, результатах учеников, учебной платформе, системе наград со стикерами, отзывах, стоимости занятий занятиях для детей, подростков и взрослых и связи в Telegram и MAX. Светлая сдержанная страница с портретом и фиолетовыми акцентами.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Меня зовут Виктория, и я являюсь основателем ANGLE (2015). Преподаю английский с 2009 года, занятия онлайн.">
 <style>
@@ -40,6 +40,9 @@ p{margin:0 0 16px}
 .nav a{font-size:15px;color:#fff;text-decoration:none;font-weight:700}
 .hero .btn{background:var(--yellow);color:var(--ink)}
 .hero .btn:hover{background:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost{background:transparent!important;color:#fff!important;border:2px solid rgba(255,255,255,.6)}
+.btn.ghost:hover{background:rgba(255,255,255,.15)!important}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center;padding:40px 0 88px}
 .hero .role{font-size:15px;color:var(--yellow);margin-bottom:22px}
 .hero h1{font-size:clamp(44px,7vw,76px);letter-spacing:-.02em;margin-bottom:28px;color:#fff}
@@ -65,7 +68,10 @@ p{margin:0 0 16px}
       <p class="role">Учитель английского · основатель ANGLE</p>
       <h1>Виктория <b>Сюзёва</b></h1>
       <p class="lead">Приветствую вас в своей студии английского! Меня зовут Виктория, и я являюсь основателем ANGLE (2015). Со мной вы выучите английский без надрыва, прислушиваясь к себе.</p>
+      <div class="acts">
       <a class="btn" href="https://t.me/suzermann" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>Написать в Telegram</a>
+        <a class="btn ghost" href="https://max.ru/u/f9LHodD0cOJ77rZD0NYwV0VFdPl-IMCoK270ylXtiuXKS2kjVJqC_xUse8k" target="_blank" rel="noopener">Написать в MAX</a>
+      </div>
     </div>
     <div class="frame">
       <div class="portrait">
@@ -340,8 +346,11 @@ p{margin:0 0 16px}
 <style>
 .contact{position:relative;background:var(--wash);color:#fff;text-align:center;padding:120px 0 128px;clip-path:polygon(0 6%,100% 0,100% 100%,0 100%)}
 .contact h2{font-size:clamp(30px,4.6vw,46px);margin-bottom:34px}
+.contact h2{margin-bottom:14px!important}
+.contact .fast{margin:0 0 30px;opacity:.9}
 .contact .btn{background:var(--yellow);color:var(--ink)}
 .contact .btn:hover{background:#fff}
+.contact .acts{justify-content:center}
 .contact .tg{margin-top:18px;font-size:15px;opacity:.85}
 .badge{position:absolute;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2;display:flex;flex-direction:column;align-items:flex-start;color:var(--yellow);pointer-events:none}
 .badge img{width:100px;height:auto;display:block}
@@ -352,7 +361,11 @@ p{margin:0 0 16px}
 <section class="contact" id="contact">
   <div class="wrap">
     <h2>Отправимся исследовать язык вместе?</h2>
+    <p class="fast">Я отвечаю практически сразу.</p>
+    <div class="acts">
     <a class="btn" href="https://t.me/suzermann" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>Написать в Telegram</a>
+      <a class="btn ghost" href="https://max.ru/u/f9LHodD0cOJ77rZD0NYwV0VFdPl-IMCoK270ylXtiuXKS2kjVJqC_xUse8k" target="_blank" rel="noopener">Написать в MAX</a>
+    </div>
     <p class="tg">@suzermann</p>
   </div>
   <div class="badge" aria-hidden="true"><img src="/assets/brand/angle-wordmark.svg" alt=""><span>by Viktoria Syuzyova</span></div>
