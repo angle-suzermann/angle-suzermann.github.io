@@ -327,7 +327,8 @@ function injectHead(dir) {
     const celebrationTag=isMaterial&&!isTracker?`<script src="${BASE}/assets/confetti.js?v=4" defer></script>\n`:'';
     cleaned=cleaned.replace(/homework-photos\.js\?v=[12](?![0-9])/g,'homework-photos.js?v=3').replace(/homework-submit\.js\?v=[^"'\s<]+/g,'homework-submit.js?v=review15');
     cleaned=cleaned.replace(/(\/assets\/(?:sticker-data|sticker-logic)\.js)(?:\?[^\x22\x27\s<>]*)?(?=[\x22\x27])/g, '$1?v=13');
-    const fixedBadgeTag=`<script src="${BASE}/assets/fixed-badge.js?v=10" defer></script>\n`;
+    /* страница со своим бейджем (визитка /viktoria/) отключает общий плавающий бейдж метой angle:no-fixed-badge */
+    const fixedBadgeTag=/<meta\b[^>]*name=["']angle:no-fixed-badge["']/i.test(cleaned)?'':`<script src="${BASE}/assets/fixed-badge.js?v=10" defer></script>\n`;
     const tags = `${celebrationTag}${fixedBadgeTag}${trackerBadgeTag}${rewardTag}${pickerTag}${photoTag}${submissionTag}${scopeTag}${iconTags}${ogTags(cleaned, p)}${swTag}${wxTag}${ttTag}${wtTag}${worksheetUi}`;
     const out = !hasHead
       ? `${tags}${cleaned}`

@@ -6,6 +6,7 @@
 <title>Виктория Сюзёва — ANGLE</title>
 <meta name="claude:search" content="Страница-визитка учителя английского и основателя студии ANGLE: о преподавателе, опыте и квалификации, результатах учеников, учебной платформе, системе наград со стикерами, отзывах, стоимости занятий занятиях для детей, подростков и взрослых и связи в Telegram и MAX. Светлая сдержанная страница с портретом и фиолетовыми акцентами.">
 <meta name="robots" content="noindex, nofollow">
+<meta name="angle:no-fixed-badge" content="1">
 <meta name="description" content="Меня зовут Виктория, и я являюсь основателем ANGLE (2015). Преподаю английский с 2009 года, занятия онлайн.">
 <style>
 @font-face{font-family:'Apercu Pro';src:url('/assets/fonts/apercu-pro-400.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -81,6 +82,25 @@ p{margin:0 0 16px}
 </div>
 
 <style>
+html{scroll-padding-top:64px}
+.toc{position:sticky;top:0;z-index:20;background:rgba(247,246,244,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+.toc .wrap::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:15px;font-weight:700;color:var(--purple);text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.toc a:hover,.toc a:focus-visible{background:var(--yellow);color:var(--ink);outline:none}
+</style>
+<nav class="toc" aria-label="Разделы страницы"><div class="wrap">
+  <a href="#about">Обо мне</a>
+  <a href="#results">Результаты</a>
+  <a href="#platform">Платформа</a>
+  <a href="#formats">Занятия</a>
+  <a href="#start">Как начать</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#price">Стоимость</a>
+  <a href="#contact">Связаться</a>
+</div></nav>
+
+<style>
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
 .facts div{padding:32px 20px 32px 0}
 .facts div+div{border-left:1px solid var(--line);padding-left:24px}
@@ -101,7 +121,7 @@ p{margin:0 0 16px}
 .txt p:last-child{margin:0}
 </style>
 <div class="wrap">
-  <section class="row">
+  <section class="row" id="about">
     <div class="label">Обо мне</div>
     <div class="txt">
       <p>Я настоящий фанат английского языка, а также абсолютно системный человек, который объясняет сложное просто, а трудное к пониманию делает совершенно естественным.</p>
@@ -110,7 +130,7 @@ p{margin:0 0 16px}
     </div>
   </section>
 
-  <section class="row">
+  <section class="row" id="experience">
     <div class="label">Опыт и квалификация</div>
     <div class="txt">
       <p>Я преподаю английский около шестнадцати лет, и за это время было много всего: сертификация ICELT (In-service Certificate in English Language Teaching) от Кембриджского университета, десятки воркшопов от ведущих мировых преподавателей английского, которые со временем стали друзьями, и выпущенные поколения учеников, которые идут по жизни, великолепно говоря по-английски.</p>
@@ -126,7 +146,7 @@ p{margin:0 0 16px}
 .res li::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-left:2px solid var(--yellow);border-top:2px solid var(--yellow)}
 @media(max-width:760px){.res{grid-template-columns:1fr;gap:20px}}
 </style>
-  <section class="row">
+  <section class="row" id="results">
     <div class="label">Результаты учеников</div>
     <ul class="res">
       <li>Кто-то из моих студентов продолжает учёбу в международных школах и подтверждает там уровень вплоть до C1 на внутреннем тестировании.</li>
@@ -138,7 +158,7 @@ p{margin:0 0 16px}
   </section>
 
 
-  <section class="row">
+  <section class="row" id="why">
     <div class="label">Почему ANGLE</div>
     <div class="txt">
       <p>В ANGLE (от англ. angle — угол) студенты учат английский язык под совершенно новым углом, не так, как это делают в школах и университетах.</p>
@@ -162,7 +182,7 @@ p{margin:0 0 16px}
 @media(max-width:760px){.plat{grid-template-columns:1fr;gap:26px}.stickers img{width:72px;height:72px}}
 </style>
 <div class="wrap">
-  <section class="row">
+  <section class="row" id="platform">
     <div class="label">Платформа ANGLE</div>
     <div class="txt">
       <p>Детей легко перегрузить, поэтому на каждой странице одно задание, короткая инструкция и большие кнопки, и всё сделано в первую очередь под телефон. Ответы сохраняются сами, так что можно остановиться и вернуться позже, а одна кнопка скачивает письменные ответы ученика в PDF на фирменном бланке ANGLE.</p>
@@ -170,7 +190,7 @@ p{margin:0 0 16px}
     </div>
   </section>
 
-  <section class="row">
+  <section class="row" id="rewards">
     <div class="label">Награды</div>
     <div class="txt">
       <div class="stickers">
@@ -249,7 +269,7 @@ p{margin:0 0 16px}
 @media(max-width:760px){.two{grid-template-columns:1fr;gap:28px}}
 </style>
 <div class="wrap">
-  <section class="row">
+  <section class="row" id="lesson">
     <div class="label">Как проходит урок в группе</div>
     <div>
       <p class="after" style="margin-top:0">После того, как мы подключились, мы ждём всех и обсуждаем, как у нас дела. Далее любое занятие делится на этапы.</p>
@@ -277,7 +297,7 @@ p{margin:0 0 16px}
     </div>
   </section>
 
-  <section class="row">
+  <section class="row" id="start">
     <div class="label">Как попасть в группу</div>
     <ol class="steps">
       <li><b>Знакомство</b>Обсуждаем с вами цели изучения английского языка, предыдущий опыт, приоритеты, школьную успеваемость и пособия, по которым занимались ранее.</li>
