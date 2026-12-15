@@ -2074,7 +2074,7 @@ fs.writeFileSync(path.join(staffDir, 'index.html'), page({
   </div>
   <div id="courseTilesWrap">
   <p class="count" id="staffSummary">${esc(staffSummary)}</p>
-  <div class="tile-grid" style="margin-bottom:14px"><a class="tracker-symbol" href="${BASE}/all-trackers/" title="Все трекеры" aria-label="Все трекеры"><img src="${BASE}/assets/brand/material-icons/tracker-rings-3d.png?v=1" alt="" width="84" height="84"></a></div>
+  <div class="tile-grid" style="margin-bottom:14px"><a class="tracker-symbol" href="${BASE}/all-trackers/" title="Все трекеры" aria-label="Все трекеры"><img src="${BASE}/assets/brand/material-icons/tracker-rings-3d.png?v=1" alt="" width="84" height="84"></a><a class="tracker-symbol card-symbol" href="${BASE}/viktoria/" title="Моя визитка" aria-label="Моя визитка"><img src="${BASE}/viktoria/photo.jpg" alt="" width="84" height="84"></a></div>
 ${staffTileFamilyBlocks}
 ${staffTileStandaloneBlock}
   </div>

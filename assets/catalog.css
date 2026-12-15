@@ -619,6 +619,8 @@ body{ position: relative; }
 .tracker-symbol{display:inline-block;margin:0 0 10px;line-height:0;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 4px 8px rgba(30,15,45,.35));transition:transform .15s}
 .tracker-symbol img{display:block;width:84px;height:84px}
 .tracker-symbol:active{transform:scale(.94)}
+/* визитка Виктории в панели преподавателя (15.12.2026) */
+.card-symbol img{border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid #FED500;box-sizing:border-box}
 
 /* Панель учителя, 08.12.2026: поиск, крошки и счётчик раздела — одной строкой;
    «← Назад» (шаг назад по истории) — первой в этой строке на всех уровнях ниже главной. */
