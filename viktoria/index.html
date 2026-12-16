@@ -92,7 +92,6 @@ html{scroll-padding-top:64px}
 <nav class="toc" aria-label="Разделы страницы"><div class="wrap">
   <a href="#about">Обо мне</a>
   <a href="#results">Результаты</a>
-  <a href="#platform">Платформа</a>
   <a href="#formats">Занятия</a>
   <a href="#start">Как начать</a>
   <a href="#reviews">Отзывы</a>
@@ -101,44 +100,39 @@ html{scroll-padding-top:64px}
 </div></nav>
 
 <style>
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.facts div{padding:32px 20px 32px 0}
-.facts div+div{border-left:1px solid var(--line);padding-left:24px}
-.facts b{display:block;font-size:clamp(30px,4vw,42px);font-weight:400;line-height:1;color:var(--purple);margin-bottom:10px}
-.facts span{font-size:14px;color:var(--soft);line-height:1.4;display:block}
-@media(max-width:600px){.facts div{padding:24px 10px 24px 0}.facts div+div{padding-left:14px}}
-</style>
-<div class="wrap">
-  <div class="facts">
-    <div><b>2009</b><span>преподаю английский</span></div>
-    <div><b>2015</b><span>основала школу ANGLE</span></div>
-    <div><b>ICELT</b><span>кембриджская квалификация преподавателя</span></div>
-  </div>
-</div>
-
-<style>
 .txt{max-width:680px;font-size:18px}
 .txt p:last-child{margin:0}
+details.fold{display:block;padding:28px 0}
+details.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary .label{display:flex;align-items:center;gap:12px;padding:0;line-height:1.2;font-size:clamp(20px,2.4vw,24px);font-weight:700;color:var(--deep)}
+details.fold summary .label::before{margin:0;flex:none}
+details.fold .more{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--purple);white-space:nowrap}
+details.fold .more::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+details.fold[open] .more::after{transform:rotate(-135deg) translateY(-1px)}
+details.fold summary:focus-visible{outline:3px solid var(--yellow);outline-offset:6px}
+details.fold .txt{margin:22px 0 0 30px}
+@media(max-width:600px){details.fold .txt{margin-left:0}}
 </style>
 <div class="wrap">
-  <section class="row" id="about">
-    <div class="label">Обо мне</div>
+  <details class="row fold" id="about">
+    <summary><span class="label">Обо мне</span><span class="more">Читать</span></summary>
     <div class="txt">
       <p>Я настоящий фанат английского языка, а также абсолютно системный человек, который объясняет сложное просто, а трудное к пониманию делает совершенно естественным.</p>
       <p>Преподаю язык с 2009 года и помогаю ученикам покорить вершины в изучении английского. Я убеждена, что язык — это незаменимый инструмент для достижения академических и карьерных целей. Я уверена, что учиться никогда не рано, никогда не поздно и никогда не достаточно. Поэтому занятия в ANGLE направлены на всестороннее развитие навыков и критического мышления.</p>
       <p>А ещё представьте, сколько возможностей открывает перед нами знание языка! Общение в путешествиях, книги на английском, сериалы в оригинальной озвучке… больше не надо искать лучший дубляж!</p>
     </div>
-  </section>
+  </details>
 
-  <section class="row" id="experience">
-    <div class="label">Опыт и квалификация</div>
+  <details class="row fold" id="experience">
+    <summary><span class="label">Опыт и квалификация</span><span class="more">Читать</span></summary>
     <div class="txt">
       <p>Я преподаю английский около шестнадцати лет, и за это время было много всего: сертификация ICELT (In-service Certificate in English Language Teaching) от Кембриджского университета, десятки воркшопов от ведущих мировых преподавателей английского, которые со временем стали друзьями, и выпущенные поколения учеников, которые идут по жизни, великолепно говоря по-английски.</p>
       <p>Я работаю с детьми от семи лет и до молодых взрослых, индивидуально и в мини-группах онлайн.</p>
       <p>Готовлю к кембриджским экзаменам Starters, Movers, Flyers, A2 Key, B1 Preliminary и B1 Preliminary for Schools, B2 First (FCE) и CAE, к экзамену Wiseman Skills, а также к ОГЭ и ЕГЭ.</p>
       <p>Для своих учеников я сама создаю интерактивные материалы: домашние задания, тесты и трекеры прогресса, которые видят и ученики, и их родители.</p>
     </div>
-  </section>
+  </details>
 
 <style>
 .res{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 24px}
@@ -170,41 +164,6 @@ html{scroll-padding-top:64px}
 </div>
 
 <style>
-.plat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
-.plat h3{font-size:19px;font-weight:700;color:var(--deep);margin-bottom:8px}
-.plat p{font-size:16px;margin:0;color:var(--ink)}
-.stickers{display:flex;gap:14px;margin:0 0 26px;flex-wrap:wrap}
-.stickers img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(59,45,75,.15))}
-.tiers{list-style:none;margin:0 0 20px;padding:0;border-top:1px solid var(--line)}
-.tiers li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
-.tiers b{color:var(--purple)}
-.tiers span{color:var(--soft)}
-@media(max-width:760px){.plat{grid-template-columns:1fr;gap:26px}.stickers img{width:72px;height:72px}}
-</style>
-<div class="wrap">
-  <section class="row" id="platform">
-    <div class="label">Платформа ANGLE</div>
-    <div class="txt">
-      <p>Детей легко перегрузить, поэтому на каждой странице одно задание, короткая инструкция и большие кнопки, и всё сделано в первую очередь под телефон. Ответы сохраняются сами, так что можно остановиться и вернуться позже, а одна кнопка скачивает письменные ответы ученика в PDF на фирменном бланке ANGLE.</p>
-      <p>Вместо объяснений я отправляю родителям личную ссылку на карточку их ребёнка с кольцом прогресса. Через несколько недель работы родители получают короткий отчёт: что уже получается, над чем работаем сейчас и что дальше.</p>
-    </div>
-  </section>
-
-  <section class="row" id="rewards">
-    <div class="label">Награды</div>
-    <div class="txt">
-      <div class="stickers">
-        <img src="/assets/brand/rewards/eggdog-angle-homework.png" alt="">
-        <img src="/assets/brand/rewards/eggdog-angle-star.png" alt="">
-        <img src="/assets/brand/rewards/eggdog-angle-rocket.png" alt="">
-        <img src="/assets/brand/rewards/eggdog-angle-trophy.png" alt="">
-      </div>
-      <p>Многие мои тесты и воркшиты заканчиваются стикером, который соответствует баллу, и даже за низкий балл ученик получает дружелюбный стикер и ободряющую фразу, а не красный крестик. За каждое принятое домашнее задание ученик получает звезду, а за каждые пять звёзд в его коллекцию приходит новый стикер Eggdog.</p>
-    </div>
-  </section>
-</div>
-
-<style>
 .formats{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:80px 0}
 .formats .intro{font-size:clamp(22px,3vw,30px);line-height:1.3;color:var(--deep);max-width:760px;margin-bottom:48px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
@@ -226,7 +185,7 @@ html{scroll-padding-top:64px}
           <li>занятия по 60 мин индивидуально и в мини-группе до 4-х человек;</li>
           <li>учимся читать и писать, наращиваем скорость и грамотность;</li>
           <li>используем английский на занятиях по максимуму, разыгрываем ежедневные ситуации и применяем изученный язык;</li>
-          <li>подготовка к кембриджским экзаменам YLE (Starters / Movers / Flyers) по аутентичным пособиям;</li>
+          <li>подготовка к кембриджским экзаменам YLE (Starters / Movers / Flyers) и к экзамену Wiseman Skills по аутентичным пособиям;</li>
           <li>наслаждаемся игрой, динамикой и общением!</li>
           <li>приятный бонус: опережаем школьную программу и освобождаем время для хобби и отдыха!</li>
         </ul>
@@ -235,7 +194,7 @@ html{scroll-padding-top:64px}
         <h3>Для подростков</h3>
         <ul>
           <li>занятия по 60 мин индивидуально и в мини-группах до 6 человек;</li>
-          <li>подготовка к сдаче кембриджских экзаменов (KET / PET / FCE / CAE);</li>
+          <li>подготовка к кембриджским экзаменам A2 Key, B1 Preliminary и B1 Preliminary for Schools, B2 First (FCE) и CAE, а также к экзамену Wiseman Skills;</li>
           <li>подготовка к сдаче ОГЭ и ЕГЭ;</li>
           <li>работаем по аутентичным пособиям, которые систематически помогают развивать критическое мышление и «прокачивать» навыки беглой речи и письма, а также восприятия на слух незнакомой речи;</li>
           <li>улучшаем успеваемость в школе и повышаем самооценку!</li>
@@ -384,5 +343,6 @@ html{scroll-padding-top:64px}
   <div class="badge" aria-hidden="true"><img src="/assets/brand/angle-wordmark.svg" alt=""><span>by Viktoria Syuzyova</span></div>
 </section>
 
+<script>{for(const d of document.querySelectorAll('details.fold')){const m=d.querySelector('.more');const s=()=>{m.textContent=d.open?'Свернуть':'Читать'};d.addEventListener('toggle',s)}}</script>
 </body>
 </html>
