@@ -26,6 +26,14 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Проверить сдачи и трекеры (без реальных данных)
+        run: |
+          node --check assets/tracker/submission-hook.js
+          node --check assets/tracker/tracker.js
+          node --check assets/tracker/individual.js
+          node docs/tests/submission-smoke.cjs
+          node docs/tests/tracker-assignment-rings.cjs
+
       - name: Собрать сайт
         run: node build.mjs
 
