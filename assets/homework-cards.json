@@ -917,16 +917,16 @@
     "course": "Movers",
     "lesson": "2026-12-17",
     "due": "2026-12-22",
-    "title": "01. Homework 17 Dec — Let’s celebrate! (WB p.102 + Phonics schwa)",
+    "title": "01. Homework 17 Dec — Kings of the Sea (PB pp.118–120 + Phonics schwa)",
     "parts": [
       {
-        "id": "workbook",
-        "label": "Workbook · page 102",
+        "id": "reading-time",
+        "label": "Reading time 4 · Pupil’s Book pages 118–120",
         "taskIds": [
-          "wb1",
-          "wb2",
-          "wb3",
-          "wb4"
+          "rt1",
+          "rt2",
+          "rt3",
+          "rt4"
         ]
       },
       {
@@ -936,6 +936,27 @@
           "ph1",
           "ph2",
           "ph3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f4ede3c9-198b-50e6-b690-131f657ed697",
+    "path": "/as3/Unit 10/homework-2026-12-22/",
+    "courseId": "as3",
+    "course": "Movers",
+    "lesson": "2026-12-22",
+    "due": "2026-12-24",
+    "title": "02. Homework 22 Dec — Let’s celebrate! (WB p.102)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 102",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3",
+          "wb4"
         ]
       }
     ]

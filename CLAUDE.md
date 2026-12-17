@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Movers 17.12: [в карточке 17.12 вместо PB pp.122–123 и WB p.102 — Reading time 4 «Kings of the Sea» (PB pp.118–120); pp.122–123 и WB p.102 перенесены в новую карточку 22.12 (срок 24.12)](handoffs/2026-12-17-movers-1712-reading-time.md).
+
 Empower B1+ 17.12: [четыре урока Полины по адвент-календарю Cup of ELT — 04 «The show and my year» (21.12), 05 «From hot take to thesis» (28.12), 06 «What is a habit?» и 07 «What is your real challenge?» (январь); новогоднее оформление с картинками Юли, опубликованы, не назначены](handoffs/2026-12-17-empower-b1-polina-new-year-lessons.md). Новая тема.
 
 Визитка 15.12: [страница-визитка Виктории `/viktoria/` — тексты только из ВК, Instagram и презентации для коллег, Telegram @suzermann и MAX (строку «отвечаю практически сразу» убрать), прайс, отзывы без имён; только по ссылке, robots не менялся; бейдж в самом низу страницы](handoffs/2026-12-15-viktoria-landing.md). Новая тема.
