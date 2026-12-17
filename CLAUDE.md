@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Empower B1+ 17.12: [четыре урока Полины по адвент-календарю Cup of ELT — 04 «The show and my year» (21.12), 05 «From hot take to thesis» (28.12), 06 «What is a habit?» и 07 «What is your real challenge?» (январь); новогоднее оформление с картинками Юли, опубликованы, не назначены](handoffs/2026-12-17-empower-b1-polina-new-year-lessons.md). Новая тема.
+
 Визитка 15.12: [страница-визитка Виктории `/viktoria/` — тексты только из ВК, Instagram и презентации для коллег, Telegram @suzermann и MAX (строку «отвечаю практически сразу» убрать), прайс, отзывы без имён; только по ссылке, robots не менялся; бейдж в самом низу страницы](handoffs/2026-12-15-viktoria-landing.md). Новая тема.
 
 Movers и Flyers 14.12: [Christmas Mad Libs — `as3/Christmas/mad-libs/` и `as5/Christmas/mad-libs/` по образцу B1, 2 истории на ребёнка, Movers крупнее и проще; опубликовано, не назначено; PDF и генератор локально в `Courses/christmas mad libs/2026/Movers|Flyers`](handoffs/2026-12-14-yle-christmas-mad-libs.md).
