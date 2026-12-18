@@ -947,7 +947,7 @@
     "course": "Movers",
     "lesson": "2026-12-22",
     "due": "2026-12-24",
-    "title": "02. Homework 22 Dec — Let’s celebrate! (WB p.102)",
+    "title": "02. Homework 22 Dec — Let’s celebrate! (WB p.102 + Phonics o)",
     "parts": [
       {
         "id": "workbook",
@@ -957,6 +957,15 @@
           "wb2",
           "wb3",
           "wb4"
+        ]
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Workbook page 28",
+        "taskIds": [
+          "ph1",
+          "ph2",
+          "ph3"
         ]
       }
     ]
@@ -1011,6 +1020,135 @@
       {
         "id": "reading-voice",
         "label": "Pupil’s Book p.35 · voice message",
+        "taskIds": [
+          "read1"
+        ],
+        "photo": false
+      }
+    ]
+  },
+  {
+    "id": "5ff9a88b-9ee9-5bc4-b429-5d8cac0cd3ab",
+    "path": "/as2/Unit 3/homework-2026-12-24/",
+    "courseId": "as2",
+    "course": "Starters",
+    "lesson": "2026-12-24",
+    "due": "2027-01-14",
+    "title": "08. Homework 24 Dec — Our sweet mangoes (Reading time 1 + Phonics ph, wh)",
+    "parts": [
+      {
+        "id": "reading-time",
+        "label": "Reading time 1 · Pupil’s Book page 42",
+        "taskIds": [
+          "rt1",
+          "rt2"
+        ]
+      },
+      {
+        "id": "reading-voice",
+        "label": "Reading time 1 · story · voice message",
+        "taskIds": [
+          "read1"
+        ],
+        "photo": false
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Workbook page 18",
+        "taskIds": [
+          "ph1",
+          "ph2",
+          "ph3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "46c0b472-606d-5721-ba89-ffe8745c5514",
+    "path": "/as3/Unit 10/homework-2026-12-24/",
+    "courseId": "as3",
+    "course": "Movers",
+    "lesson": "2026-12-24",
+    "due": "2026-12-29",
+    "title": "03. Homework 24 Dec — Favourite celebrations (WB p.103 + Phonics story)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 103",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3"
+        ]
+      },
+      {
+        "id": "reading-voice",
+        "label": "Pupil’s Book pp.124–125 · voice message",
+        "taskIds": [
+          "read1"
+        ],
+        "photo": false
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Workbook page 29",
+        "taskIds": [
+          "ph1",
+          "ph2"
+        ]
+      },
+      {
+        "id": "story-voice",
+        "label": "Phonics · Story · voice message",
+        "taskIds": [
+          "story1"
+        ],
+        "photo": false
+      }
+    ]
+  },
+  {
+    "id": "70da7eb2-3b2b-5353-b7d4-02d77d8ecc86",
+    "path": "/as5/Unit 3/homework-2026-12-22/",
+    "courseId": "as5",
+    "course": "Flyers",
+    "lesson": "2026-12-22",
+    "due": "2026-12-24",
+    "title": "02. Homework 22 Dec — Reading comprehension (WB p.29)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 29",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3",
+          "wb4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9cfc09b0-6572-52c0-bdd2-b348acfa23d3",
+    "path": "/as5/Unit 3/homework-2026-12-24/",
+    "courseId": "as5",
+    "course": "Flyers",
+    "lesson": "2026-12-24",
+    "due": "2026-12-29",
+    "title": "03. Homework 24 Dec — Present perfect (WB p.30 + reading aloud)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 30",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3"
+        ]
+      },
+      {
+        "id": "reading-voice",
+        "label": "Pupil’s Book p.37 · voice message",
         "taskIds": [
           "read1"
         ],
