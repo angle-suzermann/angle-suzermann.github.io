@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Gateway B1 18.12: [два новогодних урока с домашками для 🐬🐼🐙 — 02/03 «My 2026» (PP/PS, торт побед, Two truths and a lie) и 04/05 «My 2027 challenge» (going to / will / if, NOW–NOT NOW, Challenge buddy); идеи Cup of ELT; опубликованы, не назначены](handoffs/2026-12-18-gwb1-new-year-lessons.md). Новая тема.
+
 Карточки ДЗ 22.12–14.01 (18.12): [Starters 24.12 (Reading time 1 + Phonics ph wh, тест до 14.01), Movers 22.12 (+ Phonics o, Wordwall Dates) и 24.12 (WB p.103 + Phonics story), Flyers 22.12 (WB p.29) и 24.12 (WB p.30 + голосовое); напоминания о тестах](handoffs/2026-12-18-yle-homework-cards-22dec-14jan.md).
 
 ЕГЭ, индивидуальная ученица (17.12): [фидбек 17.12 опубликован, «Работа над ошибками · 17.12» (задание 4, 20 пунктов) опубликована и назначена (срок 24.12); правило — работы над ошибками для ученицы не больше 15–20 пунктов](handoffs/2026-12-17-ege-individual-feedback-1712.md). Продолжает заметку 10.12.
