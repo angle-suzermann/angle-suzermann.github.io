@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+ANGLE Pages 18.12, вариант B: [аудит медиа и assets/brand, замеры после дедупликации, план пилота во втором репозитории и правила новых публикаций](handoffs/2026-12-18-site-media-option-b.md). Перенос ожидает согласования.
+
 Сайт 18.12: [дубли медиа вынесены в `assets/media/` (92 файла, −112 МБ, сборка 862,6 МБ из 940); файлы там общие — не удалять, пока есть ссылки; вариант B (репозиторий angle-media) не начат. Там же: Flyers 24.12 без голосового, с видео Graphic Grammar; Starters 24.12 — голосовое «любые 2 отрывка»](handoffs/2026-12-18-site-media-dedupe.md).
 
 Gateway B1 18.12: [два новогодних урока с домашками для 🐬🐼🐙 — 02/03 «My 2026» (PP/PS, торт побед, Two truths and a lie) и 04/05 «My 2027 challenge» (going to / will / if, NOW–NOT NOW, Challenge buddy); идеи Cup of ELT; опубликованы, не назначены](handoffs/2026-12-18-gwb1-new-year-lessons.md). Новая тема.
