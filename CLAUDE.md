@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+ANGLE Pages 18.12: [сжатие 48 тяжёлых PNG бренда без потерь и обновление 41 SVG-обёртки](handoffs/2026-12-18-site-brand-png-lossless.md). Стикеры и награды проверены.
+
 ANGLE Pages 18.12, вариант B: [отдельные MP3 Empower B1+ в angle-media](handoffs/2026-12-18-site-media-empower-b1.md). Перенесено 17 файлов, обновлено 14 подключений на семи страницах.
 
 ANGLE Pages 18.12, вариант B: [отдельные MP3 A2 Key for Schools в angle-media](handoffs/2026-12-18-site-media-a2-key-for-schools.md). Перенесено 23 файла, обновлено 23 подключения на шести страницах.
