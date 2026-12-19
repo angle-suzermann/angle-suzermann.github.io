@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+ANGLE Pages 19.12: [оставшиеся 20 общих MP3 Gateway B2+ в angle-media](handoffs/2026-12-19-site-media-gateway.md). Переключены 40 кнопок на шести страницах.
+
 ANGLE Pages 19.12: [девять общих файлов A2 Key, ЕГЭ и Empower в angle-media](handoffs/2026-12-19-site-media-shared-av.md). Обновлены 18 подключений на 14 страницах. Gateway сохранён.
 
 ANGLE Pages 19.12: [итоговая проверка варианта B после архивации шести MP3](handoffs/2026-12-18-site-media-option-b-final.md). Основной сайт 537,14 МБ, angle-media 436,68 МБ; 239 файлов и 377 подключений на 73 страницах проверены.
