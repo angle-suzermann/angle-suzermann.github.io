@@ -5,3 +5,7 @@
 - Страницы: Hot takes + «2026 in six words» → текст «Mila, 17» (авторский) → 8 чанков → grammar noticing + practice (23 автопроверки) → Year in review (интервью, новости рассказывают сами) → дебат «New Year's resolutions are a waste of time» (frame → concede → refute) → письмо себе «Dear me, December 2027».
 - Инструкции на английском. Фон — общий `/assets/media/bg-photo-b6c3e1f4.jpg` (как у B1 Christmas); картинки — из адвент-календаря Cup of ELT (сжатые копии со страниц Полины).
 - Локально: `Courses/Gateway/Gateway to the world B2/New Year 2026/` — HTML, учительская заметка PDF, скрипты `_build/`.
+
+## Дополнение 20.12: персонализация
+
+Виктория: Вера и Катя К. — 10 класс лицея Сеченова, олимпиады (Катя — химия, Вера — биология и химия), лучшие подруги. Текст Милы переписан (16 лет, 10 класс, региональный этап олимпиады по химии, летний лагерь), примеры грамматики — про олимпиады; в интервью 10 вопросов (олимпиады, «best moment together»), формат — угадать ответы подруги, потом проверить (Identity swap); в дебатах вторая тема «Olympiads teach you more than ordinary school lessons»; одна hot take заменена. Ключи 19 had slept · 21 will have taken · 22 will be preparing. Заметка PDF и локальная копия обновлены.
