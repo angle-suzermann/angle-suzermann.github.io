@@ -39,6 +39,8 @@ ANGLE Pages 18.12, вариант B: [аудит медиа и assets/brand, з�
 
 Сайт 18.12: [дубли медиа вынесены в `assets/media/` (92 файла, −112 МБ, сборка 862,6 МБ из 940); файлы там общие — не удалять, пока есть ссылки; состояние варианта B — в заметках выше. Там же: Flyers 24.12 без голосового, с видео Graphic Grammar; Starters 24.12 — голосовое «любые 2 отрывка»](handoffs/2026-12-18-site-media-dedupe.md).
 
+Gateway B2 20.12: [новогодний урок 29.12 для Веры и Кати К. — «01. New Year — Look back, look ahead» (90 мин, только класс: hot takes, текст Милы, чанки, wish/third/mixed conditional, future perfect/continuous, интервью Year in review, дебат о resolutions, письмо себе 2027); опубликован, не назначен](handoffs/2026-12-20-gwb2-new-year-lesson.md). Новая тема.
+
 Gateway B1 18.12: [два новогодних урока с домашками для 🐬🐼🐙 — 02/03 «My 2026» (PP/PS, торт побед, Two truths and a lie) и 04/05 «My 2027 challenge» (going to / will / if, NOW–NOT NOW, Challenge buddy); идеи Cup of ELT; опубликованы, не назначены](handoffs/2026-12-18-gwb1-new-year-lessons.md). Новая тема.
 
 Карточки ДЗ 22.12–14.01 (18.12): [Starters 24.12 (Reading time 1 + Phonics ph wh, тест до 14.01), Movers 22.12 (+ Phonics o, Wordwall Dates) и 24.12 (WB p.103 + Phonics story), Flyers 22.12 (WB p.29) и 24.12 (WB p.30 + голосовое); напоминания о тестах](handoffs/2026-12-18-yle-homework-cards-22dec-14jan.md).
