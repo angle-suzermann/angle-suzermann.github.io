@@ -9,3 +9,7 @@
 ## Дополнение 20.12: персонализация
 
 Виктория: Вера и Катя К. — 10 класс лицея Сеченова, олимпиады (Катя — химия, Вера — биология и химия), лучшие подруги. Текст Милы переписан (16 лет, 10 класс, региональный этап олимпиады по химии, летний лагерь), примеры грамматики — про олимпиады; в интервью 10 вопросов (олимпиады, «best moment together»), формат — угадать ответы подруги, потом проверить (Identity swap); в дебатах вторая тема «Olympiads teach you more than ordinary school lessons»; одна hot take заменена. Ключи 19 had slept · 21 will have taken · 22 will be preparing. Заметка PDF и локальная копия обновлены.
+
+## Дополнение 22.12: по сводке урока 22.12 (`Courses/Gateway/Gateway to the world B2/scripts/22.12.docx`)
+
+Новая страница 2 «Last time: lucky finds and deductions» — recall урока 22.12: must/can't/couldn't/might have done (в т. ч. 203 балла Кати), couldn't have как ability, правило can't have / couldn't have по British Council LearnEnglish (для дедукции взаимозаменяемы), price/value, repay an act of kindness, pay back the debt, quite/quiet, ударение guaranteed. Грамматика: «If I hadn't scored 203 points, I wouldn't be in the regional round now». Интервью: + «Where do you see yourself in ten years?». Дебаты: + Motion C «Missing two weeks of school for an olympiad camp is worth it» (дилемма Веры с лагерем ЦПМ). Тайминг заметки пересчитан на 90 мин; 35 автопроверок.

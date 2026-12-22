@@ -10,3 +10,5 @@
 ## Дополнение 22.12 (вечер): скрипт урока 22.12
 
 По скрипту `lena/22.12.docx`: «Your words» — 12 пунктов (8 новых с урока 22.12: got through to the regional stage, didn't get, definitely will, who, has, seems, honesty, back then; плюс had never seen, walked, in Moscow, affects). Блок «Decision time» стал «Your decision»: она уже приняла предложение из Канады — объясняет решение, я адвокат дьявола (по желанию). Hot take «Christmas has become more about shopping than about family» — вопрос с её устной части олимпиады по французскому. Грамматика: By August, I'll have got my visa; в интервью вопрос о 2027. 32 автопроверки. Личное (здоровье, визиты к врачу) не включено. Заметка PDF и локальная копия обновлены.
+
+Дополнение 22.12: героиня текста переименована Nastya → Kira — по сводке урока B2 у Виктории есть реальная ученица Настя, которая учится в школе в Великобритании; совпадение могло читаться как рассказ о ней.
