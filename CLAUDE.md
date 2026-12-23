@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Трекер 23.12: [результат онлайн-теста юнита теперь виден в кружке Test (только отображение), tracker.js v50](handoffs/2026-12-23-tracker-test-circle-worksheet.md).
+
 ANGLE Pages 19.12: [итоговая проверка варианта B после переноса всего аудио и видео из assets/media](handoffs/2026-12-18-site-media-option-b-final.md). Основной сайт 515,35 МБ, angle-media 458,48 МБ; 268 файлов и 435 подключений на 88 страницах проверены.
 
 ANGLE Pages 19.12: [оставшиеся 20 общих MP3 Gateway B2+ в angle-media](handoffs/2026-12-19-site-media-gateway.md). Переключены 40 кнопок на шести страницах.
