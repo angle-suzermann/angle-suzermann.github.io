@@ -343,15 +343,16 @@ function sectionMeeScore(c,sid,n,secId){
   if(!rows.length)return null;
   const num=v=>v!==''&&v!=null&&Number.isFinite(Number(v));
   if(!rows.every(r=>r.status==='done'&&num(r.pct)&&Number(r.pct)>=0&&Number(r.pct)<=100))return null;
-  if(rows.length===1)return{pct:Math.round(Number(rows[0].pct)),src:[rows[0].hw]};
+  const site=rows.every(r=>r.source==='worksheet');
+  if(rows.length===1)return{pct:Math.round(Number(rows[0].pct)),src:[rows[0].hw],site};
   if(!rows.every(r=>num(r.pts)&&num(r.max)&&Number(r.max)>0))return null;
   const pts=rows.reduce((a,r)=>a+Number(r.pts),0),max=rows.reduce((a,r)=>a+Number(r.max),0);
-  return{pct:Math.round(100*pts/max),src:rows.map(r=>r.hw)};
+  return{pct:Math.round(100*pts/max),src:rows.map(r=>r.hw),site};
 }
 function dot(c,sid,scope,item,kind,missing,readonly=false){
   const v=st(c,sid,scope,item),ws=v==='N/A'?null:scope==='ex'?worksheetScore(c,sid,item):/^u\d+$/.test(scope)&&item==='sec5'?greatLearnersWorksheetScore(c,sid,Number(scope.slice(1))):null;
   const ms=ws===null&&/^u\d+$/.test(scope)&&v!=='N/A'?sectionMeeScore(c,sid,Number(scope.slice(1)),item):null;
-  const pct=ws!==null?ws:ms?ms.pct:null,what=ms?'Результат MEE ('+ms.src.join(', ')+')':'Результат воркшита';
+  const pct=ws!==null?ws:ms?ms.pct:null,what=ms?(ms.site?'Результат на сайте (':'Результат MEE (')+ms.src.join(', ')+')':'Результат воркшита';
   const classes=`dot ${dotCls(v)}`;
   const score=pct===null?'':` worksheet-score`;
   const attrs=pct===null?'':` style="--p:${pct};--rc:${pct>=80?'#4f9d52':pct>=50?'#d9a900':'#c7586a'}" title="${esc(what)}: ${pct}%; ${v||'не подтверждено'}"`;

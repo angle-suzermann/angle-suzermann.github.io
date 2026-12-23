@@ -41,6 +41,7 @@ ctx.D.progress['B1|a|u2|sec1']='✓';assert.match(html('u2','sec1'),/class="dot 
 ctx.D.courses.B1.extras.push({id:'x1',topic:'03. Unit 2 — Test'},{id:'x2',topic:'05. Unit 2 — Hacked homework'});
 add({hw:'03. Unit 2 — Test',status:'done',pct:100,pts:77,max:77,source:'worksheet'});
 assert.equal(score(2,'sec11').pct,100);
+assert.match(html('u2','sec11'),/Результат на сайте \(03\. Unit 2/);
 add({hw:'05. Unit 2 — Hacked grammar homework',status:'done',pct:93,source:'worksheet'});
 ctx.D.courses.B1.extras[1].topic='05. Unit 2 — Hacked grammar homework';
 assert.equal(score(2,'sec3'),null); // other extras stay off the unit circles
