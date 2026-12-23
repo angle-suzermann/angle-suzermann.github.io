@@ -37,6 +37,13 @@ ctx.D.mee.slice(-2).forEach((r,i)=>{r.pts=[3,10][i];r.max=[5,10][i]});assert.equ
 add({hw:'WB unit 5 review',status:'na',pct:''});add({hw:'WB unit 5 review b',status:'done',pct:80});assert.equal(score(5,'sec10').pct,80); // exempt excluded
 ctx.D.progress['B1|a|u2|sec1']='N/A';assert.doesNotMatch(html('u2','sec1'),/%/); // not assigned: no number
 ctx.D.progress['B1|a|u2|sec1']='✓';assert.match(html('u2','sec1'),/class="dot d worksheet-score"/);
+// 23.12.2026: a unit test done as a site worksheet (also an assigned extra) shows on the Test circle
+ctx.D.courses.B1.extras.push({id:'x1',topic:'03. Unit 2 — Test'},{id:'x2',topic:'05. Unit 2 — Hacked homework'});
+add({hw:'03. Unit 2 — Test',status:'done',pct:100,pts:77,max:77,source:'worksheet'});
+assert.equal(score(2,'sec11').pct,100);
+add({hw:'05. Unit 2 — Hacked grammar homework',status:'done',pct:93,source:'worksheet'});
+ctx.D.courses.B1.extras[1].topic='05. Unit 2 — Hacked grammar homework';
+assert.equal(score(2,'sec3'),null); // other extras stay off the unit circles
 console.log('PASS: MEE percentage on unit circles — section mapping, single task, ungraded, pending, no averaging, points total, exempt, N/A, tick styling');
 // 08.11.2026: one piece of work = one task in the submission ring
 {

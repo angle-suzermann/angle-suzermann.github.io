@@ -336,7 +336,10 @@ function meeSections(c,hw){
 function sectionMeeScore(c,sid,n,secId){
   const cc=D.courses[c],s=cc&&cc.students.find(x=>x.id===sid);if(!s||!Number.isFinite(n))return null;
   const nm=x=>String(x||'').toLowerCase().replace(/^\d+[.)]\s*/,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-  const rows=meeFor(c,s).filter(r=>!(cc.extras||[]).some(x=>nm(x.topic)===nm(r.hw))&&r.status!=='na'&&unitNo(r.hw)===n&&meeSections(c,r.hw).includes(secId));
+  // 23.12.2026 (Viktoria): a unit test done as a site worksheet is also an assigned extra, but its
+  // result belongs on the unit's Test circle too (display only; rings and counts unchanged).
+  const isTestSec=/^(unit )?test$/i.test(String((cc.sections.find(x=>x.id===secId)||{}).name||''));
+  const rows=meeFor(c,s).filter(r=>(!(cc.extras||[]).some(x=>nm(x.topic)===nm(r.hw))||(isTestSec&&r.source==='worksheet'))&&r.status!=='na'&&unitNo(r.hw)===n&&meeSections(c,r.hw).includes(secId));
   if(!rows.length)return null;
   const num=v=>v!==''&&v!=null&&Number.isFinite(Number(v));
   if(!rows.every(r=>r.status==='done'&&num(r.pct)&&Number(r.pct)>=0&&Number(r.pct)<=100))return null;
