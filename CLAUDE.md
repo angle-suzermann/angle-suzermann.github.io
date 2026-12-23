@@ -39,7 +39,7 @@ ANGLE Pages 18.12, вариант B: [аудит медиа и assets/brand, з�
 
 Сайт 18.12: [дубли медиа вынесены в `assets/media/` (92 файла, −112 МБ, сборка 862,6 МБ из 940); файлы там общие — не удалять, пока есть ссылки; состояние варианта B — в заметках выше. Там же: Flyers 24.12 без голосового, с видео Graphic Grammar; Starters 24.12 — голосовое «любые 2 отрывка»](handoffs/2026-12-18-site-media-dedupe.md).
 
-Christmas Mad Libs 23.12: [сортировка не переносила слово при переполненном localStorage — запас в памяти во всех трёх страницах (B1, AS3, AS5); *next to* / *in front of* принимаются в B1](handoffs/2026-12-23-mad-libs-storage-and-prepositions.md).
+Christmas Mad Libs и память браузера 23.12: [сортировка не переносила слово при переполненном localStorage — запас в памяти в трёх Mad Libs; *next to* / *in front of* принимаются в B1; общий `assets/storage-guard.js` на всех страницах чистит кеш трекеров (`angleTracker.snapshot.v1.*`), когда память переполнена — ответы, заметки и рисунки не трогает](handoffs/2026-12-23-mad-libs-storage-and-prepositions.md).
 
 Gateway B2+ 22.12 (Лена): [новогодний урок 29.12 — «01. New Year — Closing a chapter» (60 мин, только класс, на английском: hot takes, текст Насти, чанки, Your words по её ошибкам, conditionals/wish/future perfect, интервью, Decision time по желанию, письмо себе 2027); опубликован, не назначен](handoffs/2026-12-22-gwb2plus-lena-new-year.md). Новая тема.
 

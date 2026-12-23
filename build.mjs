@@ -88,6 +88,7 @@ const ICON_VERSION = 9;
 const SW_VERSION = 12;
 const WT_VERSION = 15;
 const WX_VERSION = 5;
+const SG_VERSION = 1;
 /* метка версии для catalog.css: приложение с экрана «Домой» на iOS долго держит старый файл в кэше */
 const CSS_VERSION = crypto.createHash('md5').update(fs.readFileSync(new URL('./assets/catalog.css', import.meta.url))).digest('hex').slice(0, 8);
 const TRACKER_CSS_VERSION = crypto.createHash('md5').update(fs.readFileSync(new URL('./assets/tracker/tracker.css', import.meta.url))).digest('hex').slice(0, 8);
@@ -329,7 +330,9 @@ function injectHead(dir) {
     cleaned=cleaned.replace(/(\/assets\/(?:sticker-data|sticker-logic)\.js)(?:\?[^\x22\x27\s<>]*)?(?=[\x22\x27])/g, '$1?v=13');
     /* страница со своим бейджем (визитка /viktoria/) отключает общий плавающий бейдж метой angle:no-fixed-badge */
     const fixedBadgeTag=/<meta\b[^>]*name=["']angle:no-fixed-badge["']/i.test(cleaned)?'':`<script src="${BASE}/assets/fixed-badge.js?v=10" defer></script>\n`;
-    const tags = `${celebrationTag}${fixedBadgeTag}${trackerBadgeTag}${rewardTag}${pickerTag}${photoTag}${submissionTag}${scopeTag}${iconTags}${ogTags(cleaned, p)}${swTag}${wxTag}${ttTag}${wtTag}${worksheetUi}`;
+    /* сторож памяти браузера (кеш трекеров не должен переполнять localStorage): первым и без defer */
+    const guardTag=/<script\b[^>]*storage-guard\.js/i.test(cleaned)?'':`<script src="${BASE}/assets/storage-guard.js?v=${SG_VERSION}"></script>\n`;
+    const tags = `${guardTag}${celebrationTag}${fixedBadgeTag}${trackerBadgeTag}${rewardTag}${pickerTag}${photoTag}${submissionTag}${scopeTag}${iconTags}${ogTags(cleaned, p)}${swTag}${wxTag}${ttTag}${wtTag}${worksheetUi}`;
     const out = !hasHead
       ? `${tags}${cleaned}`
       : /<meta\s+charset=[^>]*>/i.test(cleaned)
@@ -571,6 +574,7 @@ const page = ({ title, heading, sub, body, extraScript = '', headingIcon = '', h
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
 <title>${esc(title)}</title>
+<script src="${BASE}/assets/storage-guard.js?v=${SG_VERSION}"></script>
 <link rel="stylesheet" href="${BASE}/assets/catalog.css?v=${CSS_VERSION}">
 <link rel="stylesheet" href="${BASE}/assets/catalog-share.css?v=1">
 <script src="${BASE}/assets/catalog-share.js?v=4" defer></script>
