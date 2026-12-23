@@ -39,6 +39,8 @@ ANGLE Pages 18.12, вариант B: [аудит медиа и assets/brand, з�
 
 Сайт 18.12: [дубли медиа вынесены в `assets/media/` (92 файла, −112 МБ, сборка 862,6 МБ из 940); файлы там общие — не удалять, пока есть ссылки; состояние варианта B — в заметках выше. Там же: Flyers 24.12 без голосового, с видео Graphic Grammar; Starters 24.12 — голосовое «любые 2 отрывка»](handoffs/2026-12-18-site-media-dedupe.md).
 
+Christmas Mad Libs 23.12: [сортировка не переносила слово при переполненном localStorage — запас в памяти во всех трёх страницах (B1, AS3, AS5); *next to* / *in front of* принимаются в B1](handoffs/2026-12-23-mad-libs-storage-and-prepositions.md).
+
 Gateway B2+ 22.12 (Лена): [новогодний урок 29.12 — «01. New Year — Closing a chapter» (60 мин, только класс, на английском: hot takes, текст Насти, чанки, Your words по её ошибкам, conditionals/wish/future perfect, интервью, Decision time по желанию, письмо себе 2027); опубликован, не назначен](handoffs/2026-12-22-gwb2plus-lena-new-year.md). Новая тема.
 
 Gateway B2 20.12: [новогодний урок 29.12 для Веры и Кати К. — «01. New Year — Look back, look ahead» (90 мин, только класс: hot takes, текст Милы, чанки, wish/third/mixed conditional, future perfect/continuous, интервью Year in review, дебат о resolutions, письмо себе 2027); опубликован, не назначен](handoffs/2026-12-20-gwb2-new-year-lesson.md). Новая тема.

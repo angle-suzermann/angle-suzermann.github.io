@@ -202,7 +202,8 @@ const SORT = [["snow", "noun"], ["decorate", "verb"], ["bright", "adjective"], [
 const ORDER = ['noun','verb','adjective','adverb','preposition','exclamation','number'];
 const col = p => getComputedStyle(document.documentElement).getPropertyValue('--c-'+p).trim();
 const $ = s => document.querySelector(s);
-const store = { get(k,d){ try{ const v=localStorage.getItem('angle_madlibs::'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem('angle_madlibs::'+k, JSON.stringify(v)); }catch(e){} } };
+const _mem={};
+const store = { get(k,d){ if(Object.prototype.hasOwnProperty.call(_mem,k)) return JSON.parse(JSON.stringify(_mem[k])); try{ const v=localStorage.getItem('angle_madlibs::'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ _mem[k]=JSON.parse(JSON.stringify(v)); try{ localStorage.setItem('angle_madlibs::'+k, JSON.stringify(v)); }catch(e){} } };
 document.querySelectorAll('.garland').forEach(g=>{ g.innerHTML = '<i></i>'.repeat(18); });
 /* pages */
 function go(i){ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', +p.dataset.page===+i)); document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', +t.dataset.go===+i)); $('#scrollArea').scrollTop=0; }
@@ -242,7 +243,7 @@ function openGame(i){
 const IRR_PAST='went ate saw came ran took made gave found flew fell sat sang swam drank wrote got had did said told bought brought caught thought threw broke drove rode won lost left met put cut hit read slept kept felt heard knew became began built chose drew forgot froze hid held hurt let lay lit paid sold sent shook shot shut spent stood stole stuck taught tore understood woke wore'.split(' ');
 const IRR_PL='children people men women mice feet teeth geese sheep fish deer reindeer'.split(' ');
 const ADV_OK='fast well hard often never always soon together again here there now today tomorrow yesterday very too almost late early outside inside upstairs downstairs away back'.split(' ');
-const PREP_OK='in on under behind above below between next to near opposite in front of inside outside over into onto through across along around beside by at against among towards'.split(' ');
+const PREP_OK='in,on,under,behind,above,below,between,next to,near,opposite,in front of,inside,outside,over,into,onto,through,across,along,around,beside,by,at,against,among,towards,on top of,close to,in the middle of,underneath,out of,up,down,past'.split(',');
 function check(inp){
   const v=inp.value.trim().toLowerCase(), t=inp.dataset.t, w=inp.parentNode.querySelector('.warn'); let m='';
   if(v){
@@ -252,7 +253,7 @@ function check(inp){
     else if(t==='NP' && !/s$/.test(last) && !IRR_PL.includes(last)) m='A plural noun usually ends in -s: cats, boxes. Irregular: mice, feet.';
     else if(t==='COMP' && !/er$/.test(last) && !/^more |^less /.test(v) && !['better','worse','further','farther'].includes(last)) m='Comparative: -er (colder) or more + adjective (more beautiful).';
     else if(t==='ADV' && !/ly$/.test(last) && !ADV_OK.includes(v)) m='Many adverbs end in -ly: quickly, loudly. Are you sure?';
-    else if(t==='PREP' && !PREP_OK.includes(v)) m='Prepositions of place: under, on, behind, next to…';
+    else if(t==='PREP' && !PREP_OK.includes(v.replace(/\s+/g,' '))) m='Prepositions of place: under, on, behind, next to…';
     else if(t==='V' && /(ing|ed)$/.test(last) && last.length>4) m='Here we need the base form: dance, eat (no -ing / -ed).';
     else if(t==='NUM' && !/\d/.test(v) && !/(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|teen|ty|hundred|thousand|million)/.test(v)) m='A number: seven, twenty, 100.';
   }

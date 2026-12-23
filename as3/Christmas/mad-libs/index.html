@@ -209,7 +209,8 @@ const G = {"order": ["noun", "verb", "adjective", "preposition", "exclamation", 
 const ORDER = G.order;
 const col = p => getComputedStyle(document.documentElement).getPropertyValue('--c-'+p).trim();
 const $ = s => document.querySelector(s);
-const store = { get(k,d){ try{ const v=localStorage.getItem('angle_madlibs::'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem('angle_madlibs::'+k, JSON.stringify(v)); }catch(e){} } };
+const _mem={};
+const store = { get(k,d){ if(Object.prototype.hasOwnProperty.call(_mem,k)) return JSON.parse(JSON.stringify(_mem[k])); try{ const v=localStorage.getItem('angle_madlibs::'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ _mem[k]=JSON.parse(JSON.stringify(v)); try{ localStorage.setItem('angle_madlibs::'+k, JSON.stringify(v)); }catch(e){} } };
 document.querySelectorAll('.garland').forEach(g=>{ g.innerHTML = '<i></i>'.repeat(18); });
 /* pages */
 function go(i){ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', +p.dataset.page===+i)); document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', +t.dataset.go===+i)); $('#scrollArea').scrollTop=0; }
