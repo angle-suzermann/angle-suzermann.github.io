@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Wiseman Teens B1 24.12 (Claude): [новый курс `wiseman-teens-b1` для группы B1 и «01. Wiseman Teens B1 — Mock Test» — Reading, Writing, Listening, Speaking по официальному варианту yp87/ak67; аудио в angle-media; в трекер пишет только после назначения; список имён B1 продублирован в homework-students.json; опубликован, не назначен](handoffs/2026-12-24-wiseman-teens-b1-mock.md). Новая тема.
+
 Самопроверка 24.12 (Claude, поверх реализации 4b41839): [глазок только в классных работах, в домашних — никогда (решение Виктории, ws-extras v8); защита первоначального результата — после показа ключа ответ ученика зафиксирован в полях, списках, вариантах, word bank, плитках и matching, сохраняется после перезагрузки; баллы, Web3Forms и трекер получают самостоятельный ответ; JSON в data-accept в окне ключа; проверено в Chromium 1280/390 на тестовых данных](handoffs/2026-12-24-answer-preview.md). Дополняет коммит 4b41839 «Показывать ключ отдельно».
 
 ЕГЭ, индивидуальная ученица (24.12): [вводный урок «Высшая школа», работа «Высшая школа: мои планы · 24.12», фидбек 24.12 опубликован (Reports 88), сроки открытых карточек — 30.12, Word Formation и Reading 12–18 приняты](handoffs/2026-12-24-ege-individual-maria-2412.md). Продолжает заметку 17.12.
@@ -621,6 +623,7 @@ Empower B1+, Wiseman Teens A2, тренажёры), ученик отправл�
 | Gateway to the World B2 | `xoeaqeyz` |
 | Gateway to the World B1 | `xdvxrcsn` |
 | ЕГЭ 2027 | `mnjekjvq` |
+| Wiseman Teens B1 | `wsmnteb1` |
 | Oxford Phonics World 1–5 | `mlgqqwpk` (одна метка на все пять уровней) |
 
 **Placement tests — особый случай.** Метка задана не на уровне курса, а у
