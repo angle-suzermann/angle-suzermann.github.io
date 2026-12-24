@@ -231,6 +231,8 @@ const ICON_TAGS =
   `<meta name="theme-color" content="#453458">\n` +
   `<meta name="color-scheme" content="only light">\n` +
   `<meta name="supported-color-schemes" content="light">\n` +
+  /* Safari Adaptive Dark Mode checks the computed CSS color-scheme. */
+  `<style id="angle-color-scheme">:root,body{color-scheme:only light!important}</style>\n` +
   `<meta name="apple-mobile-web-app-title" content="ANGLE">\n`;
 
 function ogTags(html, file) {
@@ -294,7 +296,7 @@ function injectHead(dir) {
       .replace(/<link\b[^>]*\brel=["'](?:shortcut\s+)?icon["'][^>]*>\s*/gi, '')
       .replace(/<link\b[^>]*\brel=["']apple-touch-icon(?:-precomposed)?["'][^>]*>\s*/gi, '')
       .replace(/<meta\b[^>]*\bname=["']apple-mobile-web-app-title["'][^>]*>\s*/gi, '')
-      .replace(/<meta\b[^>]*\bname=["'](?:apple-mobile-web-app-capable|mobile-web-app-capable|apple-mobile-web-app-status-bar-style|theme-color)["'][^>]*>\s*/gi, '')
+      .replace(/<meta\b[^>]*\bname=["'](?:apple-mobile-web-app-capable|mobile-web-app-capable|apple-mobile-web-app-status-bar-style|theme-color|color-scheme|supported-color-schemes)["'][^>]*>\s*/gi, '')
       .replace(/<meta\b[^>]*\b(?:property|name)=["'](?:og|twitter):[^"']*["'][^>]*>\s*/gi, '');
     /* ставим после <meta charset>, если он есть: кодировка должна быть объявлена
        в первом килобайте страницы, иначе кириллица может отобразиться криво */
