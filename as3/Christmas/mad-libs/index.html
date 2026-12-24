@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sw-festive>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -181,7 +181,7 @@ body{font-size:18px;} .tab{font-size:15px;padding:7px 14px;} .btn{font-size:17px
   </div>
   <div class="card" id="storyCard" hidden><h2 id="storyTitle"></h2>
     <p class="lead">Read it aloud together. <span class="ru">Прочитайте вслух — по очереди, по предложению.</span></p>
-    <div class="story" id="story" data-sw-text="My Christmas story"></div>
+    <div class="story" id="story" data-sw-text="My Christmas story" data-sw-title-el="#storyTitle"></div>
     <div class="legend" id="legend"></div>
   </div>
   <div class="card" id="detCard" hidden><h2>4 · Part-of-speech detective 🔍</h2>
@@ -242,7 +242,7 @@ function blanks(s){ return [...s.text.matchAll(/\{(\w+)\}/g)].map(m=>m[1]); }
 function openGame(i){
   gi=i; document.querySelectorAll('.game').forEach(x=>x.classList.toggle('on',+x.dataset.g===i));
   const s=D.S[kid][i], saved=store.get(kid+'/'+i,[]);
-  $('#wlist').innerHTML = blanks(s).map((t,n)=>{ const [core,en,ru,ex,emo]=D.T[t]; return `<div class="w"><span class="n">${n+1}</span><div><div class="lab"><span class="tag" style="background:${col(core)}">${emo?`<span class="emo">${emo}</span>`:''}${en}</span><span class="ru">${ru}</span></div><input type="text" data-n="${n}" data-t="${t}" value="${(saved[n]||'').replace(/"/g,'&quot;')}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. ${ex.split(',')[0].trim()}"><div class="hint">e.g. ${ex}</div><div class="warn"></div></div></div>`; }).join('');
+  $('#wlist').innerHTML = blanks(s).map((t,n)=>{ const [core,en,ru,ex,emo]=D.T[t]; return `<div class="w"><span class="n">${n+1}</span><div><div class="lab"><span class="tag" style="background:${col(core)}">${emo?`<span class="emo">${emo}</span>`:''}${en}</span><span class="ru">${ru}</span></div><input type="text" data-n="${n}" data-t="${t}" aria-label="${en} — ${ru}" value="${(saved[n]||'').replace(/"/g,'&quot;')}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. ${ex.split(',')[0].trim()}"><div class="hint">e.g. ${ex}</div><div class="warn"></div></div></div>`; }).join('');
   $('#wlist').querySelectorAll('input').forEach(inp=>check(inp));
   $('#collect').hidden=false; $('#storyCard').hidden=true; $('#detCard').hidden=true; $('#collectMsg').textContent='';
   $('#collect').scrollIntoView({behavior:'smooth',block:'start'});
