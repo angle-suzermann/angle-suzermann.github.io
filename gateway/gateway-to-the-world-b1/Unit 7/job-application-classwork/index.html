@@ -971,28 +971,6 @@ buildDots();
 showPage(0);
 restoreProgress();
 </script>
-<script>
-/* "Show answer" eye for word-box gaps (readonly gaps are skipped by the shared ws-extras.js) */
-(function(){
-  function add(){
-    document.querySelectorAll('.wb-fib[readonly]').forEach(function(inp){
-      if(inp.__revealDone) return; inp.__revealDone = true;
-      var b = document.createElement('button'); b.type='button'; b.className='reveal-btn-sm'; b.title='Show answer'; b.setAttribute('aria-label','Show answer'); b.textContent='\u{1F441}';
-      b.onclick = function(){
-        var accepts = (inp.dataset.accept || inp.dataset.answer).split('|');
-        var toks = [].slice.call(document.getElementById(inp.dataset.bank).children);
-        if(inp.value){ toks.forEach(function(t){ if(t.dataset.token === inp.value && t.classList.contains('used')) t.classList.remove('used'); }); }
-        var free = null; accepts.some(function(a){ free = toks.filter(function(t){ return t.dataset.token === a && !t.classList.contains('used'); })[0]; return !!free; });
-        if(!free) return;
-        free.classList.add('used'); inp.value = free.dataset.token; inp.classList.remove('is-wrong');
-        if(typeof scheduleSave === 'function') scheduleSave();
-        b.style.visibility='hidden'; b.disabled = true;
-      };
-      inp.insertAdjacentElement('afterend', b);
-    });
-  }
-  add(); setTimeout(add, 600);
-})();
-</script>
+<!-- Answer preview provided by assets/ws-extras.js. -->
 </body>
 </html>

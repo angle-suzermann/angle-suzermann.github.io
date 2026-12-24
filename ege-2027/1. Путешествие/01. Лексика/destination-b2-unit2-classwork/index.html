@@ -549,7 +549,7 @@ function renderMC(containerId, items, prefix){
   const el = document.getElementById(containerId);
   el.innerHTML = items.map((it,i)=>{
     const letters = "ABCD";
-    return `<div class="item"><p><span class="qnum">${i+1}.</span>${esc(it.p)} <button type="button" class="reveal-btn-sm" onclick="revealOne(this)" title="Показать ответ">👁</button></p>
+    return `<div class="item"><p><span class="qnum">${i+1}.</span>${esc(it.p)}</p>
       <div class="mcq" data-correct="${esc(it.ans)}">
         ${it.opts.map((o,j)=>`<button type="button" class="opt" data-val="${esc(o)}">${letters[j]}. ${esc(o)}</button>`).join("")}
       </div></div>`;
@@ -566,7 +566,7 @@ function renderMC(containerId, items, prefix){
 function renderMC2(containerId, items){
   const el = document.getElementById(containerId);
   el.innerHTML = items.map((it,i)=>{
-    return `<div class="item"><p><span class="qnum">${i+1}.</span>${esc(it.p)} <button type="button" class="reveal-btn-sm" onclick="revealOne(this)" title="Показать ответ">👁</button></p>
+    return `<div class="item"><p><span class="qnum">${i+1}.</span>${esc(it.p)}</p>
       <div class="mcq mcq2" data-correct="${esc(it.ans)}">
         ${it.opts.map(o=>`<button type="button" class="opt" data-val="${esc(o)}">${esc(o)}</button>`).join("")}
       </div></div>`;
@@ -584,9 +584,8 @@ function renderFIB(containerId, items, namePrefix){
   const el = document.getElementById(containerId);
   el.innerHTML = items.map((it,i)=>{
     const parts = it.p.split("___");
-    const ans = Array.isArray(it.ans)? it.ans[0] : it.ans;
     const dataAns = Array.isArray(it.ans)? it.ans.join("|") : it.ans;
-    return `<div class="item"><p class="blank-sentence"><span class="qnum">${i+1}.</span>${esc(parts[0])}<input type="text" class="fib" name="${namePrefix}${i}" data-answer="${esc(dataAns)}" autocomplete="off">${esc(parts[1]||"")} <button type="button" class="reveal-btn-sm" onclick="revealOne(this)" title="Показать ответ">👁</button></p>${it.hint?`<p style="font-weight:400;font-style:italic;color:var(--muted);margin:0;font-size:.82rem;">(${esc(it.hint)})</p>`:""}</div>`;
+    return `<div class="item"><p class="blank-sentence"><span class="qnum">${i+1}.</span>${esc(parts[0])}<input type="text" class="fib" name="${namePrefix}${i}" data-answer="${esc(dataAns)}" autocomplete="off">${esc(parts[1]||"")}</p>${it.hint?`<p style="font-weight:400;font-style:italic;color:var(--muted);margin:0;font-size:.82rem;">(${esc(it.hint)})</p>`:""}</div>`;
   }).join("");
 }
 
@@ -594,7 +593,7 @@ function renderFormation(containerId, items, namePrefix){
   const el = document.getElementById(containerId);
   el.innerHTML = items.map((it,i)=>{
     const parts = it.p.split("___");
-    return `<div class="item"><p class="blank-sentence"><span class="qnum">${i+1}.</span>${esc(parts[0])}<input type="text" class="fib" name="${namePrefix}${i}" data-answer="${esc(it.ans)}" autocomplete="off">${esc(parts[1]||"")} <b style="color:var(--purple);">(${it.cap})</b> <button type="button" class="reveal-btn-sm" onclick="revealOne(this)" title="Показать ответ">👁</button></p></div>`;
+    return `<div class="item"><p class="blank-sentence"><span class="qnum">${i+1}.</span>${esc(parts[0])}<input type="text" class="fib" name="${namePrefix}${i}" data-answer="${esc(it.ans)}" autocomplete="off">${esc(parts[1]||"")} <b style="color:var(--purple);">(${it.cap})</b></p></div>`;
   }).join("");
 }
 
@@ -704,23 +703,6 @@ function normalize(s){ return (s||"").trim().toLowerCase().replace(/['’"]/g,""
 function matchAny(value, answerStr){
   const v = normalize(value);
   return answerStr.split("|").some(a=>normalize(a)===v);
-}
-
-function revealOne(btn){
-  const item = btn.closest(".item");
-  const fib = item.querySelector(".fib[data-answer]");
-  if(fib){
-    fib.value = fib.dataset.answer.split("|")[0];
-    fib.classList.add("is-correct");
-  }
-  const mcq = item.querySelector(".mcq[data-correct]");
-  if(mcq){
-    item.classList.add("checked");
-    mcq.querySelectorAll(".opt").forEach(o=>{
-      o.classList.toggle("correct-ans", normalize(o.dataset.val)===normalize(mcq.dataset.correct));
-    });
-  }
-  btn.style.visibility = 'hidden'; btn.disabled = true; btn.tabIndex = -1; btn.setAttribute('aria-hidden', 'true');
 }
 
 async function submitAll(){

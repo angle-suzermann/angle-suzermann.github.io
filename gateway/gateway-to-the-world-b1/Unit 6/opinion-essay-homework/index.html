@@ -832,34 +832,6 @@ showPage(0);
 restoreProgress();
 updateWordCount();
 </script>
-<script>
-/* "Show answer" eye for word-bank gaps (readonly inputs are skipped by the shared ws-extras.js) */
-(function(){
-  function add(){
-    document.querySelectorAll('.fib[readonly][data-answer]').forEach(function(inp){
-      if(inp.__revealDone) return;
-      inp.__revealDone = true;
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'reveal-btn-sm'; b.title = 'Show answer'; b.setAttribute('aria-label','Show answer'); b.textContent = '\u{1F441}';
-      b.onclick = function(){
-        var bank = inp.closest('.card').querySelector('.word-bank');
-        var toks = [].slice.call(bank.children);
-        var n = function(s){ return (s||'').trim().toLowerCase().replace(/['’]/g,''); };
-        if(inp.value){ toks.forEach(function(t){ if(n(t.dataset.token) === n(inp.value) && t.classList.contains('used')) t.classList.remove('used'); }); }
-        var free = toks.filter(function(t){ return n(t.dataset.token) === n(inp.dataset.answer) && !t.classList.contains('used'); })[0];
-        if(free) free.classList.add('used');
-        inp.value = inp.dataset.answer;
-        inp.classList.remove('is-wrong');
-        inp.classList.add('reveal-filled');
-        if(typeof scheduleSave === 'function') scheduleSave();
-        b.style.visibility = 'hidden'; b.disabled = true; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
-      };
-      inp.insertAdjacentElement('afterend', b);
-    });
-  }
-  add();
-  setTimeout(add, 600);
-})();
-</script>
+<!-- Answer preview provided by assets/ws-extras.js. -->
 </body>
 </html>

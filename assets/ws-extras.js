@@ -1,7 +1,6 @@
 /* ANGLE — общие добавки для всех материалов (подключается build.mjs автоматически).
-   1) «Показать ответ» (глаз): рядом с каждым полем/вариантами с известным ответом в воркшитах и разминках.
-      В тестах кнопок нет. Если на странице уже есть старый встроенный скрипт с глазом,
-      оба используют общий флаг __revealDone, поэтому дублей не будет.
+   1) «Сравнить с ключом» (глаз): только просмотр, собственные ответы и баллы не меняются.
+      В тестах кнопок нет. Классные и домашние работы используют один общий механизм.
    2) Размер глаза: маленький значок-SVG вместо эмодзи (на iOS эмодзи огромный).
    3) Сопоставление (matching): каждая найденная пара получает свой цвет, а не «всё зелёное». */
 (function () {
@@ -67,7 +66,9 @@
     'vertical-align:middle;display:inline-block!important;}' +
     '.reveal-btn-sm:hover{background-color:#f6f2fa!important;}' +
     'input.reveal-filled,select.reveal-filled{background:#e8f7ee!important;border-color:#3fa66b!important;color:#2f8a57!important;}' +
-    '.reveal-correct{background:#e8f7ee!important;border-color:#3fa66b!important;color:#2f8a57!important;}';
+    '.reveal-correct{background:#e8f7ee!important;border-color:#3fa66b!important;color:#2f8a57!important;}' +
+    '.angle-answer-preview{position:fixed;right:12px;bottom:72px;max-width:min(420px,calc(100vw - 24px));max-height:60vh;overflow:auto;z-index:2147483000;box-sizing:border-box;padding:16px 42px 16px 16px;border:2px solid #5E4877;border-radius:12px;background:#fff;color:#2D2926;font-size:15px;line-height:1.55;box-shadow:0 4px 20px #0003;white-space:pre-wrap;}' +
+    '.angle-answer-preview[hidden]{display:none!important}.angle-answer-preview-close{position:absolute;top:6px;right:8px;min-width:28px;min-height:28px;color:#5E4877;background:#fff;border:0;font:24px/1 sans-serif;cursor:pointer;}';
   PAL.forEach(function (c, i) {
     css += '[data-pc="' + i + '"].matched-correct,[data-pc="' + i + '"].matched{background:' + c[0] + '!important;border-color:' + c[1] +
       '!important;color:' + c[1] + '!important;}';
@@ -120,79 +121,92 @@
   /* ---------- «Показать ответ» ---------- */
   var tm = document.querySelector('meta[name="ws:type"]');
   var type = tm ? (tm.getAttribute('content') || '') : '';
-  /* Глаз только на классной работе. Явный <meta name="ws:kind" content="classwork|homework"> главнее;
-     без него решает имя папки страницы: «classwork» в адресе = классная работа, всё остальное (homework, vocab, warmup и т.д.) без глаза. */
+  /* Самопроверка в классной и домашней работе, но не в оценочных тестах.
+     Явный ws:kind главнее; для старых материалов учитываем URL, заголовок и работу над ошибками. */
   var km = document.querySelector('meta[name="ws:kind"]');
   var kind = km ? (km.getAttribute('content') || '').toLowerCase() : '';
-  var isClasswork = kind ? kind === 'classwork' : /classwork/i.test(decodeURIComponent(location.pathname));
-  var REVEAL = (type === 'worksheet' || type === 'warmup') && isClasswork;
+  var route = decodeURIComponent(location.pathname);
+  var titleMeta = document.querySelector('meta[name="ws:title"]');
+  var title = titleMeta ? titleMeta.content : '';
+  var isPractice = kind ? kind === 'classwork' || kind === 'homework' : /classwork|homework|работа над ошибками|домашн|классн/i.test(route + ' ' + title);
+  var REVEAL = (type === 'worksheet' || type === 'warmup') && isPractice && !/(?:entry-test|mock-test|Пробники)(?:[/.-]|$)/i.test(route);
 
   function norm(s) { return (s || '').trim().toLowerCase().replace(/['’"]/g, '').replace(/\s+/g, ' '); }
-  function getAns(el) {
-    var d = el.dataset, v = d.answer;
-    if (v == null) v = d.answers;
-    if (v == null) v = d.ansList;
-    if (v == null) v = d.answerList;
-    if (v == null) v = d.ans;
-    if (v == null && d.acc != null) {
-      /* поля с вписыванием слова: data-acc='["IS MARKED", ...]' — берём первый вариант */
-      try { var arr = JSON.parse(d.acc); if (arr && arr.length) return String(arr[0]); } catch (e) { }
-      return null;
+  function getAnswers(el) {
+    var d = el.dataset, v = d.accept || d.answer || d.answers || d.ansList || d.answerList || d.ans;
+    if (d.acc != null) {
+      try { var arr = JSON.parse(d.acc); if (Array.isArray(arr) && arr.length) return arr.map(String); } catch (e) { }
     }
-    return v == null ? null : v.split('|')[0];
+    return v == null ? [] : v.split('|');
+  }
+  function getAns(el) { var a = getAnswers(el); return a.length ? a[0] : null; }
+  /* A preview is feedback only: never write an answer, change choice/pair state,
+     fire input/change, call save/check/submit, or increment a score. */
+  var preview;
+  function showPreview(message) {
+    if (!preview) {
+      preview = document.createElement('aside');
+      preview.className = 'angle-answer-preview';
+      preview.setAttribute('role', 'status');
+      preview.setAttribute('aria-live', 'polite');
+      var close = document.createElement('button');
+      close.type = 'button'; close.className = 'angle-answer-preview-close';
+      close.textContent = '×'; close.setAttribute('aria-label', 'Закрыть подсказку');
+      close.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      close.addEventListener('click', function (e) { e.stopPropagation(); preview.hidden = true; });
+      preview.appendChild(close);
+      var body = document.createElement('div'); body.className = 'angle-answer-preview-text';
+      preview.appendChild(body);
+      document.body.appendChild(preview);
+    }
+    preview.querySelector('.angle-answer-preview-text').textContent = message;
+    preview.hidden = false;
+  }
+  function compare(own, answers) {
+    if (!String(own || '').trim()) { showPreview('Сначала введи свой ответ.'); return; }
+    showPreview('Твой ответ: ' + own + '\nПравильный ответ: ' + answers.join(' / ') + '\nОтвет в задании не изменён.');
   }
   function mkBtn(fn) {
     var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'reveal-btn-sm';
-    b.title = 'Показать ответ';
-    b.setAttribute('aria-label', 'Показать ответ');
-    b.textContent = '\u{1F441}';
-    b.onclick = function () {
-      fn();
-      // Keep the inline slot: removing it reflows words beneath handwritten ink.
-      b.style.visibility = 'hidden'; b.disabled = true; b.tabIndex = -1;
-      b.setAttribute('aria-hidden', 'true');
-    };
+    b.type = 'button'; b.className = 'reveal-btn-sm';
+    b.title = 'Сравнить с ключом'; b.setAttribute('aria-label', 'Сравнить с ключом');
+    // Keep an active answer field focused so opening the key cannot fire its change handler.
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); fn(); });
     return b;
   }
-  function fire(el, name) { try { el.dispatchEvent(new Event(name, { bubbles: true })); } catch (e) { } }
   function addInput(inp) {
     if (inp.__revealDone) return;
     var t = (inp.getAttribute('type') || 'text').toLowerCase();
-    if (t === 'checkbox' || t === 'radio' || t === 'hidden' || t === 'button' || inp.readOnly) return;
+    if (t === 'checkbox' || t === 'radio' || t === 'hidden' || t === 'button') return;
+    if (inp.readOnly && !inp.matches('.fib,.wb-fib,.build-out')) return;
     inp.__revealDone = true;
-    inp.insertAdjacentElement('afterend', mkBtn(function () {
-      inp.value = getAns(inp);
-      inp.classList.add('reveal-filled');
-      fire(inp, 'input'); fire(inp, 'change');
-    }));
+    inp.insertAdjacentElement('afterend', mkBtn(function () { compare(inp.value, getAnswers(inp)); }));
   }
   function addSelect(sel) {
     if (sel.__revealDone) return;
     sel.__revealDone = true;
     sel.insertAdjacentElement('afterend', mkBtn(function () {
-      var a = norm(getAns(sel));
-      Array.prototype.forEach.call(sel.options, function (o) {
-        if (norm(o.value) === a || norm(o.textContent) === a) sel.value = o.value;
-      });
-      sel.classList.add('reveal-filled');
-      fire(sel, 'change');
+      var o = sel.options[sel.selectedIndex];
+      compare(sel.value && o ? o.textContent.trim() : '', getAnswers(sel).map(function (a) {
+        var match = Array.prototype.find.call(sel.options, function (x) { return norm(x.value) === norm(a); });
+        return match ? match.textContent.trim() : a;
+      }));
     }));
   }
   function addGroup(grp, correct) {
     if (grp.__revealDone) return;
     grp.__revealDone = true;
     var btn = mkBtn(function () {
-      grp.querySelectorAll('[data-val]').forEach(function (o) {
-        if (norm(o.dataset.val) === norm(correct)) o.classList.add('reveal-correct');
-      });
+      var selected = grp.querySelector('[data-val].selected,[data-val].chosen,[data-val].active,[data-val].sel,[data-val].is-selected,[data-val][aria-pressed="true"],[data-val][aria-checked="true"]');
+      var key = Array.prototype.find.call(grp.querySelectorAll('[data-val]'), function (o) { return norm(o.dataset.val) === norm(correct); });
+      compare(selected ? (selected.textContent.trim() || selected.dataset.val) : '', [key ? (key.textContent.trim() || correct) : correct]);
     });
     var item = grp.closest('.item');
     var q = item ? item.querySelector('p') : null;
     if (q) q.insertAdjacentElement('afterend', btn); else grp.insertAdjacentElement('afterend', btn);
   }
-  /* сопоставление: один глаз на блок, показывает все пары сразу */
+  /* Matching: show the pairs as text, never mark DOM elements as matched. */
   function addMatch(box) {
     if (box.__revealDone) return;
     var els = box.querySelectorAll('[data-id]');
@@ -201,20 +215,14 @@
     var row = document.createElement('div');
     row.style.cssText = 'text-align:right;margin:0 0 6px;';
     var btn = mkBtn(function () {
-      var ids = {};
-      box.querySelectorAll('[data-id]').forEach(function (e) {
-        ids[e.dataset.id] = 1;
-        e.classList.remove('selected');
-        e.classList.add('matched-correct');
-      });
-      if (box.hasAttribute('data-total-pairs') || box.id === 'matchContainer') box.dataset.correctCount = String(Object.keys(ids).length);
-      try { if (typeof window.updateMatchProgress === 'function') window.updateMatchProgress(); } catch (e) { }
-      try { if (typeof window.scheduleSave === 'function') window.scheduleSave(); } catch (e) { }
-      row.style.visibility = 'hidden';
+      if (!box.querySelector('.matched-correct,.matched')) { showPreview('Сначала попробуй самостоятельно сопоставить пары.'); return; }
+      var pairs = Object.create(null);
+      box.querySelectorAll('[data-id]').forEach(function (e) { (pairs[e.dataset.id] || (pairs[e.dataset.id] = [])).push(e.textContent.trim()); });
+      var lines = Object.keys(pairs).filter(function (id) { return pairs[id].length > 1; }).map(function (id) { return pairs[id].join(' — '); });
+      showPreview('Правильные пары:\n' + lines.join('\n') + '\nТвой результат не изменён.');
     });
-    btn.title = btn.title + ' (все пары)';
-    row.appendChild(btn);
-    box.parentNode.insertBefore(row, box);
+    btn.title += ' (все пары)';
+    row.appendChild(btn); box.parentNode.insertBefore(row, box);
   }
   function scanReveal(root) {
     if (!REVEAL || !root || root.nodeType !== 1) return;
@@ -268,11 +276,11 @@
     new MutationObserver(function (muts) {
       var changed = [];
       muts.forEach(function (m) {
-        if (m.type === 'attributes') { if (changed.indexOf(m.target) < 0) changed.push(m.target); }
+        if (m.type === 'attributes') { if (m.attributeName === 'class') { if (changed.indexOf(m.target) < 0) changed.push(m.target); } else scanReveal(m.target); }
         else m.addedNodes.forEach(scanReveal);
       });
       if (changed.length) colorize(changed);
-    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class','data-answer','data-answers','data-accept','data-acc','data-correct','data-ans'] });
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

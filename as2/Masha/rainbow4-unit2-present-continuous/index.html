@@ -148,6 +148,7 @@ table.forms td{ padding:3px 12px 3px 0; }
 .fib.wide{ width:100%; max-width:420px; margin-top:4px; }
 </style>
 <meta name="theme-color" content="#453458">
+<meta name="ws:kind" content="classwork">
 </head>
 <body>
 <div class="app-shell">
@@ -527,21 +528,7 @@ document.addEventListener('input',e=>{ if(e.target.matches('textarea, input.fib,
 
 buildDots(); showPage(0); restoreProgress();
 </script>
-<script>
-/* "Show answer" eye for the build-the-question rows (readonly inputs are skipped by the shared ws-extras.js) — classwork only */
-(function(){
-  function add(){
-    document.querySelectorAll('.build-out[readonly][data-answer]').forEach(function(inp){
-      if(inp.__revealDone) return; inp.__revealDone = true;
-      var b=document.createElement('button'); b.type='button'; b.className='reveal-btn-sm'; b.title='Show answer'; b.setAttribute('aria-label','Show answer'); b.textContent='\u{1F441}';
-      b.onclick=function(){ inp.value=inp.dataset.answer.split('|')[0]; inp.closest('.build').querySelectorAll('.tile').forEach(function(t){t.classList.add('used');});
-        inp.classList.remove('is-wrong'); inp.classList.add('reveal-filled'); if(typeof scheduleSave==='function') scheduleSave(); b.style.visibility = 'hidden'; b.disabled = true; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); };
-      inp.insertAdjacentElement('afterend', b);
-    });
-  }
-  add(); setTimeout(add, 600);
-})();
-</script>
+<!-- Answer preview provided by assets/ws-extras.js. -->
 <script src="/assets/sticker-data.js"></script>
 <script src="/assets/sticker-logic.js"></script>
 <script src="/assets/sticker-auto.js"></script>

@@ -369,14 +369,14 @@ function buildItemsPage(pg){
       ${it.ctx?`<div class="ctx">${esc(it.ctx)}</div>`:''}
       <div class="stext">${esc(it.text)}</div>
       <div class="kpick" data-id="${it.id}">
-        ${KS.map(k=>`<button class="kchip" data-k="${k}" title="${esc(KNAMES[k])}">${k}</button>`).join('')}
+        ${KS.map(k=>`<button type="button" class="kchip" data-k="${k}" title="${esc(KNAMES[k])}">${k}</button>`).join('')}
         <span class="cnt">Ошибок: ${it.errs.length}</span>
       </div>
       <div class="actions">
-        <button class="btn primary" data-act="check" data-id="${it.id}">Проверить</button>
-        <button class="btn ghost" data-act="show" data-id="${it.id}">👁 Показать ответ</button>
+        <button type="button" class="btn primary" data-act="check" data-id="${it.id}">Проверить</button>
+        <button type="button" class="btn ghost" data-act="show" data-id="${it.id}">👁 Показать ответ</button>
       </div>
-      <div class="fb" id="fb_${it.id}"></div>
+      <div class="fb" role="status" id="fb_${it.id}"></div>
     </div>`;
   });
   document.getElementById('pg_'+pg.key).innerHTML = html;
@@ -502,9 +502,14 @@ function renderItem(id){
   const ok = st==='checked' && isCorrect(it, sel);
   box.classList.add(st==='shown'?'shown':(ok?'ok':'bad'));
   let h = st==='checked' ? `<div class="verdict ${ok?'ok':'bad'}">${ok?'✓ Верно':'✗ Не совпало'}</div>` : `<div class="verdict">Ответ (не засчитан)</div>`;
+  fb.innerHTML = h + renderKey(it);
+}
+
+function renderKey(it){
+  let h = "";
   it.errs.forEach(e=>{ h += `<div class="err"><b>${e.k.join(' / ')}</b> · ${esc(e.what)} ${tagHtml(e.src)}<br>${esc(e.why)}</div>`; });
   if(it.note) h += `<div class="note">${esc(it.note)}</div>`;
-  fb.innerHTML = h;
+  return h;
 }
 
 function computeScore(){
@@ -619,6 +624,15 @@ document.addEventListener('click', e=>{
   const btn = e.target.closest('[data-act]');
   if(btn && !btn.disabled){
     const id = +btn.dataset.id;
+    if(btn.dataset.act==='show'){
+      const fb = document.getElementById('fb_'+id);
+      const selected = ans[id] || [];
+      const it = ITEMS.find(x=>x.id===id);
+      fb.innerHTML = selected.length
+        ? '<div class="verdict">Твой ответ: ' + esc(selected.join(', ')) + '</div>' + renderKey(it)
+        : '<div class="verdict">Сначала выбери хотя бы один критерий.</div>';
+      return;
+    }
     if(btn.dataset.act==='check'){
       if(!(ans[id]||[]).length){
         const c = document.querySelector(`#it_${id} .cnt`); const it = ITEMS.find(x=>x.id===id);
@@ -626,7 +640,7 @@ document.addEventListener('click', e=>{
         setTimeout(()=>{ c.textContent='Ошибок: '+it.errs.length; c.style.color=''; },1800); return;
       }
       done[id]='checked';
-    } else done[id]='shown';
+    }
     renderItem(id); scheduleSave();
   }
 });
