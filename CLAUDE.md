@@ -5,7 +5,7 @@
 
 ## Последняя передача от Codex
 
-Wiseman Teens B1 24.12 (Claude): [новый курс `wiseman-teens-b1` для группы B1 и «01. Wiseman Teens B1 — Mock Test» — Reading, Writing, Listening, Speaking по официальному варианту yp87/ak67; аудио в angle-media; в трекер пишет только после назначения; список имён B1 продублирован в homework-students.json; опубликован, не назначен](handoffs/2026-12-24-wiseman-teens-b1-mock.md). Новая тема.
+Wiseman Teens B1 24.12 (Claude): [новый курс `wiseman-teens-b1` для группы B1 и «01. Wiseman Teens B1 — Mock Test» — Reading, Writing, Listening, Speaking по официальному варианту yp87/ak67; аудио в angle-media; в трекер пишет только после назначения; список имён B1 продублирован в homework-students.json; опубликован, назначен Дане 🐙 (24.12, срок 11.01)](handoffs/2026-12-24-wiseman-teens-b1-mock.md). Новая тема.
 
 Самопроверка 24.12 (Claude, поверх реализации 4b41839): [глазок только в классных работах, в домашних — никогда (решение Виктории, ws-extras v8); защита первоначального результата — после показа ключа ответ ученика зафиксирован в полях, списках, вариантах, word bank, плитках и matching, сохраняется после перезагрузки; баллы, Web3Forms и трекер получают самостоятельный ответ; JSON в data-accept в окне ключа; проверено в Chromium 1280/390 на тестовых данных](handoffs/2026-12-24-answer-preview.md). Дополняет коммит 4b41839 «Показывать ключ отдельно».
 
