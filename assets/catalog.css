@@ -629,3 +629,19 @@ body{ position: relative; }
 .staff-nav-row>.search-toggle:has(input:not([hidden])){flex:1 1 100%}
 .staff-nav-row>.count:empty{display:none}
 .staff-nav-row>#backToCourses{margin:0}
+
+/* Личные папки учеников: файлы списком, как обычные карточки материалов
+   (решение Виктории 24.12.2026), а не плитками. */
+.personal-file-list{ margin: 8px 0 4px; }
+.personal-file-row{
+  background: #fff;
+  border: 1px solid var(--neutral-border);
+  border-left: 6px solid var(--purple);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(45,41,38,0.06);
+}
+.personal-file-row .actions{ margin-top: 8px; }
+.personal-file-row a.open{ color: var(--purple); font-weight: 700; text-decoration: none; }
+.personal-file-row a.open:hover{ text-decoration: underline; }

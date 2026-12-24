@@ -1138,31 +1138,51 @@ function groupFilesByLabel(files) {
   }
   return [...map.entries()].map(([label, variants]) => ({ label, variants }));
 }
-function renderPersonalNode(course, node, depth) {
-  /* документы — плитки (как папки), а не список: плитка открывает основной
-     формат (HTML, если есть, иначе первый), остальные форматы — ссылками ниже */
-  const fileIcon = (variants) => `<span class="tile-emoji">${variants.some((v) => v.ext === 'HTML') ? '🧩' : variants.some((v) => v.ext === 'PDF') ? '📄' : '📎'}</span>`;
-  const filesHtml = node.files.length
-    ? `<div class="tile-grid personal-file-grid">\n${groupFilesByLabel(node.files).map(({ label, variants }) => {
-        const main = variants.find((v) => v.ext === 'HTML') || variants[0];
-        const formats = variants.length > 1
-          ? variants.map((v) => `<a href="${esc(personalFileHref(course, v.rel))}" target="_blank" rel="noopener">${esc(v.ext)}</a>`).join(' · ')
-          : esc(main.ext);
-        return `      <div class="tile file-tile">
-        <a class="file-open" href="${esc(personalFileHref(course, main.rel))}" target="_blank" rel="noopener">
-          <span class="tile-icon">${fileIcon(variants)}</span>
-          <span class="tile-name">${esc(label)}</span>
-        </a>
-        <span class="tile-count personal-formats">${formats}</span>
-        <div class="actions">${shareButton(personalFileHref(course, main.rel),label,variants.some(v=>v.ext==='HTML')?'🧩':variants.some(v=>v.ext==='PDF')?'📄':'📎')}</div>
-      </div>`;
-      }).join('\n')}\n    </div>`
-    : '';
+function renderPersonalNode(course, node, depth, staff = false) {
+  /* Решение Виктории 24.12.2026: файлы в личных папках учеников — списком
+     карточек, как обычные материалы (название, тип, кнопки «Открыть»,
+     «Копировать ссылку», «Поделиться», «Назначить задание», «исходник»),
+     а не плитками. Название и значок берутся из ws:title / ws:emoji, если
+     это HTML-материал с метаданными; иначе — имя файла. Другие форматы того
+     же документа (PDF и т. п.) — ссылками в той же строке. */
+  const rawHref = (rel) => `${BASE}/${course.id}/${rel}`;
+  const rows = groupFilesByLabel(node.files).map(({ label, variants }) => {
+    const main = variants.find((v) => v.ext === 'HTML') || variants[0];
+    let meta = {};
+    if (main.ext === 'HTML') {
+      try { meta = readMeta(fs.readFileSync(path.join(ROOT, course.id, main.rel), 'utf8')); } catch (e) { meta = {}; }
+    }
+    const title = meta.title || label;
+    const emoji = meta.emoji || (main.ext === 'HTML' ? '🧩' : main.ext === 'PDF' ? '📄' : '📎');
+    const pill = meta.type ? `<span class="pill ${esc(meta.type)}">${esc(meta.type)}</span>` : `<span class="pill">${esc(main.ext)}</span>`;
+    const draft = meta.status === 'draft' ? '<span class="pill draft">черновик</span>' : '';
+    const others = variants.filter((v) => v !== main)
+      .map((v) => `<a href="${esc(personalFileHref(course, v.rel))}" target="_blank" rel="noopener">${esc(v.ext)}</a>`).join('\n      ');
+    const assign = staff && main.ext === 'HTML' && meta['course-id']
+      ? `<button type="button" hidden data-assign-url="${esc(rawHref(main.rel))}" data-assign-title="${esc(title)}" data-assign-course="${esc(meta['course-id'])}">Назначить задание</button>` : '';
+    const repo = staff && config.repoUrl
+      ? `<a href="${esc(config.repoUrl)}/blob/main/${esc(course.id)}/${esc(main.rel)}" target="_blank" rel="noopener">исходник</a>` : '';
+    return `      <div class="personal-file-row" data-title="${esc(title)}">
+    <div class="row"><span class="name">${esc(emoji)} ${esc(title)}</span>${pill}${draft}</div>
+    <div class="actions">
+      <a class="open" href="${esc(personalFileHref(course, main.rel))}" target="_blank" rel="noopener">Открыть</a>
+      ${staff ? `<button type="button" data-copy="${esc(rawHref(main.rel))}">Копировать ссылку</button>` : ''}
+      ${shareButton(rawHref(main.rel), title, emoji)}
+      ${assign}
+      ${others}
+      ${repo}
+    </div>
+  </div>`;
+  }).sort((a, b) => {
+    const ta = a.match(/data-title="([^"]*)"/)[1], tb = b.match(/data-title="([^"]*)"/)[1];
+    return ta.localeCompare(tb, 'ru', { numeric: true });
+  });
+  const filesHtml = rows.length ? `<div class="personal-file-list">\n${rows.join('\n')}\n    </div>` : '';
   const groupsHtml = node.groups
     .filter(personalTreeHasFiles)
     .map((g) => `      <div class="personal-group">
         <h${Math.min(depth + 4, 6)}>${esc(g.name)}</h${Math.min(depth + 4, 6)}>
-        ${renderPersonalNode(course, g, depth + 1)}
+        ${renderPersonalNode(course, g, depth + 1, staff)}
       </div>`)
     .join('\n');
   return `${filesHtml}${groupsHtml}`;
@@ -1456,7 +1476,7 @@ const personalFolderStaffCard = (course, folder) => `  <div class="staff-card pe
        data-course="${esc(course.id)}" data-type="" data-status="published" data-group="${esc(folder.name)}"
        data-date="" data-title="${esc(folder.name)}" data-unit="">
     <div class="row"><span class="name">📁 ${esc(folder.name.split('/').join(' — '))}</span></div>
-    ${renderPersonalNode(course, folder.tree, 0)}
+    ${renderPersonalNode(course, folder.tree, 0, true)}
   </div>`;
 
 /* familyOrder / familyCourses / standaloneCourses уже посчитаны выше,
