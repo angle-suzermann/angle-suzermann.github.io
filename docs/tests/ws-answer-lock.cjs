@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
 const { chromium } = require('playwright');
 const WX = fs.readFileSync(path.resolve('assets/ws-extras.js'), 'utf8');
-const PAGE = `<!doctype html><meta charset="utf-8"><meta name="ws:type" content="worksheet"><meta name="ws:kind" content="homework">
+const PAGE = `<!doctype html><meta charset="utf-8"><meta name="ws:type" content="worksheet"><meta name="ws:kind" content="classwork">
 <input id="gap" data-answer="correct"><select id="sel" data-ans="b"><option value="">Choose</option><option value="a">Wrong</option><option value="b">Right</option></select>
 <div id="group" data-correct="b"><button type="button" data-val="a">Wrong choice</button><button type="button" data-val="b">Right choice</button></div>
 <p class="card"><input class="fib" readonly data-bank="bank" data-accept="Miss|Ms" placeholder="?"></p><div id="bank" class="word-bank"><span data-token="Mrs">Mrs</span><span data-token="Miss">Miss</span></div>

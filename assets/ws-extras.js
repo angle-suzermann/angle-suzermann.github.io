@@ -122,14 +122,16 @@
   /* ---------- «Показать ответ» ---------- */
   var tm = document.querySelector('meta[name="ws:type"]');
   var type = tm ? (tm.getAttribute('content') || '') : '';
-  /* Самопроверка в классной и домашней работе, но не в оценочных тестах.
-     Явный ws:kind главнее; для старых материалов учитываем URL, заголовок и работу над ошибками. */
+  /* Самопроверка только в классной работе; в домашней работе и в оценочных тестах глазков нет.
+     Явный ws:kind главнее; для старых материалов учитываем URL и заголовок. */
   var km = document.querySelector('meta[name="ws:kind"]');
   var kind = km ? (km.getAttribute('content') || '').toLowerCase() : '';
   var route = decodeURIComponent(location.pathname);
   var titleMeta = document.querySelector('meta[name="ws:title"]');
   var title = titleMeta ? titleMeta.content : '';
-  var isPractice = kind ? kind === 'classwork' || kind === 'homework' : /classwork|homework|работа над ошибками|домашн|классн/i.test(route + ' ' + title);
+  /* Решение Виктории 24.12.2026: глазок только в классной работе, в домашней — никогда. */
+  var where = route + ' ' + title;
+  var isPractice = kind ? kind === 'classwork' : /classwork|классн/i.test(where) && !/homework|домашн|работа над ошибками/i.test(where);
   var REVEAL = (type === 'worksheet' || type === 'warmup') && isPractice && !/(?:entry-test|mock-test|Пробники)(?:[/.-]|$)/i.test(route);
 
   function norm(s) { return (s || '').trim().toLowerCase().replace(/['’"]/g, '').replace(/\s+/g, ' '); }
