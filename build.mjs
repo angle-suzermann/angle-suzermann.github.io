@@ -85,7 +85,7 @@ const BASE = (config.basePath || '').replace(/\/+$/, '');
    число на 1, и у всех, включая учеников, подтянется новая иконка. */
 const ICON_VERSION = 9;
 /* версия assets/save-writing.js: поднять на 1 при правке скрипта, чтобы обновился кэш */
-const SW_VERSION = 12;
+const SW_VERSION = 13;
 const WT_VERSION = 15;
 const WX_VERSION = 5;
 const SG_VERSION = 1;

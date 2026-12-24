@@ -103,7 +103,8 @@
       if (!isOpenInput(f)) continue;
       var v = (f.value || '').replace(/\s+$/g, '');
       if (!v.trim()) continue;
-      if (f.tagName === 'INPUT') {
+      /* data-sw-keep: короткие ответы (слова Mad Libs) тоже сохраняются */
+      if (f.tagName === 'INPUT' && !f.closest('[data-sw-keep]')) {
         var wc = v.trim().split(/\s+/).length;
         if (v.trim().length < 25 && wc < 3) continue;
       }
@@ -113,6 +114,16 @@
       var g = byTitle[key];
       if (!g) { g = byTitle[key] = { title: title, items: [] }; groups.push(g); }
       g.items.push({ q: promptFor(f, sec), a: v });
+    }
+    /* data-sw-text: готовый текст страницы (например, история Mad Libs), если он показан */
+    var texts = document.querySelectorAll('[data-sw-text]');
+    for (var t = 0; t < texts.length; t++) {
+      var el = texts[t];
+      if (el.closest('[hidden]') || !el.offsetParent) continue;
+      var tx = (el.innerText || el.textContent || '').replace(/[ \t]+\n/g, '\n').trim();
+      if (!tx) continue;
+      var gt = { title: el.getAttribute('data-sw-text') || '', items: [{ q: '', a: tx }] };
+      groups.push(gt);
     }
     return groups;
   }

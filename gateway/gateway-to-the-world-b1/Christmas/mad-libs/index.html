@@ -169,13 +169,13 @@ h2{font-size:21px;margin:0 0 10px;color:var(--purple-dark);font-weight:900;paddi
   </div>
   <div class="card" id="collect" hidden><h2>3 · Collect the words</h2>
     <div class="secret">🤫 Player A: don't show the story! Ask your partner for each word. <span style="font-weight:400">Не показывай историю партнёру.</span></div>
-    <div class="wlist" id="wlist"></div>
+    <div class="wlist" id="wlist" data-sw-keep></div>
     <div class="msg no" id="collectMsg"></div>
     <div class="row" style="margin-top:14px"><button class="btn red" id="reveal">🎁 Reveal the story</button><button class="btn ghost" id="clearWords">Clear words</button></div>
   </div>
   <div class="card" id="storyCard" hidden><h2 id="storyTitle"></h2>
     <p class="lead">Read it aloud together. <span class="ru">Прочитайте вслух — по очереди, по предложению.</span></p>
-    <div class="story" id="story"></div>
+    <div class="story" id="story" data-sw-text="My Christmas story"></div>
     <div class="legend" id="legend"></div>
   </div>
   <div class="card" id="detCard" hidden><h2>4 · Part-of-speech detective 🔍</h2>
