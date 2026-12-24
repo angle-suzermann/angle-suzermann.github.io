@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Gateway B1 🐙 24.12 (Даня): [индивидуальный новогодний урок 25.12 вместо 04 — «06. New Year — My 2027 challenge: level up» (60 мин, только класс, повышенная сложность: время после when/if/unless, future perfect/continuous, past perfect, Your words по его ошибкам, stress test); опубликован, не назначен](handoffs/2026-12-24-gwb1-dan-new-year.md). Новая тема.
+
 Трекер 23.12: [результат онлайн-теста юнита теперь виден в кружке Test (только отображение), tracker.js v50](handoffs/2026-12-23-tracker-test-circle-worksheet.md).
 
 ANGLE Pages 19.12: [итоговая проверка варианта B после переноса всего аудио и видео из assets/media](handoffs/2026-12-18-site-media-option-b-final.md). Основной сайт 515,35 МБ, angle-media 458,48 МБ; 268 файлов и 435 подключений на 88 страницах проверены.
