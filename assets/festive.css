@@ -1,0 +1,21 @@
+/* Новогоднее оформление как в Christmas Mad Libs (решение Виктории 24.12.2026).
+   Подключается к новогодним воркшитам вместе с festive.js; задания и
+   сохранение не меняет — только фон, снег, гирлянду и полосу на карточках. */
+html.festive, html.festive body{ background-color:#1a1426; }
+html.festive .app-shell{ background:#1a1426 !important; }
+html.festive .bg-photo, html.festive .bg-wash{ display:none !important; }
+html.festive .fx-night{ position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(ellipse at 20% 0%,#5E4877 0%,transparent 55%),radial-gradient(ellipse at 90% 100%,#1F6E4A 0%,transparent 50%),linear-gradient(180deg,#2a1d3b,#16211c); }
+html.festive #fxSnow{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+html.festive .scroll-area{ position:relative; z-index:2; background:transparent !important; background-image:none !important; }
+html.festive .topbar, html.festive header.topbar{ position:relative; z-index:60; border-bottom:3px solid #C8263B; }
+html.festive .card{ position:relative; border-radius:16px; border-top:0 !important; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+html.festive .card::before{ content:''; position:absolute; left:0; right:0; top:0; height:7px; border-radius:16px 16px 0 0;
+  background:repeating-linear-gradient(90deg,#C8263B 0 18px,#E9B824 18px 36px,#1F6E4A 36px 54px); pointer-events:none; }
+html.festive .fx-garland{ display:flex; justify-content:space-between; margin:2px -4px 12px; pointer-events:none; }
+html.festive .fx-garland i{ width:14px; height:14px; border-radius:50%; display:block; box-shadow:inset -3px -3px 0 rgba(0,0,0,.15); }
+html.festive .fx-garland i:nth-child(3n+1){ background:#C8263B; }
+html.festive .fx-garland i:nth-child(3n+2){ background:#E9B824; margin-top:6px; }
+html.festive .fx-garland i:nth-child(3n){ background:#1F6E4A; margin-top:2px; }
+@media (max-width:560px){ html.festive .fx-garland i:nth-child(n+15){ display:none; } }
+@media (prefers-reduced-motion: reduce){ html.festive #fxSnow{ display:none; } }
