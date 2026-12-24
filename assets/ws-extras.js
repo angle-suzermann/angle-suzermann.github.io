@@ -65,6 +65,7 @@
     'background-position:center!important;background-size:12px 12px!important;margin-left:6px;touch-action:manipulation;' +
     'vertical-align:middle;display:inline-block!important;}' +
     '.reveal-btn-sm:hover{background-color:#f6f2fa!important;}' +
+    '.ws-locked{cursor:default!important;}.ws-locked-zone,.ws-locked-zone *{cursor:default!important;}' +
     'input.reveal-filled,select.reveal-filled{background:#e8f7ee!important;border-color:#3fa66b!important;color:#2f8a57!important;}' +
     '.reveal-correct{background:#e8f7ee!important;border-color:#3fa66b!important;color:#2f8a57!important;}' +
     '.angle-answer-preview{position:fixed;right:12px;bottom:72px;max-width:min(420px,calc(100vw - 24px));max-height:60vh;overflow:auto;z-index:2147483000;box-sizing:border-box;padding:16px 42px 16px 16px;border:2px solid #5E4877;border-radius:12px;background:#fff;color:#2D2926;font-size:15px;line-height:1.55;box-shadow:0 4px 20px #0003;white-space:pre-wrap;}' +
@@ -137,7 +138,9 @@
     if (d.acc != null) {
       try { var arr = JSON.parse(d.acc); if (Array.isArray(arr) && arr.length) return arr.map(String); } catch (e) { }
     }
-    return v == null ? [] : v.split('|');
+    if (v == null) return [];
+    if (/^\s*\[/.test(v)) { try { var j = JSON.parse(v); if (Array.isArray(j)) return j.map(String); } catch (e) { } }
+    return v.split('|');
   }
   function getAns(el) { var a = getAnswers(el); return a.length ? a[0] : null; }
   /* A preview is feedback only: never write an answer, change choice/pair state,
@@ -163,9 +166,86 @@
     preview.hidden = false;
   }
   function compare(own, answers) {
-    if (!String(own || '').trim()) { showPreview('Сначала введи свой ответ.'); return; }
-    showPreview('Твой ответ: ' + own + '\nПравильный ответ: ' + answers.join(' / ') + '\nОтвет в задании не изменён.');
+    if (!String(own || '').trim()) { showPreview('Сначала введи свой ответ.'); return false; }
+    showPreview('Твой ответ: ' + own + '\nПравильный ответ: ' + answers.join(' / ') + '\nОтвет в задании не изменён и теперь закреплён: в результат идёт твой самостоятельный ответ.');
+    return true;
   }
+
+  /* ---------- Защита первоначального результата (24.12.2026) ----------
+     Когда ключ показан, ответ ученика фиксируется: value поля больше не меняется ни вводом,
+     ни плитками word bank, ни скриптами страницы и восстановлением; выбор вариантов,
+     сборка из плиток и matching блокируются. Баллы и запись в трекер — самостоятельный
+     результат. Фиксация хранится в localStorage (angle_keyview::путь) и после перезагрузки
+     применяется снова; сброс страницы её не снимает. Атрибут readonly не ставится:
+     движки word bank ищут пропуски по .fib[readonly]. */
+  var SKEY = 'angle_keyview::' + location.pathname;
+  var store = (function () { try { return JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { return {}; } })();
+  function persist() { try { localStorage.setItem(SKEY, JSON.stringify(store)); } catch (e) { } }
+  window.ANGLE_KEYVIEW = { get: function () { return JSON.parse(JSON.stringify(store)); } };
+  var NATIVE = {
+    INPUT: Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value'),
+    SELECT: Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')
+  };
+  function itemId(el, kindKey, sel) {
+    var x = el.getAttribute('data-q') || el.getAttribute('data-group') || el.getAttribute('name') || el.id;
+    if (x) return kindKey + ':' + x;
+    return kindKey + '#' + Array.prototype.indexOf.call(document.querySelectorAll(sel), el);
+  }
+  function freeze(el, v) {
+    var d = NATIVE[el.tagName]; if (!d) return;
+    d.set.call(el, v);
+    try { Object.defineProperty(el, 'value', { configurable: true, get: function () { return v; }, set: function () { d.set.call(el, v); } }); } catch (e) { }
+    el.tabIndex = -1;
+    if (el.tagName === 'INPUT') el.setAttribute('inputmode', 'none');
+    el.classList.add('ws-locked');
+    el.setAttribute('aria-readonly', 'true');
+  }
+  /* fix: запомнить и применить фиксацию; restore: применить сохранённую без окна ключа */
+  function fixField(el, id, restore) {
+    var v = restore ? store[id].v : NATIVE[el.tagName].get.call(el);
+    if (!restore) { store[id] = { v: v, at: new Date().toISOString() }; persist(); }
+    freeze(el, v);
+    var z = el.closest && el.closest('.build'); if (z) z.classList.add('ws-locked-zone');
+  }
+  function fixZone(zone, id, restore) {
+    if (!restore) { store[id] = { v: '', at: new Date().toISOString() }; persist(); }
+    zone.classList.add('ws-locked-zone');
+  }
+  (function () {
+    var EXEMPT = 'audio,video,a[href],.reveal-btn-sm,.angle-answer-preview,[data-audio],[class*="audio"],[class*="play"],[class*="speak"],[class*="listen"],[class*="sound"]';
+    function used(x) { return /(^|\s)used(\s|$)/.test(x.className || ''); }
+    /* слово банка, стоящее в зафиксированном пропуске, нельзя «вынуть» обратно */
+    function lockedToken(t) {
+      var tok = t && t.closest ? t.closest('[data-token]') : null;
+      if (!tok || !used(tok)) return false;
+      var v = tok.getAttribute('data-token'), locked = 0, n = 0;
+      document.querySelectorAll('input.ws-locked').forEach(function (i) { if (i.value === v) locked++; });
+      if (!locked) return false;
+      Array.prototype.forEach.call(tok.parentNode ? tok.parentNode.children : [], function (x) { if (x.getAttribute('data-token') === v && used(x)) n++; });
+      return n <= locked;
+    }
+    function block(e, hard) {
+      var t = e.target;
+      if (/^(click|mousedown|pointerdown|touchstart)$/.test(e.type) && lockedToken(t)) { if (hard) e.preventDefault(); e.stopImmediatePropagation(); return; }
+      var z = t && t.closest ? t.closest('.ws-locked,.ws-locked-zone') : null;
+      if (!z || t.closest(EXEMPT)) return;
+      if (e.type === 'keydown' && (e.key === 'Tab' || (/^Arrow/.test(e.key) && t.tagName !== 'SELECT'))) return;
+      if (hard) e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+    ['click', 'mousedown', 'dblclick', 'dragstart', 'drop', 'keydown', 'beforeinput', 'paste', 'cut'].forEach(function (n) {
+      document.addEventListener(n, function (e) { block(e, true); }, true);
+    });
+    ['pointerdown', 'touchstart'].forEach(function (n) {
+      document.addEventListener(n, function (e) { block(e, false); }, { capture: true, passive: true });
+    });
+    ['input', 'change'].forEach(function (n) {
+      document.addEventListener(n, function (e) {
+        var el = e.target; if (!el || !el.classList || !el.classList.contains('ws-locked') || !NATIVE[el.tagName]) return;
+        NATIVE[el.tagName].set.call(el, el.value); e.stopImmediatePropagation();
+      }, true);
+    });
+  })();
   function mkBtn(fn) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'reveal-btn-sm';
@@ -181,18 +261,25 @@
     if (t === 'checkbox' || t === 'radio' || t === 'hidden' || t === 'button') return;
     if (inp.readOnly && !inp.matches('.fib,.wb-fib,.build-out')) return;
     inp.__revealDone = true;
-    inp.insertAdjacentElement('afterend', mkBtn(function () { compare(inp.value, getAnswers(inp)); }));
+    var id = itemId(inp, 'in', 'input');
+    inp.insertAdjacentElement('afterend', mkBtn(function () {
+      if (compare(inp.value, getAnswers(inp)) && !inp.classList.contains('ws-locked')) fixField(inp, id, false);
+    }));
+    if (store[id]) fixField(inp, id, true);
   }
   function addSelect(sel) {
     if (sel.__revealDone) return;
     sel.__revealDone = true;
+    var id = itemId(sel, 'sel', 'select');
     sel.insertAdjacentElement('afterend', mkBtn(function () {
       var o = sel.options[sel.selectedIndex];
-      compare(sel.value && o ? o.textContent.trim() : '', getAnswers(sel).map(function (a) {
+      var shown = compare(sel.value && o ? o.textContent.trim() : '', getAnswers(sel).map(function (a) {
         var match = Array.prototype.find.call(sel.options, function (x) { return norm(x.value) === norm(a); });
         return match ? match.textContent.trim() : a;
       }));
+      if (shown && !sel.classList.contains('ws-locked')) fixField(sel, id, false);
     }));
+    if (store[id]) fixField(sel, id, true);
   }
   function addGroup(grp, correct) {
     if (grp.__revealDone) return;
@@ -200,8 +287,10 @@
     var btn = mkBtn(function () {
       var selected = grp.querySelector('[data-val].selected,[data-val].chosen,[data-val].active,[data-val].sel,[data-val].is-selected,[data-val][aria-pressed="true"],[data-val][aria-checked="true"]');
       var key = Array.prototype.find.call(grp.querySelectorAll('[data-val]'), function (o) { return norm(o.dataset.val) === norm(correct); });
-      compare(selected ? (selected.textContent.trim() || selected.dataset.val) : '', [key ? (key.textContent.trim() || correct) : correct]);
+      if (compare(selected ? (selected.textContent.trim() || selected.dataset.val) : '', [key ? (key.textContent.trim() || correct) : correct])) fixZone(grp, gid, false);
     });
+    var gid = itemId(grp, 'grp', '[data-correct],[data-ans]');
+    if (store[gid]) fixZone(grp, gid, true);
     var item = grp.closest('.item');
     var q = item ? item.querySelector('p') : null;
     if (q) q.insertAdjacentElement('afterend', btn); else grp.insertAdjacentElement('afterend', btn);
@@ -219,8 +308,11 @@
       var pairs = Object.create(null);
       box.querySelectorAll('[data-id]').forEach(function (e) { (pairs[e.dataset.id] || (pairs[e.dataset.id] = [])).push(e.textContent.trim()); });
       var lines = Object.keys(pairs).filter(function (id) { return pairs[id].length > 1; }).map(function (id) { return pairs[id].join(' — '); });
-      showPreview('Правильные пары:\n' + lines.join('\n') + '\nТвой результат не изменён.');
+      showPreview('Правильные пары:\n' + lines.join('\n') + '\nТвой результат не изменён и теперь закреплён.');
+      fixZone(box, mid, false);
     });
+    var mid = itemId(box, 'match', '[data-total-pairs],.match-wrap,.match-grid,#matchContainer');
+    if (store[mid]) fixZone(box, mid, true);
     btn.title += ' (все пары)';
     row.appendChild(btn); box.parentNode.insertBefore(row, box);
   }
