@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Gateway B1 🐙 25.12 (Даня): [усложнённая версия «02. My 2026» — «07. New Year — My 2026: challenging» (60 мин, только класс, на английском: пять прошедших форм, его новости с уроков, история лучшего момента, Two truths and a lie: interrogation); опубликован, не назначен; в 02–05 «ты написала» → нейтрально](handoffs/2026-12-25-gwb1-dan-my2026-challenging.md). Новая тема.
+
 Новогодние воркшиты 25.12: [festive v3 — акварель из Winter Mad Libs Pack (пейзаж целиком, еловые ветки, птичка в первой карточке) на всех 18 новогодних страницах, включая Christmas Mad Libs B1, Movers, Flyers](handoffs/2026-12-24-new-year-festive-design.md). Дополняет заметку 24.12.
 
 Gateway B2 25.12: [Winter Mad Libs по пакету @jubilantenglish — «02. Winter Mad Libs — Fairy tales» (Катя, Вера, Лена, Даня, Соня; 6 сказок, подсказки формы, Guess the original по ключу пакета, Phrases worth stealing; дизайн B1 Mad Libs); опубликован, не назначен](handoffs/2026-12-25-gwb2-winter-mad-libs.md). Новая тема.
