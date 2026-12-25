@@ -127,6 +127,15 @@ h2{font-size:21px;margin:0 0 10px;color:var(--purple-dark);font-weight:900;paddi
 .orig b{background:#fff3c2;border-radius:4px;padding:0 4px;color:var(--purple-dark);}
 .steal{margin-top:12px;background:#f3eefa;border-radius:12px;padding:12px 14px;line-height:1.55;}
 .steal b{color:var(--purple-dark);}
+/* artwork from the pack (Magnific, ex. Freepik) */
+.deco-top{position:absolute;top:0;right:0;width:min(48vw,560px);z-index:1;pointer-events:none;}
+.deco-top.l{right:auto;left:0;transform:scaleX(-1);width:min(34vw,400px);opacity:.85;}
+.deco-land{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;max-height:42vh;object-fit:cover;object-position:center bottom;z-index:1;pointer-events:none;}
+.deco-bird{float:right;width:180px;margin:0 -12px 4px 10px;pointer-events:none;shape-outside:circle(48%);}
+.story .deco-bird,.orig .deco-bird{margin:-6px -8px 4px 8px;width:150px;}
+@media (max-width:560px){.deco-bird{width:120px;margin:-14px -10px 2px 6px;}.story .deco-bird,.orig .deco-bird{width:96px;}}
+html .angle-badge{filter:drop-shadow(0 1px 2px rgba(0,0,0,.75)) drop-shadow(0 0 6px rgba(30,20,45,.6));}
+@media (max-width:600px){.deco-top{width:70vw;}.deco-top.l{display:none;}}
 .same-note{font-size:13px;color:var(--muted);font-style:italic;}
 
 </style>
@@ -134,6 +143,9 @@ h2{font-size:21px;margin:0 0 10px;color:var(--purple-dark);font-weight:900;paddi
 <body>
 <div class="app-shell">
 <div class="bg-night"></div>
+<img class="deco-land" src="img/landscape.webp" alt="">
+<img class="deco-top" src="img/branches-top.webp" alt="">
+<img class="deco-top l" src="img/branches-top.webp" alt="">
 <canvas id="snow"></canvas>
 <header class="topbar"><div class="topbar-inner">
   <span class="lesson-title"><span>❄️ Winter Mad Libs · B2</span></span>
@@ -147,6 +159,7 @@ h2{font-size:21px;margin:0 0 10px;color:var(--purple-dark);font-weight:900;paddi
 
 <section class="page active" data-page="0">
   <div class="card"><div class="garland"></div>
+    <img class="deco-bird" src="img/bird-branch.webp" alt="">
     <h1>Winter Mad Libs</h1>
     <p class="lead">Six winter fairy tales · Gateway to the World B2</p>
     <div class="outcome">By the end of the lesson you will be able to <b>predict the word class and the exact form</b> a gap needs — past simple, -ing, plural, -ly adverb, adjective — and <b>reconstruct the original words from context</b>, collecting a few natural phrases for your own stories. <span class="ru">Сначала смешная версия, потом ищем, что было в оригинале.</span></div>
@@ -205,7 +218,7 @@ h2{font-size:21px;margin:0 0 10px;color:var(--purple-dark);font-weight:900;paddi
     <div class="steal" id="steal"></div>
     <div class="row" style="margin-top:12px"><button class="btn yellow" id="otherGame">Choose another story</button><button class="btn ghost" id="again">Play this one again</button></div>
   </div>
-  <p class="credit-line" style="color:#e9e2f2">Stories: Winter Mad Libs Pack by @jubilantenglish.</p>
+  <p class="credit-line" style="color:#e9e2f2">Stories: Winter Mad Libs Pack by @jubilantenglish · images: Magnific (ex. Freepik).</p>
 </section>
 
 </div></div>
@@ -297,7 +310,7 @@ $('#reveal').onclick=()=>{
     const core=D.T[t][0]; used.add(core);
     return `<span class="fill"><b style="background:${col(core)}">${esc(val)}</b><small style="color:${col(core)}">${D.T[t][1]}</small></span>`; });
   out = cap(aan(out));
-  $('#storyTitle').textContent = s.emoji+' '+s.title; $('#story').innerHTML = out;
+  $('#storyTitle').textContent = s.emoji+' '+s.title; $('#story').innerHTML = '<img class="deco-bird" src="img/bird-branch.webp" alt="">'+out;
   $('#legend').innerHTML = ORDER.filter(p=>used.has(p)).map(p=>`<span class="tag" style="background:${col(p)}">${D.CORE[p][0]} · ${D.CORE[p][1]}</span>`).join('');
   buildGuess();
   store.set(kid+'/'+s.id+'/done',1); renderGames();
@@ -328,7 +341,7 @@ $('#checkGuess').onclick=()=>{ const s=D.S[gi]; let ok=0; const inps=[...$('#gue
   $('#guessScore').textContent = '🔍 '+ok+' / '+inps.length+' guessed'+(ok===inps.length?' — perfect! 🌟':'.'); };
 $('#showOrig').onclick=()=>{ const s=D.S[gi]; let n=0, lastAnimal='';
   let out=s.text.replace(/\{(\w+)\}/g,(m,t)=>{ let v; if(t==='SAME') v=lastAnimal; else { v=s.key[n++].split('|')[0]; if(t==='ANIMAL') lastAnimal=v; } return '<b>'+esc(v)+'</b>'; });
-  $('#origTitle').textContent='📖 The original: '+s.title; $('#orig').innerHTML=aan(out);
+  $('#origTitle').textContent='📖 The original: '+s.title; $('#orig').innerHTML='<img class="deco-bird" src="img/bird-branch.webp" alt="">'+aan(out);
   $('#steal').innerHTML='<b>Phrases worth stealing:</b> '+s.steal.map(x=>'<i>'+esc(x)+'</i>').join(' · ')+'<br><span class="ru">Используй две из них, когда будешь пересказывать сказку партнёру.</span>';
   $('#origCard').hidden=false; $('#origCard').scrollIntoView({behavior:'smooth',block:'start'}); };
 $('#otherGame').onclick=()=>{ ['#collect','#storyCard','#guessCard','#origCard'].forEach(x=>$(x).hidden=true); $('#gamePick').scrollIntoView({behavior:'smooth',block:'start'}); };
