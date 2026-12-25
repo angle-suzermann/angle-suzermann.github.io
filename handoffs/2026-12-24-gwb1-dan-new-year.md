@@ -7,3 +7,6 @@
 - Страницы: Would you rather (ответ в 3 предложения) → текст Алекса, 13 лет (собран из фактов Дани: соревнования по плаванию, личный рекорд, нетерпеливость) → грамматика (present после when/if/as soon as/unless/until, future perfect, future continuous, past perfect) → Your words (его ошибки из уроков и MEE: set a personal best, will после if, proud/pride, relieved/relief, well-off, drought) → план челленджа 2027 → Stress test (devil's advocate) → предложение на 31.12.2027.
 - 22 автопроверки, QA 100 %, восстановление 17/17, шапка 101/132 px, ошибок нет. Фон праздничный (`bg-photo-b6c3e1f4`).
 - Учительская заметка PDF (60 мин) и автономная копия — локально в `Courses\Gateway\Gateway to the world B1\New Year lessons 2026\`, генераторы в `_build` (dan_ny.py, dan_notes.py). Не публикуются.
+
+## Дополнение 25.12 — опечатка в Grammar, вопрос 4
+Первый пример стоял в прошедшем времени (*As soon as I dived in, the fear disappeared.*) при вопросе о будущем. Заменён на *As soon as I **dive** in, the fear **will disappear**.* Текст Алекса (прошедшее время) не менялся; ключ вопроса прежний (present simple). Генератор `dan_ny.py` и локальная копия обновлены.
