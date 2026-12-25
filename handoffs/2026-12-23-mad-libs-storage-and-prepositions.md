@@ -18,3 +18,6 @@
 
 ## Дополнение 24.12 — «Save my writing» в Mad Libs
 Кнопка отвечала «Write your answers first»: `save-writing.js` пропускает однословные поля (<25 символов и <3 слов), а в Mad Libs все ответы — по одному слову. Теперь (SW_VERSION 13) поля внутри `[data-sw-keep]` сохраняются при любой длине, а показанный блок с `[data-sw-text]` добавляется в PDF текстом. В трёх Mad Libs: `#wlist` — `data-sw-keep`, `#story` — `data-sw-text="My Christmas story"` (история попадает в PDF после «Reveal the story»). Проверено: PDF скачивается в B1, Movers, Flyers. Локальные копии и генераторы обновлены.
+
+## Дополнение 25.12 — список предлогов Movers и Flyers
+На сайте в `as3/Christmas/mad-libs/` и `as5/Christmas/mad-libs/` был старый короткий список `PREP_OK`; локальные копии в Courses уже содержали полный (как в B1: *on top of, close to, in the middle of, underneath, out of, up, down, past*). По решению Виктории сайт приведён к версии с компьютера; других отличий, кроме пути к стикеру Academy Stars (на сайте — `assets/media`), нет.

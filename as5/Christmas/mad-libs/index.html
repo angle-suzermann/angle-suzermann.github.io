@@ -252,7 +252,7 @@ const IRR_PAST='went ate saw came ran took made gave found flew fell sat sang sw
 const IRR_PL='children people men women mice feet teeth geese sheep fish deer reindeer'.split(' ');
 const isIrrPl=w=>IRR_PL.includes(w)||/(men|children|people|feet|teeth|geese|mice|lice|oxen|sheep|fish|deer|aircraft|cacti|fungi|dice)$/.test(w);
 const ADV_OK='fast well hard often never always soon together again here there now today tomorrow yesterday very too almost late early outside inside upstairs downstairs away back'.split(' ');
-const PREP_OK='in on under behind above below between next to near opposite in front of inside outside over into onto through across along around beside by at against among towards'.split(' ');
+const PREP_OK='in,on,under,behind,above,below,between,next to,near,opposite,in front of,inside,outside,over,into,onto,through,across,along,around,beside,by,at,against,among,towards,on top of,close to,in the middle of,underneath,out of,up,down,past'.split(',');
 function check(inp){
   const v=inp.value.trim().toLowerCase(), t=inp.dataset.t, w=inp.parentNode.querySelector('.warn'); let m='';
   const C=G.checks;
