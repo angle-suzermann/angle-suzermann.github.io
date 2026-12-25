@@ -967,6 +967,14 @@
           "ph2",
           "ph3"
         ]
+      },
+      {
+        "id": "unit9-test",
+        "label": "Сдай тест Unit 9",
+        "taskIds": [
+          "unit9-test-submitted"
+        ],
+        "photo": false
       }
     ]
   },
