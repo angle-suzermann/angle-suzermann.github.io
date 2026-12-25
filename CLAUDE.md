@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Новогодние воркшиты 25.12: [festive v3 — акварель из Winter Mad Libs Pack (пейзаж целиком, еловые ветки, птичка в первой карточке) на всех 18 новогодних страницах, включая Christmas Mad Libs B1, Movers, Flyers](handoffs/2026-12-24-new-year-festive-design.md). Дополняет заметку 24.12.
+
 Gateway B2 25.12: [Winter Mad Libs по пакету @jubilantenglish — «02. Winter Mad Libs — Fairy tales» (Катя, Вера, Лена, Даня, Соня; 6 сказок, подсказки формы, Guess the original по ключу пакета, Phrases worth stealing; дизайн B1 Mad Libs); опубликован, не назначен](handoffs/2026-12-25-gwb2-winter-mad-libs.md). Новая тема.
 
 Карточки ДЗ и бейдж 25.12 (Claude): [подсказки без готовых ответов в карточках Flyers, Starters и Movers; Unit 9 Test — обязательная часть карточки Movers 12.01, до 11.01; бейдж на телефоне — в конце прокрутки (fixed-badge.js v11), шире 600 px закреплён](handoffs/2026-12-25-yle-cards-hints-badge-phone.md). Заменяет правило бейджа от 26.11.

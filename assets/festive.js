@@ -1,21 +1,38 @@
 /* Новогоднее оформление как в Christmas Mad Libs: ночной фон, снег, гирлянда
-   на первой карточке каждой страницы (решение Виктории 24.12.2026). */
+   на первой карточке каждой страницы (решение Виктории 24.12.2026).
+   v3 (25.12.2026): акварель из Winter Mad Libs Pack (Magnific, ex. Freepik) —
+   пейзаж с домиком внизу фона, еловые ветки в верхних углах, птичка на ветке
+   в первой карточке каждой страницы. На страницах со своим ночным фоном
+   (Christmas Mad Libs) добавляет только акварель. */
 (function(){
   'use strict';
   document.documentElement.classList.add('festive');
   function init(){
     var shell=document.querySelector('.app-shell')||document.body;
-    if(!shell.querySelector('.fx-night')){
+    var own=shell.querySelector('.bg-night');
+    if(!own && !shell.querySelector('.fx-night')){
       var bg=document.createElement('div'); bg.className='fx-night'; shell.insertBefore(bg, shell.firstChild);
       var c=document.createElement('canvas'); c.id='fxSnow'; shell.insertBefore(c, bg.nextSibling);
       snow(c);
     }
+    if(!shell.querySelector('.fx-land')){
+      var after=shell.querySelector('.fx-night')||own;
+      [['fx-land','landscape'],['fx-branch r','branches-top'],['fx-branch l','branches-top']].forEach(function(d){
+        var im=document.createElement('img'); im.className=d[0]; im.src='/assets/festive/'+d[1]+'.webp'; im.alt=''; im.setAttribute('aria-hidden','true');
+        if(after&&after.parentNode===shell) shell.insertBefore(im, after.nextSibling); else shell.insertBefore(im, shell.firstChild);
+      });
+    }
     var pages=document.querySelectorAll('.page'); if(!pages.length) pages=[document];
     Array.prototype.forEach.call(pages,function(p){
-      var card=p.querySelector('.card'); if(!card||card.querySelector('.fx-garland')) return;
-      var g=document.createElement('div'); g.className='fx-garland'; g.setAttribute('aria-hidden','true');
-      for(var i=0;i<26;i++) g.appendChild(document.createElement('i'));
-      card.insertBefore(g, card.firstChild);
+      var card=p.querySelector('.card'); if(!card) return;
+      var g=card.querySelector('.fx-garland, .garland');
+      if(!g){ g=document.createElement('div'); g.className='fx-garland'; g.setAttribute('aria-hidden','true');
+        for(var i=0;i<26;i++) g.appendChild(document.createElement('i'));
+        card.insertBefore(g, card.firstChild); }
+      if(!card.querySelector('.fx-bird, .deco-bird')){
+        var b=document.createElement('img'); b.className='fx-bird'; b.src='/assets/festive/bird-branch.webp'; b.alt=''; b.setAttribute('aria-hidden','true');
+        card.insertBefore(b, g.nextSibling);
+      }
     });
   }
   function snow(c){
