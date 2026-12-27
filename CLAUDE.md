@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Empower B1+, Полина 27.12: [домашка после урока 28.12 — «08. Polina — Christmas comes earlier every year — Homework» (recall проблем и решений, текст о holiday creep, лексика overconsumption, hot take → тезис); опубликована, не назначена](handoffs/2026-12-27-empower-polina-holiday-creep-homework.md). Новая тема.
+
 ЕГЭ, Ульяна 27.12: [урок по адвент-календарю Юли (дни 16 и 7) — «05. New Year — Overconsumption and a gift that meant a lot · Classwork» (90 мин: тренды и язык мнения, 12–18, 30–36, история о подарке, 19–29; финал — задания 1, 3, письмо 37); опубликован, не назначен](handoffs/2026-12-27-ege-ulyana-gifts-lesson.md). Новая тема.
 
 Gateway B1 🐙 25.12 (Даня): [усложнённая версия «02. My 2026» — «07. New Year — My 2026: challenging» (60 мин, только класс, на английском: пять прошедших форм, его новости с уроков, история лучшего момента, Two truths and a lie: interrogation); опубликован, не назначен; в 02–05 «ты написала» → нейтрально](handoffs/2026-12-25-gwb1-dan-my2026-challenging.md). Новая тема.
