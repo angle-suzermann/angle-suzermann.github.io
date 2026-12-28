@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+ЕГЭ «Высшая школа» 28.12: [шапка всех 28 страниц приведена к Courses/ANGLE prototype (колонка 900, жирные «Name:» и «Page», белые кружки страниц) блоком PROTOTYPE-HEADER v1 перед v4; короткие названия «Тема · Раздел · Classwork» у шести страниц; локальные копии обновлены](handoffs/2026-12-28-ege-higher-school-header-prototype.md).
+
 Empower B1+, Полина 27.12: [домашка после урока 28.12 — «08. Polina — Christmas comes earlier every year — Homework» (recall проблем и решений, текст о holiday creep, лексика overconsumption, hot take → тезис); опубликована, не назначена](handoffs/2026-12-27-empower-polina-holiday-creep-homework.md). Новая тема.
 
 ЕГЭ, Ульяна 27.12: [урок по адвент-календарю Юли (дни 16 и 7) — «05. New Year — Overconsumption and a gift that meant a lot · Classwork» (90 мин: тренды и язык мнения, 12–18, 30–36, история о подарке, 19–29; финал — задания 1, 3, письмо 37); опубликован, не назначен](handoffs/2026-12-27-ege-ulyana-gifts-lesson.md). Новая тема.

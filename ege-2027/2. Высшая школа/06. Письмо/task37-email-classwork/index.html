@@ -234,6 +234,14 @@ p{ line-height:1.5; }
 .result-caption{ text-align:center; font-size:.92rem; color:var(--muted); margin-top:6px; }
 
 
+/* PROTOTYPE-HEADER v1 (28.12.2026): базовые правила шапки из Courses/ANGLE prototype; блок v4 ниже остаётся последним */
+.topbar-inner{max-width:900px;margin:0 auto;}
+.namebar label{font-weight:700;color:var(--purple-dark,#453458);}
+.namebar input{border:1.5px solid var(--border,#e4dcef);border-radius:8px;font-family:inherit;}
+.progress-track{background:#ece6f2;border-radius:999px;overflow:hidden;}
+.progress-fill{border-radius:999px;}
+.progress-label{color:var(--purple-dark,#453458);font-weight:700;}
+.page-dot{border:1.5px solid var(--border,#e4dcef);background:#fff;color:var(--purple-dark,#453458);cursor:pointer;font-weight:700;}
 /* ANGLE-UNIFIED-HEADER v4 - compact header (max 150px phone / 110px desktop), one fixed background, clean page dots. Same block in every worksheet. */
 html,body{background-color:#42304f;}
 .app-shell{background:#fff;}
@@ -335,7 +343,7 @@ input.reveal-filled{background:#e8f7ee!important;border-color:var(--correct,#3fa
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-row">
-        <span class="lesson-title">Письменная речь — Задание 37: письмо Джеймсу (Classwork)</span>
+        <span class="lesson-title">Задание 37 · Письмо Джеймсу · Classwork</span>
         <div class="namebar">
           <label for="studentName">Name:</label>
           <input type="text" id="studentName" placeholder="Your full name">
