@@ -19,3 +19,8 @@
 - Revision 3 (`empower-b1/Unit 5/unit5-revision-3-homework/`): добавлена страница «From 28.12» — E (15 фраз урока: step sequence, in a month, if I'm not mistaken, hurt all over, demonstration lesson, makes driving more complicated, skid, lead to an accident, worth trying, put up the Christmas tree, tinsel, carefree, gave us our marks, what to give, thrifty) и F (7 ошибок: told me, had my skates fixed, feel relaxed, stressed, if + present, didn't have, dangerous). 44 автопроверки, QA 44/44. Revision 2 пересобрана из того же генератора без изменений (cmp). Назначение строки 26 (срок 04.01) не менялось. Локально обновлены исходник и HTML, прежняя версия — `5 Revision/_previous/`; `page_set(extra2=…)` теперь принимает дату и тексты страницы.
 - Фидбек 28.12 (домашка 27.12 + урок 28.12): `lesson 28.12/Полина — фидбек 28.12.2026.pdf`, 3 стр. Не опубликован; фидбек 23.12 тоже не опубликован — ждут решения Виктории. ledger.md пока не обновлён.
 - 28.12, вечер: по просьбе Виктории поправлены её фразы с урока — exhibition performance / showcase (вместо demonstration lesson), glass ornaments, family heirlooms, didn't use to have, economical; в фидбеке 28.12 и Revision 3 (№27, №37), PDF пересобран.
+
+## 28.12 — фидбеки 23.12 и 28.12 опубликованы
+- По «да» Виктории: Reports!A89 `feedback|emp-2627|2cf0f496c7d723bf9ccc` (23.12) и A90 `feedback|emp-2627|932c73d9c9a5ca230fc7` (28.12); assets 5f38b06c…(.bin, -web.bin) и 8ced5df2…(.bin, -web.bin), коммит cf98ef2. Текст в таблице совпадает с seed. Онлайн в учительском «Личный фидбек» кнопки скачали PDF 154827 и 144551 байт, SHA-256 совпадают с локальными.
+- ledger.md: добавлены блоки 2026-12-23 и 2026-12-28.
+- Открыто: ключ Revision 2 №22 (cheer up → + encourage / cheer on) — без решения Виктории не менялся.
