@@ -5,6 +5,8 @@
 
 ## Последняя передача от Codex
 
+Карточки ДЗ 14–19.01 (29.12, Claude): [Starters 14.01 (Unit 4, WB p.38 + Phonics WB p.19 + сказка голосовым) и Movers 19.01 (WB p.104 + Phonics Review 3 p.30); опубликованы, не назначены; Flyers 12 и 14.01 ждут страниц 2-го издания](handoffs/2026-12-29-yle-homework-cards-14-19-jan.md).
+
 Gateway B1 28.12: [10 отчётов для родителей за декабрь опубликованы — assets 208ce6f, записи Reports сохранены, скачивание из родительских карточек проверено по SHA-256; MEE 28.12 недоступен, данные MEE на 23.12](handoffs/2026-12-28-b1-parent-reports.md).
 
 Gateway B1 🐙 28.12: [новый урок для Даниила и Сони Т. — «09. New Year — Hot takes and habit myths (Dan & Sonya)» по Day 3 и Day 17 адвент-календаря (hot takes, реакции, мифы о привычках, текст «That's not a habit!», present simple, дебаты); ничего из 02/04/06/07; опубликован, не назначен; судьба 08 — за Викторией](handoffs/2026-12-28-gwb1-dan-sonya-hot-takes.md). Новая тема.

@@ -1155,5 +1155,69 @@
         ]
       }
     ]
+  },
+  {
+    "id": "1be259ae-488e-5b40-af43-76b7e1cf3f5b",
+    "path": "/as2/Unit 4/homework-2027-01-14/",
+    "courseId": "as2",
+    "course": "Starters",
+    "lesson": "2027-01-14",
+    "due": "2027-01-21",
+    "title": "01. Homework 14 Jan — Out and about (WB p.38 + Phonics story)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 38",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3"
+        ]
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Workbook page 19",
+        "taskIds": [
+          "ph1",
+          "ph2"
+        ]
+      },
+      {
+        "id": "story-voice",
+        "label": "Phonics · Story · voice message",
+        "taskIds": [
+          "read1"
+        ],
+        "photo": false
+      }
+    ]
+  },
+  {
+    "id": "4ba400d4-b1b1-55c2-925a-282aa8edf488",
+    "path": "/as3/Unit 10/homework-2027-01-19/",
+    "courseId": "as3",
+    "course": "Movers",
+    "lesson": "2027-01-19",
+    "due": "2027-01-21",
+    "title": "04. Homework 19 Jan — Reading comprehension, ir / ur (WB p.104 + Phonics Review 3)",
+    "parts": [
+      {
+        "id": "workbook",
+        "label": "Workbook · page 104",
+        "taskIds": [
+          "wb1",
+          "wb2",
+          "wb3"
+        ]
+      },
+      {
+        "id": "phonics",
+        "label": "Phonics · Review 3 · Workbook page 30",
+        "taskIds": [
+          "ph1",
+          "ph2"
+        ]
+      }
+    ]
   }
 ]
