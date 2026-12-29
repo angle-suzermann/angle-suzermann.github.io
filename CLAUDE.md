@@ -5,7 +5,7 @@
 
 ## Последняя передача от Codex
 
-Flyers и Movers 29.12: [7 отчётов для родителей опубликованы — assets 972c01d, записи Reports сохранены, скачивание из родительских карточек проверено по SHA-256](handoffs/2026-12-29-yle-parent-reports.md).
+Flyers и Movers 29.12: [7 отчётов для родителей опубликованы — assets 972c01d; Movers перевыпущены вечером с уроком 29.12 — assets 597f819, записи Reports сохранены, скачивание из родительских карточек проверено по SHA-256](handoffs/2026-12-29-yle-parent-reports.md).
 
 Карточки ДЗ 14–19.01 (29.12, Claude): [Starters 14.01 (Unit 4, WB p.38 + Phonics WB p.19 + сказка голосовым) и Movers 19.01 (WB p.104 + Phonics Review 3 p.30); опубликованы и назначены; Flyers — карточка 24.12 перенесена на 12.01 (срок 14.01), новая карточка 14.01 — Grammar Goals 5 pp.18–21; правила: после грамматики учебника — Grammar Goals; в Phonics Review песню берём, страницу с игрой (Game) — никогда](handoffs/2026-12-29-yle-homework-cards-14-19-jan.md).
 
