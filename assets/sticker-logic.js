@@ -16,7 +16,7 @@ const RESULT_TIERS = [
   { min: 75,  stickers: ['fire','great_work','good_job','ring-it-on'], label: 'On fire!' },
   { min: 60,  stickers: ['good_vibes','nice','not_bad','hehe','tiny-dog-big-progress'],  label: 'Good vibes!' },
   { min: 40,  stickers: ['strawberry-a','strawberry-b','keep_going','you_tried','loading','strawberry-sparkle','one-more-task'], label: 'Off to a good start', caption: "Not bad! A little more practice and you'll get there." },
-  { min: 0,   stickers: ['plain','strawberry-full','no_luck','still_lost','not_hehe','brain-loading'], label: 'Try again!', caption: "Try again! You're just getting started — it only gets better from here." }
+  { min: 0,   stickers: ['plain','strawberry-full','no_luck','still_lost','not_hehe','brain-loading','eggdog-obstacles'], label: 'Try again!', caption: "Try again! You're just getting started — it only gets better from here." }
 ];
 const SILENT_STICKERS = new Set(['strawberry-a','strawberry-b','strawberry-sparkle','plain','strawberry-full']);
 // Added 2026-10-10: stickers whose <img> is missing from a page's hard-coded list are created on demand.
