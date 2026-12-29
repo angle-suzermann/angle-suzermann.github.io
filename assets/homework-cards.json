@@ -1219,5 +1219,27 @@
         ]
       }
     ]
+  },
+  {
+    "id": "542910af-214a-59c1-a327-0563524726bb",
+    "path": "/as5/Unit 3/homework-2027-01-14/",
+    "courseId": "as5",
+    "course": "Flyers",
+    "lesson": "2027-01-14",
+    "due": "2027-01-19",
+    "title": "04. Homework 14 Jan — Present perfect (Grammar Goals 5 pp.20–21)",
+    "parts": [
+      {
+        "id": "grammar-goals",
+        "label": "Grammar Goals 5 · pages 20–21",
+        "taskIds": [
+          "gg1",
+          "gg2",
+          "gg3",
+          "gg4",
+          "gg5"
+        ]
+      }
+    ]
   }
 ]
