@@ -284,7 +284,7 @@ function injectHead(dir) {
     const hasHead = /<head(?:\s[^>]*)?>/i.test(src);
     if (!hasHead && !/name=["']ws:course-id["']/i.test(src)) continue;
     let cleaned = src
-      .replace(/(\/assets\/rewards\.js)(?:\?v=[^"']*)?/g, '$1?v=13')
+      .replace(/(\/assets\/rewards\.js)(?:\?v=[^"']*)?/g, '$1?v=14')
       .replace(/(\/assets\/(?:confetti|homework-submit|test-engine|sticker-logic|tracker\/submission-hook)\.js)(?:\?v=[^"']*)?/g, '$1?v=celebrate9')
       .replace(/(\/assets\/tracker\/submission-hook\.js)(?:\?v=[^"']*)?/g, '$1?v=mail-subject-v1')
       .replace(/(\/assets\/student-picker\.js)(?:\?v=[^"']*)?/g, '$1?v=4')
@@ -325,7 +325,7 @@ function injectHead(dir) {
       ? `<script src="${BASE}/assets/tracker/submission-hook.js?v=mail-subject-v1"></script>\n` : '';
     const photoTag=isMaterial&&!isTracker&&!/<script\b[^>]*homework-photos\.js/i.test(cleaned)&&/<meta\b[^>]*name=["']ws:course-id["'][^>]*content=["'](?:ege-2027|a2-key-for-schools)["']/i.test(cleaned)?`<script src="${BASE}/assets/homework-photos.js?v=3" defer></script>\n`:'';
     const pickerTag=isMaterial&&!isTracker&&!/<script\b[^>]*student-picker\.js/i.test(cleaned)?`<script src="${BASE}/assets/student-picker.js?v=4" defer></script>\n`:'';
-    const rewardTag=/assets\/(?:tracker\/(?:tracker|individual)|homework-submit)\.js/.test(src)&&!src.includes('/assets/rewards.js')?`<script src="${BASE}/assets/rewards.js?v=13" defer></script>\n`:'';
+    const rewardTag=/assets\/(?:tracker\/(?:tracker|individual)|homework-submit)\.js/.test(src)&&!src.includes('/assets/rewards.js')?`<script src="${BASE}/assets/rewards.js?v=14" defer></script>\n`:'';
     const trackerBadgeTag=/assets\/tracker\/(?:tracker|individual)\.js/.test(src)&&!src.includes('/assets/tracker/badge.js')?`<script src="${BASE}/assets/tracker/badge.js?v=1" defer></script>\n`:'';
     const celebrationTag=isMaterial&&!isTracker?`<script src="${BASE}/assets/confetti.js?v=4" defer></script>\n`:'';
     cleaned=cleaned.replace(/homework-photos\.js\?v=[12](?![0-9])/g,'homework-photos.js?v=3').replace(/homework-submit\.js\?v=[^"'\s<]+/g,'homework-submit.js?v=review15');
