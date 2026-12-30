@@ -2112,17 +2112,17 @@ fs.writeFileSync(path.join(staffDir, 'index.html'), page({
     <button type="button" class="link-copy" id="searchToggleBtn" aria-label="Поиск">🔍</button>
     <input type="search" id="q" placeholder="Поиск по названию, теме, юниту…" hidden>
   </div>
+  <button type="button" class="teacher-eye" id="teacherDeviceBtn" aria-pressed="false" title="Режим учителя на этом устройстве: глаз вписывает ключ без ввода" aria-label="Режим учителя на этом устройстве"></button>
+  <script>(function(){var K='angle_teacher_device',V='vika-sx9jg9',b=document.getElementById('teacherDeviceBtn');
+  function on(){try{return localStorage.getItem(K)===V}catch(e){return false}}
+  function draw(){b.setAttribute('aria-pressed',on()?'true':'false');}
+  b.addEventListener('click',function(){try{on()?localStorage.removeItem(K):localStorage.setItem(K,V)}catch(e){}draw();});draw();})();</script>
   <button type="button" class="link-copy" id="backToCourses" hidden>← Назад</button>
   <nav class="folder-crumbs" id="staffCrumbs" hidden></nav>
   <p class="count" id="count"></p>
   </div>
   <div id="courseTilesWrap">
   <p class="count" id="staffSummary">${esc(staffSummary)}</p>
-  <p class="teacher-device-row"><button type="button" class="link-copy" id="teacherDeviceBtn">👁 Режим учителя на этом устройстве: выкл</button> <span class="count" style="margin:0">глаз вписывает ключ без ввода, в классных и домашних работах</span></p>
-  <script>(function(){var K='angle_teacher_device',V='vika-sx9jg9',b=document.getElementById('teacherDeviceBtn');
-  function on(){try{return localStorage.getItem(K)===V}catch(e){return false}}
-  function draw(){var o=on();b.textContent='👁 Режим учителя на этом устройстве: '+(o?'вкл':'выкл');b.style.background=o?'#fff5c2':'';b.style.boxShadow=o?'0 0 0 2px #e0b400':'';}
-  b.addEventListener('click',function(){try{on()?localStorage.removeItem(K):localStorage.setItem(K,V)}catch(e){alert('Браузер не даёт сохранить настройку')}draw();});draw();})();</script>
   <div class="tile-grid" style="margin-bottom:14px"><a class="tracker-symbol" href="${BASE}/all-trackers/" title="Все трекеры" aria-label="Все трекеры"><img src="${BASE}/assets/brand/material-icons/tracker-rings-3d.png?v=1" alt="" width="84" height="84"></a><a class="tracker-symbol card-symbol" href="${BASE}/viktoria/" title="Моя визитка" aria-label="Моя визитка"><img src="${BASE}/viktoria/photo.jpg" alt="" width="84" height="84"></a></div>
 ${staffTileFamilyBlocks}
 ${staffTileStandaloneBlock}
