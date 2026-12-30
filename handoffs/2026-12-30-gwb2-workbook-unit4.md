@@ -11,7 +11,7 @@
 
 `assets/assign-task.js`: для курса `gateway/gateway-to-the-world-b2` окно «Назначить задание» теперь предлагает планы ЕГЭ (Мария, Ульяна); раньше учеников у курса не было.
 
-Списка имён у курса в `homework-students.json` нет, имя вводится вручную; для записи в план ЕГЭ оно должно совпасть с именем в плане («Ульяна Л.»). Запись из курса Gateway в план ЕГЭ на живой сдаче не проверена.
+Выбор имени (решение Виктории 30.12): в `assets/homework-students.json` у курса `gateway/gateway-to-the-world-b2` четыре имени — Вера Е., Катя К. (B2), Мария А., Ульяна Л. (ЕГЭ). Список действует на всех страницах курса с полем `#studentName`. «Ульяна Л.» совпадает с именем в плане; запись из курса Gateway в план ЕГЭ на живой сдаче не проверена.
 
 Аудио: angle-media `gateway/gateway-to-the-world-b2/unit4-workbook-homework/audio/` (wb-u4-reading.mp3 = Track 15, wb-u4-listening.mp3 = Track 16; mono 64 кбит/с).
 
