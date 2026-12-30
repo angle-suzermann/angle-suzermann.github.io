@@ -3,11 +3,13 @@
 Запрос Виктории: интерактивная домашка по Workbook Unit 4 (pp. 30–34) отдельно по разделам, все задания обязательны, для Ульяны (ЕГЭ). Сначала страницы были положены в `ege-2027/Ульяна/`; по решению Виктории в тот же день перенесены в папку курса, из личной папки удалены. Личных отсылок в текстах нет.
 
 ## Опубликовано — `gateway/gateway-to-the-world-b2/Unit 4/` (не назначено)
-- 09 `wb-vocabulary-in-context-homework` (p. 30) — 36 автопроверок
-- 10 `wb-reading-tanyas-blog-homework` (p. 31) — 16, Track 15
+- 09 `wb-vocabulary-in-context-homework` (p. 30) — 46 автопроверок: страница Recall (10 прилагательных, SB p. 44) + workbook 36
+- 10 `wb-reading-tanyas-blog-homework` (p. 31) — 20, Track 15: workbook 16 + Quiet Power, SB p. 45 ex. 3 (4 вопроса)
 - 11 `wb-comparatives-superlatives-homework` (p. 32) — 38
 - 12 `wb-noun-suffixes-listening-homework` (p. 33) — 42 + 10 определений (проверяет Виктория), Track 16
 - 13 `wb-articles-ability-homework` (p. 34) — 31
+
+`assets/assign-task.js`: для курса `gateway/gateway-to-the-world-b2` окно «Назначить задание» теперь предлагает планы ЕГЭ (Мария, Ульяна); раньше учеников у курса не было.
 
 Списка имён у курса в `homework-students.json` нет, имя вводится вручную; для записи в план ЕГЭ оно должно совпасть с именем в плане («Ульяна Л.»). Запись из курса Gateway в план ЕГЭ на живой сдаче не проверена.
 
