@@ -435,7 +435,7 @@ function studentCardBody(s,n,readonly){
    <div class="mini">${extra.join('')}</div>
    <h2 style="font-size:16px;margin:6px 0 8px;color:var(--purple)">Unit ${u.n} · ${esc(u.title)}${unitOn(c,s.id,u.n)?'':` <span class="sub">${readonly?'(юнит не отмечен как начатый)':'(not started)'}</span>`}</h2>${rows}
    ${cc.extras.filter(x=>x.date&&extraAssigned(x,s.id)&&homeworkInUnit(x,u.n)).length?`<h2 style="font-size:16px;margin-top:18px">Назначенные задания</h2>${cc.extras.filter(x=>x.date&&extraAssigned(x,s.id)&&homeworkInUnit(x,u.n)).map(x=>`<div class="secrow"><div class="t"><a href="${esc(homeworkLinkFor(x,s))}" target="_blank" rel="noopener">${esc(x.topic)}</a><small>${esc(x.date)}${x.due?' · Сдать до '+esc(homeworkDay(x.due)):''} · ${esc(({homework:'Homework',classwork:'Classwork',before:'Before the lesson'})[x.kind]||'Worksheet')}</small></div>${dot(c,s.id,'ex',x.id,'ex',true,readonly)}</div>`).join('')}`:''}
-   ${homeworkAssignedCards(s,readonly,u.n)}${meeBlock(meeFor(c,s).filter(x=>homeworkInUnit(x,u.n)),s,!readonly)}
+   ${homeworkAssignedCards(s,readonly,u.n)}${unitTestStudentFeedback(s,u.n)}${meeBlock(meeFor(c,s).filter(x=>homeworkInUnit(x,u.n)),s,!readonly)}
    ${readonly?homeworkStudentStatus(s,u.n)+parentReport(s):''}
    ${readonly?'':`<p style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0"><button class="btn" data-show-report="${esc(s.id)}">Посмотреть отчёт</button>${parentShare(s)}<button class="btn ghost" data-card="${esc(s.id)}">Open parent card (for screenshot)</button><button class="btn ghost" data-plink="${esc(s.id)}">Copy parent link</button></p>`}`;
 }
@@ -519,7 +519,7 @@ function render(){
   renderCourses();renderTabs();
   $('#sub').textContent=ui.course+' · teacher panel';
   const t=ui.tab;
-  $('#view').innerHTML=rewardOverview()+homeworkQueue()+(t==='ph'?viewPhonics():t==='ex'?viewExtras():t==='sum'?viewSummary():viewUnit(parseInt(t.slice(1))));
+  $('#view').innerHTML=rewardOverview()+unitTestReviewQueue()+homeworkQueue()+(t='ph'?viewPhonics():t==='ex'?viewExtras():t==='sum'?viewSummary():viewUnit(parseInt(t.slice(1))));
 }
 
 /* Universal for ALL groups/pupils: outer = handed in / all assigned, including future
@@ -756,7 +756,7 @@ document.addEventListener('input',e=>{const f=e.target.closest('[data-xf]');if(!
 // Never replace local edits or an open student/settings dialog.
 let submissionRefreshBusy=false;
 function canRefreshSubmissions(){
-  return (live||PARENT)&&!document.hidden&&!flushing&&!pending.length&&!extraDrafts.size&&!document.querySelector('.hw-review-item[open]')
+  return (live||PARENT)&&!document.hidden&&!flushing&&!pending.length&&!extraDrafts.size&&!document.querySelector('.hw-review-item[open],.unit-test-review-item[open]')
     &&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,textarea,select,[contenteditable="true"]');
 }
 async function refreshSubmissions(){
@@ -807,6 +807,30 @@ function homeworkQueue(){
  return '<details class="hw-review-item" data-homework="'+esc(r.id)+'" data-hw-version="'+(Number(r.version)||1)+'"><summary><span><b>'+esc(r.student)+'</b> · '+esc(r.title)+'</span><span class="hw-review-meta">Отправлено '+esc(homeworkSubmitted(r.submitted))+(r.due?' · Сдать до '+esc(homeworkDay(r.due)):'')+'</span></summary><div class="hw-review-body"><p><a href="'+esc(r.url)+'" target="_blank" rel="noopener">Карточка ↗</a>'+(Array.isArray(r.photoMailIds)&&r.photoMailIds.length?' · <a target="_blank" rel="noopener" href="https://mail.google.com/mail/u/?authuser=angle.assign%40gmail.com#search/'+encodeURIComponent(r.photoMailIds.slice(-1)[0])+'">Фото в почте ('+(Number(r.photoCount)||0)+') ↗</a>':'')+(link?' · <a href="'+esc(link)+'" target="_blank" rel="noopener">Фото / работа ↗</a>':'')+'</p>'+(r.comment?'<p class="hw-review-comment">'+esc(r.comment)+'</p>':'')+rows+(parts.length?'<label class="hw-save-binding"><input type="checkbox" data-hw-save-bindings checked> Запомнить выбранные связи карточки</label><div class="hw-review-actions">'+(pendingParts.length?'<button type="button" class="btn ghost" data-hw-accept-all>Принять все ожидающие части</button>':'')+'<button type="button" class="btn" data-hw-save>Сохранить проверку</button></div>':'')+'<p data-hw-review-status role="status"></p></div></details>';
  }).join(''):'<p class="sub">Заявок по этому фильтру нет.</p>')+'</section>';
 }
+/* Unit tests: results feed this separate teacher-only review queue; no assignment or score duplication. */
+const unitTestReviewLabels={pending:'Ждёт проверки',confirmed:'Принято',returned:'Нужно исправить',historical:'Сдача до запуска проверки'};
+function unitTestScore(r){return (r.pts!==''&&r.pts!=null&&r.max!==''&&r.max!=null?String(r.pts)+'/'+String(r.max)+' · ':'')+r.pct+'%';}
+function unitTestReviewQueue(){
+ if(PARENT||!live||!Array.isArray(D.unitTests))return '';
+ const all=D.unitTests.filter(r=>r.course===ui.course),pendingTests=all.filter(r=>r.status==='pending'),mode=ui.unitTestFilter||'pending',student=ui.unitTestStudent||'';
+ const filtered=all.filter(r=>(!student||String(r.studentId)===student)&&(mode==='all'||r.status===mode));
+ const select=(name,key,options,value)=>`<label>${name}<select data-unit-test-filter="${key}">${options.map(([v,t])=>`<option value="${esc(v)}"${String(v)===String(value)?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+ return `<section class="card hw-review-queue unit-test-review-queue" data-sw-skip><h2>📝 Unit Tests · на проверку ${pendingTests.length}</h2><p class="sub">Баллы сохраняются из теста. После принятия — одна отдельная звезда за юнит; пересдачи не дают дополнительных звёзд.</p><div class="hw-review-filters">${select('Показать','unitTestFilter',[['pending','Требует проверки'],['returned','Есть доработка'],['confirmed','Принято'],['historical','Прежние сдачи'],['all','Все тесты']],mode)}${select('Ученик','unitTestStudent',[['','Все ученики'],...C().students.map(s=>[String(s.id),s.name])],student)}<button type="button" class="btn ghost" data-unit-test-reload>Обновить тесты</button></div>${filtered.length?filtered.map(r=>`<details class="hw-review-item unit-test-review-item" data-unit-test="${esc(r.id)}"><summary><span><b>${esc(r.student)}</b> · ${esc(r.title)}</span><span class="hw-review-meta">${esc(unitTestScore(r))} · ${esc(unitTestReviewLabels[r.status]||r.status)}</span></summary><div class="hw-review-body"><p><b>${esc(unitTestScore(r))}</b> · ${esc(r.updated||r.day)}${r.awarded?' · ⭐ Уже начислена':''}</p>${r.autoNote?`<p class="hw-review-comment">${esc(r.autoNote)}</p>`:''}${r.hasPrevious&&r.status==='pending'?'<p class="sub">Новая попытка после предыдущей проверки.</p>':''}<div class="hw-part-controls"><label>Решение<select data-unit-test-decision><option value="">Выбрать решение</option><option value="confirmed">${r.status==='confirmed'?'Оставить принятым':'Принять'}</option><option value="returned">Вернуть на доработку</option></select></label><label>Комментарий<textarea data-unit-test-note maxlength="2000" rows="3">${esc(r.note||'')}</textarea></label></div><div class="hw-review-actions"><button type="button" class="btn" data-unit-test-save>Сохранить проверку теста</button></div><p data-unit-test-status role="status" aria-live="polite"></p></div></details>`).join(''):'<p class="sub">По этому фильтру тестов нет.</p>'}</section>`;
+}
+function unitTestStudentFeedback(s,n){const list=(D.unitTests||[]).filter(r=>r.course===ui.course&&String(r.studentId)===String(s.id)&&Number(r.unit)===Number(n));if(!list.length)return '';return list.map(r=>`<div class="secrow" data-unit-test-feedback><div class="t"><b>${esc(r.title)}</b><small>${esc(unitTestReviewLabels[r.status]||r.status)}${r.awarded?' · ⭐':''} · ${esc(unitTestScore(r))}</small>${r.note?`<small style="display:block;white-space:pre-line">${esc(r.note)}</small>`:''}</div></div>`).join('');}
+async function reloadUnitTests(){if(homeworkReviewSaving||pending.length||flushing)return;try{const fresh=await Store.load();D=fresh;render();setSync('ok','Synced');}catch(e){toast('Не удалось обновить тесты: '+e.message);}}
+async function saveUnitTestReview(button){
+ const box=button.closest('[data-unit-test]'),status=box.querySelector('[data-unit-test-status]'),record=(D.unitTests||[]).find(r=>r.id===box.dataset.unitTest);if(!record||PARENT||!live)return;
+ if(homeworkReviewSaving||pending.length||flushing){status.textContent='Дождитесь сохранения предыдущих изменений.';return;}
+ const decision=box.querySelector('[data-unit-test-decision]').value,note=box.querySelector('[data-unit-test-note]').value.trim();if(!decision||!note){status.textContent='Выберите решение и добавьте комментарий.';return;}
+ homeworkReviewSaving=true;button.disabled=true;status.textContent='Сохраняем…';
+ try{const response=await fetchT(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'reviewUnitTest',token:cfg.token,id:record.id,course:record.course,studentId:record.studentId,expectedAttempt:record.attempt,expectedVersion:record.version,decision,note})},45000);const result=await response.json();if(!result.ok){status.textContent=result.error||'Проверка не сохранена.';return;}status.textContent='Проверка сохранена.';try{D=await Store.load();render();toast(result.rewardError||'Проверка теста сохранена');}catch(_){status.textContent='Проверка сохранена. Обновите список для сверки награды.';}}
+ catch(e){status.textContent='Сохранение не подтверждено. Обновите тесты перед повтором.';}
+ finally{homeworkReviewSaving=false;button.disabled=false;if(pending.length)flush();}
+}
+document.addEventListener('change',e=>{const el=e.target.closest('[data-unit-test-filter]');if(!el||PARENT)return;ui[el.dataset.unitTestFilter]=el.value;render();});
+document.addEventListener('click',e=>{const save=e.target.closest('[data-unit-test-save]');if(save){saveUnitTestReview(save);return;}if(e.target.closest('[data-unit-test-reload]')&&!PARENT)reloadUnitTests();});
+
 function applyHomeworkReview(review, record) {
  const row=review?.homework;
  if(!row||row.id!==record.id||row.course!==record.course||String(row.studentId)!==String(record.studentId))throw Error('Получена другая карточка.');
