@@ -1,0 +1,28 @@
+# Gateway B2 — Workbook Unit 4, пять домашек (30.12.2026)
+
+Запрос Виктории: интерактивная домашка по Workbook Unit 4 (pp. 30–34) отдельно по разделам, все задания обязательны, для Ульяны (ЕГЭ). Сначала страницы были положены в `ege-2027/Ульяна/`; по решению Виктории в тот же день перенесены в папку курса, из личной папки удалены. Личных отсылок в текстах нет.
+
+## Опубликовано — `gateway/gateway-to-the-world-b2/Unit 4/` (не назначено)
+- 09 `wb-vocabulary-in-context-homework` (p. 30) — 36 автопроверок
+- 10 `wb-reading-tanyas-blog-homework` (p. 31) — 16, Track 15
+- 11 `wb-comparatives-superlatives-homework` (p. 32) — 38
+- 12 `wb-noun-suffixes-listening-homework` (p. 33) — 42 + 10 определений (проверяет Виктория), Track 16
+- 13 `wb-articles-ability-homework` (p. 34) — 31
+
+Списка имён у курса в `homework-students.json` нет, имя вводится вручную; для записи в план ЕГЭ оно должно совпасть с именем в плане («Ульяна Л.»). Запись из курса Gateway в план ЕГЭ на живой сдаче не проверена.
+
+Аудио: angle-media `gateway/gateway-to-the-world-b2/unit4-workbook-homework/audio/` (wb-u4-reading.mp3 = Track 15, wb-u4-listening.mp3 = Track 16; mono 64 кбит/с).
+
+## Решения по ключам
+- p. 34 ex. 3.1: в учебнике «Anna Freud», в ключе «the Russian Ivan Pavlov» — оставлен текст учебника, проверяется только *the*.
+- Сверх ключа засчитываются подходящие по смыслу ответы. P. 30 ex. 4: self-assured, impulsive, caring, sensible, responsible. P. 30 ex. 5: другие сочетания (bad-mannered, good-natured, strong-minded и т. п.). P. 32 ex. 4g: more widely (в ключе widely). P. 33: decisions, actress, self-confidence.
+- P. 33 ex. 3: вместо фотографий профессий — слова.
+
+## Движок
+Страница «Работа над ошибками · 25.12» с правками только в этих пяти файлах: изменённый после проверки ответ теряет отметку до новой проверки; выбранный вариант сохраняется после перезагрузки; подсказка у пропуска показывается только при ошибке, готовый ответ не показывается; дефис = пробел.
+
+## Проверка
+Chromium 390 и 1280: по ключу из Answer Key 100 % на всех пяти, восстановление после перезагрузки, перехваченная отправка (одно письмо, одна запись трекера), шапка 124/94 px, прокрутки вбок и ошибок JS нет. `node build.mjs` — exit 0.
+
+## Локально
+`Courses\Gateway\Gateway to the world B2\unit 4\9. workbook homework\` — автономные копии, `audio\`, генератор и проверка в `_сборка\`.
