@@ -5,7 +5,7 @@
 
 ## Последняя передача от Codex
 
-Gateway B2 30.12: [Workbook Unit 4 (pp. 30–34) — пять домашек 09–13 в `gateway/gateway-to-the-world-b2/Unit 4/wb-*-homework` (177 автопроверок + 10 определений, Tracks 15–16 в angle-media); сделаны для Ульяны (ЕГЭ), опубликованы, не назначены](handoffs/2026-12-30-gwb2-workbook-unit4.md). Новая тема.
+Gateway B2 30.12: [Workbook Unit 4 (pp. 30–34) — пять домашек 09–13 в `gateway/gateway-to-the-world-b2/Unit 4/wb-*-homework` (177 автопроверок + 10 определений, Tracks 15–16 в angle-media); сделаны для Ульяны (ЕГЭ); 09–11 назначены ей на 4, 6, 8.01, 12–13 нет](handoffs/2026-12-30-gwb2-workbook-unit4.md). Новая тема.
 
 Личные папки 30.12 (Claude): [рабочие файлы не показываются в списке личной папки — `img/`, медиа, скрипты, заметки скрыты в build.mjs; учительский разбор mass tourism удалён с сайта (оригинал локально); на сайт в личные папки — только то, что открывает ученица](handoffs/2026-12-30-personal-folders-no-working-files.md).
 

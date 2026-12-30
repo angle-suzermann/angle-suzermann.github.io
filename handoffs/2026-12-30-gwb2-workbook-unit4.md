@@ -2,7 +2,7 @@
 
 Запрос Виктории: интерактивная домашка по Workbook Unit 4 (pp. 30–34) отдельно по разделам, все задания обязательны, для Ульяны (ЕГЭ). Сначала страницы были положены в `ege-2027/Ульяна/`; по решению Виктории в тот же день перенесены в папку курса, из личной папки удалены. Личных отсылок в текстах нет.
 
-## Опубликовано — `gateway/gateway-to-the-world-b2/Unit 4/` (не назначено)
+## Опубликовано — `gateway/gateway-to-the-world-b2/Unit 4/`
 - 09 `wb-vocabulary-in-context-homework` (p. 30) — 46 автопроверок: страница Recall (10 прилагательных, SB p. 44) + workbook 36
 - 10 `wb-reading-tanyas-blog-homework` (p. 31) — 20, Track 15: workbook 16 + Quiet Power, SB p. 45 ex. 3 (4 вопроса)
 - 11 `wb-comparatives-superlatives-homework` (p. 32) — 38
@@ -28,3 +28,10 @@ Chromium 390 и 1280: по ключу из Answer Key 100 % на всех пят
 
 ## Локально
 `Courses\Gateway\Gateway to the world B2\unit 4\9. workbook homework\` — автономные копии, `audio\`, генератор и проверка в `_сборка\`.
+
+## Назначено 30.12 (по просьбе Виктории, план `ege-ulyana`, Block 3, весь воркшит, через «+ Add task» в трекере)
+- 09 Vocabulary — 04.01.2027, срок 06.01
+- 10 Reading — 06.01.2027, срок 08.01
+- 11 Grammar 1 — 08.01.2027, срок 11.01
+
+12 и 13 не назначены. Сохранение проверено после перезагрузки трекера. Публикация 30.12 задержалась: GitHub Actions не выдавал runner (очередь с 16:17 UTC).
