@@ -89,6 +89,7 @@ const SW_VERSION = 16;
 const WT_VERSION = 15;
 const WX_VERSION = 9;
 const SG_VERSION = 1;
+const IZ_VERSION = 2;
 /* метка версии для catalog.css: приложение с экрана «Домой» на iOS долго держит старый файл в кэше */
 const CSS_VERSION = crypto.createHash('md5').update(fs.readFileSync(new URL('./assets/catalog.css', import.meta.url))).digest('hex').slice(0, 8);
 const TRACKER_CSS_VERSION = crypto.createHash('md5').update(fs.readFileSync(new URL('./assets/tracker/tracker.css', import.meta.url))).digest('hex').slice(0, 8);
@@ -290,6 +291,7 @@ function injectHead(dir) {
       .replace(/(\/assets\/student-picker\.js)(?:\?v=[^"']*)?/g, '$1?v=4')
       .replace(/(\/assets\/ws-tools\.js)(?:\?v=[^"']*)?/g, `$1?v=${WT_VERSION}`)
       .replace(/(\/assets\/ws-extras\.js)(?:\?v=[^"']*)?/g, `$1?v=${WX_VERSION}`)
+      .replace(/(\/assets\/img-zoom\.js)(?:\?v=[^"']*)?/g, `$1?v=${IZ_VERSION}`)
       .replace(/(\/assets\/tracker\/)(tracker|individual)\.js(?:\?v=[^"']*)?/g, (_,prefix,name)=>`${prefix}${name}.js?v=${TRACKER_JS_VERSIONS[name]}`)
       .replace(/(\/assets\/tracker\/tracker\.css)(?:\?v=[^"']*)?/g, `$1?v=${TRACKER_CSS_VERSION}`)
       .replaceAll('This will erase all your saved answers on this device. Continue?', 'Удалить все сохранённые ответы этого задания в этом браузере? Это действие нельзя отменить.')
@@ -334,7 +336,10 @@ function injectHead(dir) {
     const fixedBadgeTag=/<meta\b[^>]*name=["']angle:no-fixed-badge["']/i.test(cleaned)?'':`<script src="${BASE}/assets/fixed-badge.js?v=11" defer></script>\n`;
     /* сторож памяти браузера (кеш трекеров не должен переполнять localStorage): первым и без defer */
     const guardTag=/<script\b[^>]*storage-guard\.js/i.test(cleaned)?'':`<script src="${BASE}/assets/storage-guard.js?v=${SG_VERSION}"></script>\n`;
-    const tags = `${guardTag}${celebrationTag}${fixedBadgeTag}${trackerBadgeTag}${rewardTag}${pickerTag}${photoTag}${submissionTag}${scopeTag}${iconTags}${ogTags(cleaned, p)}${swTag}${wxTag}${ttTag}${wtTag}${worksheetUi}`;
+    /* увеличение картинок по нажатию (решение Виктории 30.12.2026): assets/img-zoom.js, на каждый материал, кроме трекеров */
+    const izTag = isMaterial && !isTracker && !/<script\b[^>]*img-zoom\.js/i.test(cleaned)
+      ? `<script src="${BASE}/assets/img-zoom.js?v=${IZ_VERSION}" defer></script>\n` : '';
+    const tags = `${guardTag}${celebrationTag}${fixedBadgeTag}${trackerBadgeTag}${rewardTag}${pickerTag}${photoTag}${submissionTag}${scopeTag}${iconTags}${ogTags(cleaned, p)}${swTag}${wxTag}${ttTag}${wtTag}${izTag}${worksheetUi}`;
     const out = !hasHead
       ? `${tags}${cleaned}`
       : /<meta\s+charset=[^>]*>/i.test(cleaned)

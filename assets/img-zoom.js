@@ -1,17 +1,30 @@
-/* ANGLE · img-zoom v1 (30.12.2026)
+/* ANGLE · img-zoom v2 (30.12.2026) — подключается сборкой ко всем материалам
    Нажатие на картинку задания открывает её крупно поверх страницы.
-   Берутся только картинки с непустым alt вне кнопок, ссылок, бейджей, стикеров
-   и праздничного оформления (fx-*). Закрыть: ×, клик по фону, Esc.
+   Берутся только картинки с непустым alt вне кнопок, ссылок, бейджей, логотипов,
+   стикеров, обложек курса и праздничного оформления (fx-*). Пропускаются картинки, которые уже что-то
+   делают по нажатию (свой просмотр в карточках ДЗ, выбор ответа, перетаскивание):
+   onclick, role=button, draggable, data-val/data-id, курсор pointer/zoom-in.
+   data-no-zoom на картинке или блоке отключает. Закрыть: ×, клик по фону, Esc.
    Если картинка больше экрана, второе нажатие показывает её в натуральную
    величину с прокруткой. На телефоне работает обычное увеличение пальцами. */
 (function () {
   if (window.__angleImgZoom) return; window.__angleImgZoom = 1;
-  var SKIP = /(^|\s)(completion-sticker|fx-[\w-]*|angle-badge[\w-]*|sticker[\w-]*)(\s|$)/;
+  var SKIP = /(sticker|badge|logo|icon|cover|avatar|eggdog|completion|(^|\s)fx-)/i;
+  var SKIP_SRC = /\/assets\/brand\/|sticker|eggdog|logo|badge/i;
   function eligible(img) {
+    if (img.dataset.izOk) return img.dataset.izOk === '1';
+    var ok = check(img); img.dataset.izOk = ok ? '1' : '0'; return ok;
+  }
+  function check(img) {
     if (!img.getAttribute('alt') || img.hidden) return false;
-    if (img.closest('a,button,label,[data-no-zoom]')) return false;
+    if (img.closest('a,button,label,select,[data-no-zoom],[onclick],[role="button"],[draggable="true"],[data-val],[data-id],.iz-back')) return false;
+    if (img.onclick) return false;
+    if (SKIP_SRC.test(img.getAttribute('src') || '')) return false;
+    var cur = getComputedStyle(img).cursor;
+    if (cur === 'pointer' || cur === 'zoom-in' || cur === 'grab' || cur === 'move') return false;
     for (var n = img; n && n !== document.body; n = n.parentElement) {
-      if (SKIP.test(n.className && n.className.baseVal === undefined ? n.className : '')) return false;
+      var c = typeof n.className === 'string' ? n.className : '';
+      if (SKIP.test(c)) return false;
       if (n.id && /ws-?tools|angle-?badge/i.test(n.id)) return false;
     }
     return true;
@@ -43,12 +56,14 @@
   function init() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     document.addEventListener('click', function (e) {
+      if (e.defaultPrevented) return;
       var img = e.target && e.target.closest ? e.target.closest('img') : null;
       if (!img || img.closest('.iz-back') || !eligible(img)) return;
+      e.stopPropagation();
       e.preventDefault(); open(img.currentSrc || img.src, img.getAttribute('alt'));
     });
     function mark() { [].forEach.call(document.images, function (i) { if (!i.classList.contains('iz-zoomable') && eligible(i)) { i.classList.add('iz-zoomable'); i.title = i.title || 'Нажми, чтобы увеличить'; } }); }
-    mark(); setTimeout(mark, 1500);
+    mark(); setTimeout(mark, 1500); setTimeout(mark, 4000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
