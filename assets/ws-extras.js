@@ -66,6 +66,7 @@
     'vertical-align:middle;display:inline-block!important;}' +
     '.reveal-btn-sm:hover{background-color:#f6f2fa!important;}' +
     '.ws-locked{cursor:default!important;}.ws-locked-zone,.ws-locked-zone *{cursor:default!important;}' +
+    '.reveal-btn-sm.is-teacher{background-color:#fff5c2!important;box-shadow:0 0 0 2px #e0b400!important;}' +
     'input.reveal-filled,select.reveal-filled{background:#e8f7ee!important;border-color:#3fa66b!important;color:#2f8a57!important;}' +
     '.reveal-correct{background:#e8f7ee!important;border-color:#3fa66b!important;color:#2f8a57!important;}' +
     '.angle-answer-preview{position:fixed;right:12px;bottom:72px;max-width:min(420px,calc(100vw - 24px));max-height:60vh;overflow:auto;z-index:2147483000;box-sizing:border-box;padding:16px 42px 16px 16px;border:2px solid #5E4877;border-radius:12px;background:#fff;color:#2D2926;font-size:15px;line-height:1.55;box-shadow:0 4px 20px #0003;white-space:pre-wrap;}' +
@@ -132,7 +133,17 @@
   /* Решение Виктории 24.12.2026: глазок только в классной работе, в домашней — никогда. */
   var where = route + ' ' + title;
   var isPractice = kind ? kind === 'classwork' : /classwork|классн/i.test(where) && !/homework|домашн|работа над ошибками/i.test(where);
-  var REVEAL = (type === 'worksheet' || type === 'warmup') && isPractice && !/(?:entry-test|mock-test|Пробники)(?:[/.-]|$)/i.test(route);
+  /* Режим учителя на устройстве (решение Виктории 30.12.2026): включается в панели преподавателя
+     (localStorage angle_teacher_device) или ссылкой ?teacher=<ключ>. На таком устройстве глаз есть
+     в классных и домашних работах, ключ вписывается прямо в поле с зелёной подсветкой без ввода,
+     ответ не фиксируется. На устройствах учеников всё по-прежнему. Тесты и пробники — без глаза. */
+  var TKEY = 'vika-sx9jg9';
+  var TEACHER = (function () {
+    try { if (new URLSearchParams(location.search).get('teacher') === TKEY) return true; } catch (e) { }
+    try { return localStorage.getItem('angle_teacher_device') === TKEY; } catch (e) { return false; }
+  })();
+  window.ANGLE_TEACHER_DEVICE = TEACHER;
+  var REVEAL = (type === 'worksheet' || type === 'warmup') && (isPractice || TEACHER) && !/(?:entry-test|mock-test|Пробники)(?:[/.-]|$)/i.test(route);
 
   function norm(s) { return (s || '').trim().toLowerCase().replace(/['’"]/g, '').replace(/\s+/g, ' '); }
   function getAnswers(el) {
@@ -248,10 +259,35 @@
       }, true);
     });
   })();
+  function fire(el, name) { try { el.dispatchEvent(new Event(name, { bubbles: true })); } catch (e) { } }
+  /* Учительское устройство: ключ прямо в поле, как до 24.12.2026 */
+  var T = {
+    input: function (inp) {
+      if (inp.classList.contains('ws-locked')) return;
+      NATIVE.INPUT.set.call(inp, getAns(inp)); inp.classList.add('reveal-filled');
+      fire(inp, 'input'); fire(inp, 'change');
+    },
+    select: function (sel) {
+      if (sel.classList.contains('ws-locked')) return;
+      var a = norm(getAns(sel));
+      Array.prototype.forEach.call(sel.options, function (o) { if (norm(o.value) === a || norm(o.textContent) === a) NATIVE.SELECT.set.call(sel, o.value); });
+      sel.classList.add('reveal-filled'); fire(sel, 'change');
+    },
+    group: function (grp, correct) {
+      grp.querySelectorAll('[data-val]').forEach(function (o) { if (norm(o.dataset.val) === norm(correct)) o.classList.add('reveal-correct'); });
+    },
+    match: function (box) {
+      var ids = {};
+      box.querySelectorAll('[data-id]').forEach(function (e) { ids[e.dataset.id] = 1; e.classList.remove('selected'); e.classList.add('matched-correct'); });
+      if (box.hasAttribute('data-total-pairs') || box.id === 'matchContainer') box.dataset.correctCount = String(Object.keys(ids).length);
+      try { if (typeof window.updateMatchProgress === 'function') window.updateMatchProgress(); } catch (e) { }
+    }
+  };
   function mkBtn(fn) {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'reveal-btn-sm';
-    b.title = 'Сравнить с ключом'; b.setAttribute('aria-label', 'Сравнить с ключом');
+    b.type = 'button'; b.className = 'reveal-btn-sm' + (TEACHER ? ' is-teacher' : '');
+    var tip = TEACHER ? 'Показать ответ (учитель)' : 'Сравнить с ключом';
+    b.title = tip; b.setAttribute('aria-label', tip);
     // Keep an active answer field focused so opening the key cannot fire its change handler.
     b.addEventListener('mousedown', function (e) { e.preventDefault(); });
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); fn(); });
@@ -265,15 +301,17 @@
     inp.__revealDone = true;
     var id = itemId(inp, 'in', 'input');
     inp.insertAdjacentElement('afterend', mkBtn(function () {
+      if (TEACHER) return T.input(inp);
       if (compare(inp.value, getAnswers(inp)) && !inp.classList.contains('ws-locked')) fixField(inp, id, false);
     }));
-    if (store[id]) fixField(inp, id, true);
+    if (store[id] && !TEACHER) fixField(inp, id, true);
   }
   function addSelect(sel) {
     if (sel.__revealDone) return;
     sel.__revealDone = true;
     var id = itemId(sel, 'sel', 'select');
     sel.insertAdjacentElement('afterend', mkBtn(function () {
+      if (TEACHER) return T.select(sel);
       var o = sel.options[sel.selectedIndex];
       var shown = compare(sel.value && o ? o.textContent.trim() : '', getAnswers(sel).map(function (a) {
         var match = Array.prototype.find.call(sel.options, function (x) { return norm(x.value) === norm(a); });
@@ -281,18 +319,19 @@
       }));
       if (shown && !sel.classList.contains('ws-locked')) fixField(sel, id, false);
     }));
-    if (store[id]) fixField(sel, id, true);
+    if (store[id] && !TEACHER) fixField(sel, id, true);
   }
   function addGroup(grp, correct) {
     if (grp.__revealDone) return;
     grp.__revealDone = true;
     var btn = mkBtn(function () {
+      if (TEACHER) return T.group(grp, correct);
       var selected = grp.querySelector('[data-val].selected,[data-val].chosen,[data-val].active,[data-val].sel,[data-val].is-selected,[data-val][aria-pressed="true"],[data-val][aria-checked="true"]');
       var key = Array.prototype.find.call(grp.querySelectorAll('[data-val]'), function (o) { return norm(o.dataset.val) === norm(correct); });
       if (compare(selected ? (selected.textContent.trim() || selected.dataset.val) : '', [key ? (key.textContent.trim() || correct) : correct])) fixZone(grp, gid, false);
     });
     var gid = itemId(grp, 'grp', '[data-correct],[data-ans]');
-    if (store[gid]) fixZone(grp, gid, true);
+    if (store[gid] && !TEACHER) fixZone(grp, gid, true);
     var item = grp.closest('.item');
     var q = item ? item.querySelector('p') : null;
     if (q) q.insertAdjacentElement('afterend', btn); else grp.insertAdjacentElement('afterend', btn);
@@ -306,6 +345,7 @@
     var row = document.createElement('div');
     row.style.cssText = 'text-align:right;margin:0 0 6px;';
     var btn = mkBtn(function () {
+      if (TEACHER) return T.match(box);
       if (!box.querySelector('.matched-correct,.matched')) { showPreview('Сначала попробуй самостоятельно сопоставить пары.'); return; }
       var pairs = Object.create(null);
       box.querySelectorAll('[data-id]').forEach(function (e) { (pairs[e.dataset.id] || (pairs[e.dataset.id] = [])).push(e.textContent.trim()); });
@@ -314,7 +354,7 @@
       fixZone(box, mid, false);
     });
     var mid = itemId(box, 'match', '[data-total-pairs],.match-wrap,.match-grid,#matchContainer');
-    if (store[mid]) fixZone(box, mid, true);
+    if (store[mid] && !TEACHER) fixZone(box, mid, true);
     btn.title += ' (все пары)';
     row.appendChild(btn); box.parentNode.insertBefore(row, box);
   }

@@ -645,3 +645,4 @@ body{ position: relative; }
 .personal-file-row .actions{ margin-top: 8px; }
 .personal-file-row a.open{ color: var(--purple); font-weight: 700; text-decoration: none; }
 .personal-file-row a.open:hover{ text-decoration: underline; }
+.teacher-device-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px}
