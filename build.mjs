@@ -379,11 +379,17 @@ function findMaterialSlugs(dir, prefix = '') {
    `.personal`. Больше ничего регистрировать не нужно: подпапки внутри
    стают заголовками-темами, остальные файлы — ссылками, пустые папки
    (ни одного файла ни на одном уровне) в блок не попадают. */
+const PERSONAL_ASSET_DIRS = new Set(['img', 'images', 'audio', 'video', 'media', 'fonts', 'assets', '_previous', '_archive']);
+const PERSONAL_ASSET_EXT = /\.(png|jpe?g|webp|gif|svg|mp3|mp4|m4a|wav|ogg|webm|woff2?|css|js|json|py|md|txt)$/i;
 function walkPersonalTree(dir, relPrefix) {
   const files = [];
   const groups = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name, 'ru'))) {
     if (entry.name.startsWith('.')) continue;
+    /* Служебные папки и файлы материалов (картинки, медиа) — не пункты списка.
+       Решение Виктории 30.12.2026: рабочие файлы в личных папках не показывать. */
+    if (entry.isDirectory() && PERSONAL_ASSET_DIRS.has(entry.name.toLowerCase())) continue;
+    if (!entry.isDirectory() && PERSONAL_ASSET_EXT.test(entry.name)) continue;
     const full = path.join(dir, entry.name);
     const rel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
