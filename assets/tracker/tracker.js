@@ -519,7 +519,7 @@ function render(){
   renderCourses();renderTabs();
   $('#sub').textContent=ui.course+' · teacher panel';
   const t=ui.tab;
-  $('#view').innerHTML=rewardOverview()+unitTestReviewQueue()+homeworkQueue()+(t='ph'?viewPhonics():t==='ex'?viewExtras():t==='sum'?viewSummary():viewUnit(parseInt(t.slice(1))));
+  $('#view').innerHTML=rewardOverview()+unitTestReviewQueue()+homeworkQueue()+(t==='ph'?viewPhonics():t==='ex'?viewExtras():t==='sum'?viewSummary():viewUnit(parseInt(t.slice(1))));
 }
 
 /* Universal for ALL groups/pupils: outer = handed in / all assigned, including future
